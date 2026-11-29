@@ -11,7 +11,7 @@
     "gzip:dist": "node scripts/gzip-dist.mjs"
   },
   "dependencies": {
-    "@kipk/ha-better-history": "^0.6.0",
+    "@kipk/ha-better-history": "^0.6.2",
     "@kipk/load-ha-components": "^2.1.0",
     "lit": "^3.3.3"
   },
