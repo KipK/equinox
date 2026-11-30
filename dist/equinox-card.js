@@ -19543,13 +19543,15 @@ var vl = {
 								entity: "$diagnostic_entity",
 								attribute: "calculated_coef_int",
 								label_key: "metrics.kint",
-								scale_group: "kint"
+								scale_group: "coefficients",
+								scale_preference: "primary"
 							},
 							{
 								entity: "$diagnostic_entity",
 								attribute: "calculated_coef_ext",
 								label_key: "metrics.kext",
-								scale_group: "kext"
+								scale_group: "coefficients",
+								scale_preference: "secondary"
 							}
 						],
 						options: {
@@ -25733,6 +25735,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 			label: this._translate(e.label_key, e.label),
 			unit: this._translate(e.unit_key, e.unit) || void 0,
 			group: e.scale_group,
+			scalePreference: e.scale_preference,
 			color: e.color,
 			forced: !0
 		}] : e.fallback ? this._betterHistorySeries(e.fallback) : [];

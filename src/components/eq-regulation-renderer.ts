@@ -913,6 +913,7 @@ export class EquinoxRegulationRenderer extends LitElement {
         label: this._translate(series.label_key, series.label),
         unit: this._translate(series.unit_key, series.unit) || undefined,
         group: series.scale_group,
+        scalePreference: series.scale_preference,
         color: series.color,
         forced: true
       }

@@ -766,13 +766,15 @@
               "entity": "$diagnostic_entity",
               "attribute": "calculated_coef_int",
               "label_key": "metrics.kint",
-              "scale_group": "kint"
+              "scale_group": "coefficients",
+              "scale_preference": "primary"
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "calculated_coef_ext",
               "label_key": "metrics.kext",
-              "scale_group": "kext"
+              "scale_group": "coefficients",
+              "scale_preference": "secondary"
             }
           ],
           "options": {

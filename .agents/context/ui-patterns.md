@@ -48,7 +48,7 @@
 - Charts: `history` blocks resolve entity tokens (`$climate_entity`, `$diagnostic_entity`, `$power_entity`, `$humidity_entity`, `$temperature_entity`) and attribute paths, and mark every series `forced`. Range: `range` (`<n>h|d|w`, default 24 h), or from the value at `start` (one hour margin, capped by `max_range`). `fallback` series replaces a series whose entity token is not configured. Legend, tooltip and scales default on; pickers and tools default off. The graph height grows by 180 px per scale group beyond two so every legend fits.
 - Chart configs are cached by a key including language, resolved entities and the block itself; a block with `start` is re-keyed hourly. Long default ranges are costly for debug recordings (the history response carries every attribute of the entity once per chart), so default to 24 h with `range_picker: true` for longer periods.
 - Actions: service string `domain.service`; confirmation through `window.confirm`; buttons disabled while pending and when the thermostat is user-locked.
-- Attribute units for chart axes come from `src/data/attributes.json`, keyed `history.<group>.<name>`; temperatures use the value `"temperature"` (resolved to the active unit), other units are literal. `scale_group` names the axis group of a series.
+- Attribute units for chart axes come from `src/data/attributes.json`, keyed `history.<group>.<name>`; temperatures use the value `"temperature"` (resolved to the active unit), other units are literal. `scale_group` names the axis group (one panel) of a series; inside a group, two series of the same unit only get separate left/right axes when `scale_preference` (`primary`/`secondary`) says so, since different units split automatically.
 
 ## Editor
 
