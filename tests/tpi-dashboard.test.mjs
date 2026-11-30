@@ -115,7 +115,7 @@ test("coefficients in use are read from the attribute block of the thermostat ty
   assert.deepEqual(grids.map((grid) => view._conditionMatches(grid.visible_if)), [true, false, false]);
 });
 
-test("the learning graph shows temperatures and coefficients from the session start", () => {
+test("the learning graph shows temperatures, then Kint and Kext on one panel with their own scales, from the session start", () => {
   const graph = section("learning").items.find((entry) => entry.type === "history");
   const hoursAgo = (hours) => new Date(Date.now() - hours * 3_600_000).toISOString();
   const withStart = (start) => ({ ...activeDiagnostic, attributes: { ...activeDiagnostic.attributes, learning_start_dt: start } });
@@ -128,6 +128,10 @@ test("the learning graph shows temperatures and coefficients from the session st
     ["sensor.test_auto_tpi_learning_state", ["calculated_coef_ext"]]
   ]);
   assert.ok(Math.abs(fromClimate.hours - 51) < 0.01);
+  assert.deepEqual(fromClimate.series.slice(2).map((series) => [series.group, series.scalePreference]), [
+    ["coefficients", "primary"],
+    ["coefficients", "secondary"]
+  ]);
 
   const withSensor = renderer(withStart(hoursAgo(50)));
   withSensor.config = { entity: "climate.test", temperature_entity: "sensor.room_temperature" };

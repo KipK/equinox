@@ -191,6 +191,7 @@ export interface RegulationDashboardHistorySeries extends RegulationDashboardLab
   unit?: string;
   unit_key?: string;
   scale_group?: string;
+  scale_preference?: "auto" | "primary" | "secondary";
   color?: string;
   fallback?: RegulationDashboardHistorySeries;
 }

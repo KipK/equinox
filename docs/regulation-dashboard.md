@@ -44,7 +44,7 @@ Built-in dashboards currently include:
 
 - `smartpi.json` — Smart PI regulation dashboard with eight sections covering the current regulation state, command, target approach, model and prediction, learning, FFTrim, protections, and maintenance actions.
 - `hysteresis.json` — Hysteresis heat/cool overview using diagnostics published under `specific_states.hysteresis`, including active state, requested power, decision reason, activation/deactivation thresholds, and configured deltas.
-- `tpi.json` — Versatile Thermostat TPI regulation: requested and applied power, coefficients and thresholds in use, temperature and power history, Auto TPI learning (state, Kint windows and Kext cycles progress, last cycle result, and a graph of the learning session from its start with room temperature, setpoint and learned coefficients; the room temperature comes from `temperature_entity` when it is set, otherwise from the thermostat) and actions to resume, restart or stop the learning through `versatile_thermostat.set_auto_tpi_mode`. The Auto TPI part reads the learning sensor that Versatile Thermostat publishes as `specific_states.regulation_diagnostics`; without it, only the regulation summary is shown.
+- `tpi.json` — Versatile Thermostat TPI regulation: requested and applied power, coefficients and thresholds in use, temperature and power history, Auto TPI learning (state, Kint windows and Kext cycles progress, last cycle result, and a graph of the learning session from its start with room temperature and setpoint, then the learned Kint and Kext on one panel, each on its own scale; the room temperature comes from `temperature_entity` when it is set, otherwise from the thermostat) and actions to resume, restart or stop the learning through `versatile_thermostat.set_auto_tpi_mode`. The Auto TPI part reads the learning sensor that Versatile Thermostat publishes as `specific_states.regulation_diagnostics`; without it, only the regulation summary is shown.
 
 ### Built-in SmartPI dashboard
 
@@ -970,6 +970,7 @@ Series fields:
 | `label`, `label_key` | no | string | Series label. |
 | `unit`, `unit_key` | no | string | Series unit. |
 | `scale_group` | no | string | Shared scale group passed to `ha-better-history`. |
+| `scale_preference` | no | `"auto"`, `"primary"`, `"secondary"` | Y axis of the series inside its scale group: `primary` on the left, `secondary` on the right. Two series of the same unit in one group get their own scale this way. Defaults to `auto`. |
 | `color` | no | string | CSS color. |
 | `fallback` | no | object | Series used instead when `entity` resolves to no entity, for example `$temperature_entity` without `config.temperature_entity`. |
 
