@@ -358,6 +358,11 @@
       "metrics.calibration_corrected": "Corrigé par la calibration",
       "status.calibration.corrected.none": "Rien n'a été corrigé",
       "status.calibration.corrected.heating_rate": "Vitesse de chauffe",
+      "metrics.calibration_heating_rate_decision": "Décision sur la vitesse de chauffe",
+      "status.calibration.decision.close": "Conservée : proche de la mesure",
+      "status.calibration.decision.stands": "Corrigée : aucune valeur apprise",
+      "status.calibration.decision.moving": "En cours : confirmée par l'apprentissage",
+      "status.calibration.decision.not_confirmed": "Conservée : non confirmée par l'apprentissage",
       "metrics.calibration_origin": "Origine",
       "status.calibration.origin.automatic": "Automatique",
       "status.calibration.origin.requested": "Demandée",
@@ -374,7 +379,7 @@
       "status.calibration.interruption.stopped": "Thermostat arrêté",
       "status.calibration.interruption.mode": "Changement de mode",
       "status.calibration.interruption.paused": "Apprentissage en pause",
-      "notes.health.calibration": "Une calibration automatique se lance après une mise à jour ; une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur ; dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 %. Le coefficient de pertes et le retard de l'émetteur sont lus, jamais corrigés ; l'horizon d'anticipation en usage est celui du modèle de réponse.",
+      "notes.health.calibration": "Une calibration automatique se lance après une mise à jour ; une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur ; dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes et le retard de l'émetteur sont lus, jamais corrigés ; l'horizon d'anticipation en usage est celui du modèle de réponse.",
       "metrics.learning_block_reason": "Apprentissage bloqué par",
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
@@ -788,6 +793,11 @@
       "metrics.calibration_corrected": "Corrected by the calibration",
       "status.calibration.corrected.none": "Nothing corrected",
       "status.calibration.corrected.heating_rate": "Heating rate",
+      "metrics.calibration_heating_rate_decision": "Heating rate decision",
+      "status.calibration.decision.close": "Kept: close to the reading",
+      "status.calibration.decision.stands": "Corrected: no learned value yet",
+      "status.calibration.decision.moving": "Moving: confirmed by the learning",
+      "status.calibration.decision.not_confirmed": "Kept: not confirmed by the learning",
       "metrics.calibration_origin": "Origin",
       "status.calibration.origin.automatic": "Automatic",
       "status.calibration.origin.requested": "Requested",
@@ -804,7 +814,7 @@
       "status.calibration.interruption.stopped": "Thermostat stopped",
       "status.calibration.interruption.mode": "Mode changed",
       "status.calibration.interruption.paused": "Learning paused",
-      "notes.health.calibration": "An automatic calibration is started after an update; a notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Its pulses read the heating rate, the loss coefficient and the emitter lag; once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 %. The loss coefficient and the emitter lag are read, never corrected; the anticipation horizon in use is the one of the response model.",
+      "notes.health.calibration": "An automatic calibration is started after an update; a notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Its pulses read the heating rate, the loss coefficient and the emitter lag; once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient and the emitter lag are read, never corrected; the anticipation horizon in use is the one of the response model.",
       "metrics.learning_block_reason": "Learning blocked by",
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
@@ -4789,6 +4799,44 @@
               "fallback_show_value": true,
               "visible_if": {
                 "var": "diagnostic/live/calibration/result"
+              }
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.calibration_heating_rate_decision",
+              "source": "diagnostic",
+              "path": "live/calibration/heating_rate_decision",
+              "align": "center",
+              "map": {
+                "kept: close to the reading": {
+                  "label_key": "status.calibration.decision.close",
+                  "tone": "muted",
+                  "icon": "mdi:information-outline"
+                },
+                "corrected: no learned value yet": {
+                  "label_key": "status.calibration.decision.stands",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                },
+                "moving: confirmed by the learning": {
+                  "label_key": "status.calibration.decision.moving",
+                  "tone": "info",
+                  "icon": "mdi:trending-up"
+                },
+                "kept: not confirmed by the learning": {
+                  "label_key": "status.calibration.decision.not_confirmed",
+                  "tone": "warning",
+                  "icon": "mdi:alert-outline"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true,
+              "visible_if": {
+                "var": "diagnostic/live/calibration/heating_rate_decision"
               }
             },
             {

@@ -2,6 +2,11 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.0-rc.2
+
+- SmartPI 1.0.0-rc.2: Protections shows the heating rate decision of the last calibration (kept close to the reading, corrected without a learned value, moving because the learning confirms it, kept because the learning does not confirm it), in French and English, and the calibration note explains that the heating rate is corrected only when the learning's own measures confirm the reading.
+- History graphs: tooltips sit beside the cursor instead of covering the inspected point, are compact on touch screens and show units; the header keeps its room when the graphs are fitted to the card (ha-better-history 0.6.3).
+
 ## 0.5.0-rc.1
 
 - Follow SmartPI 1.0: the room model is observation only. Command no longer shows the wall part of the holding power (value and curve), and the holding source is always the learned model. The room model tab shows whether the regulation uses it (no, observation only) and its notes no longer say it supplies the holding power.
