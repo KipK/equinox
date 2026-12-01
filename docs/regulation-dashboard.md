@@ -132,6 +132,16 @@ computed. Old recorded periods may lack them. No live values are substituted
 for missing history, and the applied power remains a command rather than a
 measurement of delivered heat.
 
+When the SmartPI option Hot-water heating with a heating curve is on
+(`live/water/mode` is not `off`), Command shows a group with the mode (with or
+without water sensor), the emitter type, `live/water/water_temperature` in °C,
+`live/water/heat_output_factor` in % (the share of the reference power the
+emitter delivers; the command is divided by it) and `live/water/water_too_cold`,
+during which the learning of the heating rate is skipped. The group is hidden
+when the mode is `off` or absent. Learning translates the reasons
+`skip: water too cold`, `skip: water output limited` and the block reason
+`water temperature missing`.
+
 #### Room model / Modèle de pièce
 
 The tab opens with a warning note: the room model is experimental and for

@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.0-rc.3
+
+- SmartPI hot-water heating with a heating curve: Command shows, when the option is on, the mode (with or without water sensor), the emitter type, the supply water temperature, the emitter output in % and whether the water is too cold to learn the heating rate. Learning explains the new reasons (water too cold, emitter output limited, water temperature missing), in French and English.
+
 ## 0.5.0-rc.2
 
 - SmartPI 1.0.0-rc.2: Protections shows the heating rate decision of the last calibration (kept close to the reading, corrected without a learned value, moving because the learning confirms it, kept because the learning does not confirm it), in French and English, and the calibration note explains that the heating rate is corrected only when the learning's own measures confirm the reading.

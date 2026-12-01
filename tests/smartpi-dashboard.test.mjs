@@ -601,6 +601,43 @@ test("the learning block reason, the direct-start labels, the cut mode and the n
   assert.equal(templateText(renderer({ learning: { block_reason: null } })._renderItem(block)), "");
 });
 
+test("hot-water heating shows its group in Command only when the option is on, and translates its learning reasons", () => {
+  const group = section("command").items.find((item) => item.title_key === "groups.command.water");
+  assert.ok(group);
+  const text = (live, language = "en") => {
+    const view = renderer(live);
+    view.language = language;
+    return templateText(view._renderItem(group));
+  };
+  for (const live of [undefined, { water: { mode: "off", emitter: null, water_temperature: null, heat_output_factor: 1, water_too_cold: false } }, { water: { emitter: "floor" } }]) {
+    assert.equal(text(live), "");
+  }
+  const withSensor = { water: { mode: "with sensor", emitter: "radiator", water_temperature: 52.3, heat_output_factor: 0.456, water_too_cold: true } };
+  assert.match(text(withSensor), /With water sensor/);
+  assert.match(text(withSensor), /Radiator/);
+  assert.match(text(withSensor), /52\.3/);
+  assert.match(text(withSensor), /46\s*%/);
+  assert.match(text(withSensor), /Yes: heating rate not learned/);
+  assert.match(text(withSensor, "fr"), /Avec sonde d'eau/);
+  assert.match(text(withSensor, "fr"), /Eau trop froide/);
+  const withoutSensor = text({ water: { mode: "without sensor", emitter: "floor", water_temperature: null, heat_output_factor: 1, water_too_cold: false } });
+  assert.match(withoutSensor, /Without water sensor/);
+  assert.match(withoutSensor, /Floor heating/);
+  assert.match(withoutSensor, /100\s*%/);
+  const lastReason = sectionPath("learning", "live/learning/last_reason");
+  const blockReason = sectionPath("learning", "live/learning/block_reason");
+  for (const [item, live, english, french] of [
+    [lastReason, { learning: { last_reason: "skip: water too cold" } }, /Water too cold: measure skipped/, /Eau trop froide : mesure ignorée/],
+    [lastReason, { learning: { last_reason: "skip: water output limited" } }, /Emitter output limited/, /Puissance de l'émetteur limitée/],
+    [blockReason, { learning: { block_reason: "water temperature missing" } }, /Water temperature missing/, /Température de l'eau manquante/]
+  ]) {
+    const view = renderer(live);
+    assert.match(templateText(view._renderStatus(item)), english);
+    view.language = "fr";
+    assert.match(templateText(view._renderStatus(item)), french);
+  }
+});
+
 test("history covers all seventeen published Recorder paths and keeps compact approach graphs separate", () => {
   const histories = nodes.filter((entry) => entry.type === "history");
   const diagnosticPaths = new Set(histories.flatMap((entry) => entry.series).filter((entry) => entry.entity === "$diagnostic_entity").map((entry) => entry.attribute));

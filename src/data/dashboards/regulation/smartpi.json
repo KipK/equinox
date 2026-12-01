@@ -87,6 +87,7 @@
       "groups.overview.influence": "Influence actuelle",
       "groups.command.actuator_cycle": "Cycle actionneur",
       "groups.command.limitation_chain": "Chaîne de limitation",
+      "groups.command.water": "Chauffage à eau avec loi d'eau",
       "groups.command.contributions": "Contributions de contrôle",
       "groups.learning.drift": "Dérive et convergence",
       "groups.health.governance": "Gouvernance et décision thermique",
@@ -204,6 +205,8 @@
       "status.integral.unwind_low": "Décharge intégrale à la limite basse",
       "status.learning.transient_a": "Stabilisation avant une mesure de A",
       "status.learning.transient_b": "Stabilisation avant une mesure de B",
+      "status.learning.water_too_cold": "Eau trop froide : mesure ignorée",
+      "status.learning.water_output_limited": "Puissance de l'émetteur limitée : mesure ignorée",
       "notes.command.integral": "L'intégrale corrige les écarts persistants à l'échelle de quelques heures. Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.",
       "graphs.command.integral": "Évolution de l'intégrale",
       "graphs.command.gains": "Évolution des gains PI",
@@ -214,6 +217,17 @@
       "metrics.holding.source.0": "Modèle appris A/B",
       "metrics.holding.source": "Source de la puissance de maintien",
       "notes.holding": "Le maintien vient du modèle appris A/B. Le modèle de pièce est observé seulement : il n’intervient pas dans la régulation.",
+      "metrics.water.mode": "Mode",
+      "status.water.mode.with_sensor": "Avec sonde d'eau",
+      "status.water.mode.without_sensor": "Sans sonde d'eau",
+      "metrics.water.emitter": "Émetteur",
+      "status.water.emitter.radiator": "Radiateur",
+      "status.water.emitter.floor": "Plancher chauffant",
+      "metrics.water.temperature": "Température de l'eau",
+      "metrics.water.heat_output_factor": "Puissance de l'émetteur",
+      "metrics.water.too_cold": "Eau trop froide",
+      "status.water.too_cold.true": "Oui : vitesse de chauffe non apprise",
+      "notes.command.water": "La commande est divisée par la puissance de l'émetteur : plus l'eau est froide, moins l'émetteur chauffe, et plus la commande est élevée. Sans sonde d'eau, la commande n'est pas divisée et l'anticipation par la température extérieure est coupée : l'intégrale porte le maintien. Tant que l'eau est trop froide, l'apprentissage de la vitesse de chauffe est suspendu.",
       "graphs.holding.source": "Source du maintien",
       "notes.holding.timeline": "Le bandeau sous les courbes indique la source du maintien : le modèle appris A/B.",
       "notes.room.experimental": "Expérimental : le modèle de pièce est en observation seulement. Ses valeurs servent à l’étude et ne pilotent pas le chauffage.",
@@ -384,6 +398,7 @@
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
       "status.learning.block.paused": "Pause (service)",
+      "status.learning.block.water_missing": "Température de l'eau manquante",
       "groups.model.response": "Modèle de réponse",
       "metrics.response.dead_time": "Temps mort",
       "metrics.response.time_constant": "Constante de temps de réponse",
@@ -522,6 +537,7 @@
       "groups.overview.influence": "Current influence",
       "groups.command.actuator_cycle": "Actuator cycle",
       "groups.command.limitation_chain": "Limitation chain",
+      "groups.command.water": "Hot-water heating with a heating curve",
       "groups.command.contributions": "Control contributions",
       "groups.learning.drift": "Drift and convergence",
       "groups.health.governance": "Governance and thermal decision",
@@ -639,6 +655,8 @@
       "status.integral.unwind_low": "Integral unwind at the lower limit",
       "status.learning.transient_a": "Settling before an A measurement",
       "status.learning.transient_b": "Settling before a B measurement",
+      "status.learning.water_too_cold": "Water too cold: measure skipped",
+      "status.learning.water_output_limited": "Emitter output limited: measure skipped",
       "notes.command.integral": "The integral corrects persistent errors over a few hours. Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.",
       "graphs.command.integral": "Integral history",
       "graphs.command.gains": "PI gains history",
@@ -649,6 +667,17 @@
       "metrics.holding.source.0": "Learned A/B model",
       "metrics.holding.source": "Holding power source",
       "notes.holding": "Holding power comes from the learned A/B model. The room model is observation only: it does not take part in the regulation.",
+      "metrics.water.mode": "Mode",
+      "status.water.mode.with_sensor": "With water sensor",
+      "status.water.mode.without_sensor": "Without water sensor",
+      "metrics.water.emitter": "Emitter",
+      "status.water.emitter.radiator": "Radiator",
+      "status.water.emitter.floor": "Floor heating",
+      "metrics.water.temperature": "Water temperature",
+      "metrics.water.heat_output_factor": "Emitter output",
+      "metrics.water.too_cold": "Water too cold",
+      "status.water.too_cold.true": "Yes: heating rate not learned",
+      "notes.command.water": "The command is divided by the emitter output: the colder the water, the less heat the emitter delivers, and the higher the command. Without a water sensor the command is not divided and the outdoor feed-forward is off: the integral carries the holding power. While the water is too cold, the learning of the heating rate is suspended.",
       "graphs.holding.source": "Holding source",
       "notes.holding.timeline": "The ribbon below the curves shows the holding source: the learned A/B model.",
       "notes.room.experimental": "Experimental: the room model is for observation only. Its values are for study and do not drive the heating.",
@@ -819,6 +848,7 @@
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
       "status.learning.block.paused": "Pause (service)",
+      "status.learning.block.water_missing": "Water temperature missing",
       "groups.model.response": "Response model",
       "metrics.response.dead_time": "Dead time",
       "metrics.response.time_constant": "Response time constant",
@@ -1591,6 +1621,145 @@
           "text_key": "notes.holding",
           "tone": "info",
           "icon": "mdi:information-outline"
+        },
+        {
+          "type": "layout_grid",
+          "title_key": "groups.command.water",
+          "min_width": 210,
+          "items": [
+            {
+              "type": "status",
+              "label_key": "metrics.water.mode",
+              "source": "diagnostic",
+              "path": "live/water/mode",
+              "align": "center",
+              "map": {
+                "with sensor": {
+                  "label_key": "status.water.mode.with_sensor",
+                  "tone": "ok",
+                  "icon": "mdi:thermometer-water"
+                },
+                "without sensor": {
+                  "label_key": "status.water.mode.without_sensor",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-off"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.water.emitter",
+              "source": "diagnostic",
+              "path": "live/water/emitter",
+              "align": "center",
+              "map": {
+                "radiator": {
+                  "label_key": "status.water.emitter.radiator",
+                  "tone": "info",
+                  "icon": "mdi:radiator"
+                },
+                "floor": {
+                  "label_key": "status.water.emitter.floor",
+                  "tone": "info",
+                  "icon": "mdi:heating-coil"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
+            },
+            {
+              "type": "metric_grid",
+              "columns": 2,
+              "metrics": [
+                {
+                  "label_key": "metrics.water.temperature",
+                  "source": "diagnostic",
+                  "path": "live/water/water_temperature",
+                  "unit": "°C",
+                  "digits": 1
+                },
+                {
+                  "label_key": "metrics.water.heat_output_factor",
+                  "source": "diagnostic",
+                  "path": "live/water/heat_output_factor",
+                  "unit": "%",
+                  "digits": 0,
+                  "value_multiplier": 100
+                }
+              ]
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.water.too_cold",
+              "source": "diagnostic",
+              "path": "live/water/water_too_cold",
+              "align": "center",
+              "map": {
+                "true": {
+                  "label_key": "status.water.too_cold.true",
+                  "tone": "warning",
+                  "icon": "mdi:snowflake-alert"
+                },
+                "false": {
+                  "label_key": "status.boolean.false",
+                  "tone": "ok",
+                  "icon": "mdi:check-circle-outline"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
+            }
+          ],
+          "visible_if": {
+            "and": [
+              {
+                "var": "diagnostic/live/water/mode"
+              },
+              {
+                "!=": [
+                  {
+                    "var": "diagnostic/live/water/mode"
+                  },
+                  "off"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "section_note",
+          "text_key": "notes.command.water",
+          "tone": "info",
+          "icon": "mdi:information-outline",
+          "visible_if": {
+            "and": [
+              {
+                "var": "diagnostic/live/water/mode"
+              },
+              {
+                "!=": [
+                  {
+                    "var": "diagnostic/live/water/mode"
+                  },
+                  "off"
+                ]
+              }
+            ]
+          }
         },
         {
           "type": "metric_grid",
@@ -3741,6 +3910,11 @@
               "label_key": "status.learning.block.paused",
               "tone": "warning",
               "icon": "mdi:pause-circle-outline"
+            },
+            "water temperature missing": {
+              "label_key": "status.learning.block.water_missing",
+              "tone": "warning",
+              "icon": "mdi:thermometer-off"
             }
           },
           "fallback": {
@@ -4038,6 +4212,16 @@
                 },
                 "skip: response transient (b)": {
                   "label_key": "status.learning.transient_b",
+                  "tone": "muted",
+                  "icon": "mdi:information-outline"
+                },
+                "skip: water too cold": {
+                  "label_key": "status.learning.water_too_cold",
+                  "tone": "muted",
+                  "icon": "mdi:snowflake-alert"
+                },
+                "skip: water output limited": {
+                  "label_key": "status.learning.water_output_limited",
                   "tone": "muted",
                   "icon": "mdi:information-outline"
                 }
