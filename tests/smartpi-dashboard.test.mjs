@@ -261,8 +261,8 @@ test("the gain delay, its source and the closed-loop time sit next to the PI gai
   const source = sectionPath("command", "live/analysis/control/gain_delay_source");
   assert.deepEqual(source.visible_if, { var: "diagnostic/live/analysis/control/gain_delay_source" });
   for (const [language, label, text, delayLabel, loopLabel] of [
-    ["en", "Gain delay source", /Dead time after a start/, "Gain delay", /^Closed-loop time \(λ\)$/],
-    ["fr", "Origine du retard des gains", /Temps mort après un démarrage/, "Retard des gains", /^Temps de boucle fermée \(λ\)$/]]) {
+    ["en", "Source of the dead time of the gains", /Dead time after a start/, "Dead time of the gains", /^Closed-loop time \(λ\)$/],
+    ["fr", "Origine du temps mort des gains", /Temps mort après un démarrage/, "Temps mort des gains", /^Temps de boucle fermée \(λ\)$/]]) {
     view.language = language;
     assert.match(templateText(view._renderStatus(source)), text);
     assert.equal(translate(dashboard, language, delay.label_key), delayLabel);

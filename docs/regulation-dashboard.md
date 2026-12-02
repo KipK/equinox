@@ -87,8 +87,8 @@ heating and in cooling. `anticipation_c` is shown in `°C` and is 0 when the
 anticipation is off (outside the stable phase, without horizon or without a rising
 or falling slope). `anticipation_horizon_s` is the horizon in use, shown as a compact
 duration like the other durations. `anticipation_horizon_source` is shown as a status:
-**Response model** (the emitter lag of the response model: dead time plus response
-time constant), and without a model **Measurement pulses** (emitter lag kept from the
+**Response model** (the emitter lag of the response model: the dead time plus the rest of
+the emitter lag), and without a model **Measurement pulses** (emitter lag kept from the
 measurement pulses of the direct start), **Dead time** (the reliable dead time after a start), or **None**; an unknown code stays visible with neutral
 styling. A short on-screen note explains the mechanism.
 
@@ -218,8 +218,8 @@ three-column **PI gains** group: `live/control/kp`, `live/control/ki` and
 `live/control/ti_min`. Ti is the effective integral time Kp/Ki in minutes,
 published by SmartPI. When Ki is non-positive, SmartPI publishes `null` and Ti
 renders as `--`; Equinox does not calculate a replacement value. The same group
-shows the delay read by the gain rule (`live/analysis/control/gain_delay_s`,
-**Gain delay**) and the closed-loop time of the rule (`gain_closed_loop_time_s`,
+shows the dead time read by the gain rule (`live/analysis/control/gain_delay_s`,
+**Dead time of the gains**) and the closed-loop time of the rule (`gain_closed_loop_time_s`,
 **Closed-loop time (λ)**), both as durations, and a status below it for
 `gain_delay_source` (`dead time`: the dead time after a start). All three are
 `null` without a reliable dead time (safe gains): the durations render as `--` and
@@ -287,8 +287,8 @@ Model and prediction places A and B dispersion indicators side by side on their
 own compact row, wrapping only when the available width is too narrow.
 Next to the dead time after a start, a **Response model** group reads `live/model/{dead_time_s,response_time_constant_s,response_source,response_confidence}`,
 `live/analysis/control/effective_dead_time_s` and
-`live/analysis/learning/response_model/prediction_rms_c`: dead time, response time
-constant and effective dead time as compact durations, the median prediction error
+`live/analysis/learning/response_model/prediction_rms_c`: dead time, rest of the
+emitter lag (after the dead time) and effective dead time as compact durations, the median prediction error
 in °C, the source of the latest accepted event and the response confidence. `live/analysis/learning/response_model/pending_outliers` counts the events kept aside because they are far from the model in force, waiting for a confirming event (events awaiting confirmation); it is hidden while it is 0 or absent. A
 seven-day graph reads `history/model/effective_dead_time_s` in seconds. Null values
 stay `--`; unknown sources stay raw with neutral styling.
