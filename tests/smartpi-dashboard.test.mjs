@@ -670,7 +670,7 @@ test("command histories resolve integral and PI gains with distinct physical sca
     view.language = language;
     const integralConfig = view._betterHistoryConfig(integral);
     assert.equal(integralConfig.hours, 12);
-    assert.deepEqual(integralConfig.series, [{ entity: "sensor.diag", attribute: ["history", "temperature", "integral_error"], label: language === "fr" ? "Intégrale" : "Integral", unit: "°C·min", group: "integral", color: undefined, forced: true }]);
+    assert.deepEqual(integralConfig.series, [{ entity: "sensor.diag", attribute: ["history", "temperature", "integral_error"], label: language === "fr" ? "Intégrale" : "Integral", unit: "°C·min", group: "integral", color: undefined, scalePreference: undefined, forced: true }]);
     const gainsConfig = view._betterHistoryConfig(gains);
     assert.equal(gainsConfig.hours, integralConfig.hours);
     assert.deepEqual(gainsConfig.series.map((entry) => [entry.attribute.join("/"), entry.label, entry.unit, entry.group]), [

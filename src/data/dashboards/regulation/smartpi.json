@@ -73,6 +73,7 @@
       "metrics.deadband_source": "Source deadband",
       "metrics.deadband_mode": "Mode deadband",
       "metrics.in_deadband": "Dans la bande morte",
+      "metrics.deadband_integral_speed": "Vitesse de l'intégrale",
       "metrics.in_near_band": "Zone proche",
       "metrics.in_deadtime": "Fenêtre de temps mort",
       "metrics.saturation": "Saturation",
@@ -136,10 +137,7 @@
       "status.deadband.power_source.ff_plus_pi": "Feed-forward et PI",
       "status.deadband.p_mode.init": "Initialisation",
       "status.deadband.p_mode.deadband_frozen": "P gelée en zone morte",
-      "status.deadband.p_mode.deadband_quiet": "P nulle en zone morte",
       "status.deadband.p_mode.off": "P hors zone morte",
-      "status.deadband.p_mode.deadband_edge": "P au bord de la zone morte",
-      "status.deadband.p_mode.deadband_edge_pending": "P au bord en attente",
       "status.deadband.p_mode.deadzone_edge": "P au bord de la zone proche",
       "status.saturation.NO_SAT": "Sans saturation",
       "status.saturation.SAT_HI": "Limite haute",
@@ -533,6 +531,7 @@
       "metrics.deadband_source": "Deadband source",
       "metrics.deadband_mode": "Deadband mode",
       "metrics.in_deadband": "In dead band",
+      "metrics.deadband_integral_speed": "Integral speed",
       "metrics.in_near_band": "Near band",
       "metrics.in_deadtime": "Dead time window",
       "metrics.saturation": "Saturation",
@@ -596,10 +595,7 @@
       "status.deadband.power_source.ff_plus_pi": "Feed-forward and PI",
       "status.deadband.p_mode.init": "Initializing",
       "status.deadband.p_mode.deadband_frozen": "P frozen in deadband",
-      "status.deadband.p_mode.deadband_quiet": "P zero in deadband",
       "status.deadband.p_mode.off": "P outside deadband",
-      "status.deadband.p_mode.deadband_edge": "P at deadband edge",
-      "status.deadband.p_mode.deadband_edge_pending": "P at edge pending",
       "status.deadband.p_mode.deadzone_edge": "P at near-band edge",
       "status.saturation.NO_SAT": "No saturation",
       "status.saturation.SAT_HI": "Upper limit",
@@ -2972,25 +2968,10 @@
                   "tone": "muted",
                   "icon": "mdi:snowflake"
                 },
-                "deadband_quiet": {
-                  "label_key": "status.deadband.p_mode.deadband_quiet",
-                  "tone": "muted",
-                  "icon": "mdi:minus-circle-outline"
-                },
                 "off": {
                   "label_key": "status.deadband.p_mode.off",
                   "tone": "muted",
                   "icon": "mdi:power"
-                },
-                "deadband_edge": {
-                  "label_key": "status.deadband.p_mode.deadband_edge",
-                  "tone": "info",
-                  "icon": "mdi:circle-outline"
-                },
-                "deadband_edge_pending": {
-                  "label_key": "status.deadband.p_mode.deadband_edge_pending",
-                  "tone": "info",
-                  "icon": "mdi:timer-sand"
                 },
                 "deadzone_edge": {
                   "label_key": "status.deadband.p_mode.deadzone_edge",
@@ -3004,6 +2985,14 @@
                 "icon": "mdi:help-circle-outline"
               },
               "fallback_show_value": true
+            },
+            {
+              "type": "value",
+              "label_key": "metrics.deadband_integral_speed",
+              "source": "diagnostic",
+              "path": "live/analysis/control/deadband_integral_percent",
+              "unit": "%",
+              "digits": 0
             }
           ]
         },

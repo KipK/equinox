@@ -3,7 +3,7 @@
   "source": {
     "repository": "vtherm_smartpi",
     "branch": "master",
-    "revision": "a7e11cc",
+    "revision": "329e007",
     "version": "1.0-dev",
     "live": "tests/fixtures/published_diagnostics_paths.json",
     "additional_live": [
@@ -21,6 +21,7 @@
     "analysis.control.anticipation_horizon_source",
     "analysis.control.aw_du",
     "analysis.control.cycle_min",
+    "analysis.control.deadband_integral_percent",
     "analysis.control.effective_dead_time_s",
     "analysis.control.error_filtered",
     "analysis.control.error_p",

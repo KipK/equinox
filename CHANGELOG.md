@@ -2,8 +2,9 @@
 
 All notable changes to Equinox will be documented in this file.
 
-## Unreleased
+## 0.5.0-rc.4
 
+- SmartPI 1.0.0-rc.5: the dead band group of Model and prediction shows the integral speed in the dead band (in % of its normal speed, 0 when frozen). The proportional modes of the removed option "Allow damped P near deadband edge" are no longer listed.
 - SmartPI history graphs follow the richer recorded diagnostics. Command: "Why the command moves" (calculated and applied command, feed-forward, proportional and integral terms, integral mode and governance regime ribbons), "Outdoor temperature and holding power" and, with hot-water heating, a "Hot water" graph (water temperature, emitter output factor, command). Target approach: the recorded setpoint and the control phase ribbon. Model and prediction: a "Response model" graph (dead time, rest of the emitter lag, effective dead time, anticipation horizon). Learning: A and B with the stage, block reason, latest reason and calibration state ribbons. Ribbons show the values as SmartPI publishes them.
 
 ## 0.5.0-rc.3
