@@ -156,10 +156,9 @@
       "actions.force_calibration.confirm": "Smart PI lancera une calibration si l'état actuel le permet.",
       "actions.reset_integral": "Réinitialiser l'intégrale",
       "actions.reset_integral.confirm": "Smart PI remettra le terme intégral à zéro sans effacer le modèle appris.",
-      "graphs.command.title": "Commande Smart PI",
+      "graphs.command.title": "Pourquoi la commande bouge",
       "graphs.command.applied": "Commande appliquée",
       "graphs.command.command": "Commande calculée",
-      "graphs.command.pi": "Branche PI",
       "graphs.command.ff": "Feed-forward total",
       "graphs.overview.title": "Température, consigne et puissance (6 h)",
       "graphs.overview.temperature": "Température mesurée",
@@ -178,7 +177,7 @@
       "notes.approach.anticipation": "En phase stable, la température mesurée est corrigée de la distance que la pièce va parcourir pendant le temps entre une commande et son effet (au plus 1 °C). La correction est nulle hors phase stable, sans horizon ou sans pente de la température. L'horizon est le retard de l'émetteur du modèle de réponse (le temps mort plus le reste du retard de l'émetteur) quand il est publié ; sans modèle, il vient des impulsions de mesure du démarrage direct quand elles ont donné un retard de l'émetteur, à défaut du temps mort après un démarrage.",
       "graphs.approach.temperature": "Température mesurée, température anticipée et consigne",
       "graphs.approach.command": "Commande calculée et commande appliquée",
-      "notes.approach.history": "Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.",
+      "notes.approach.history": "Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne, avec la phase de régulation en bandeau dessous. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.",
       "metrics.ti": "Temps intégral effectif (Ti)",
       "groups.command.gains": "Gains PI",
       "metrics.learning_stage": "Phase d'apprentissage",
@@ -413,7 +412,6 @@
       "status.response.confidence.provisional": "Provisoire",
       "status.response.confidence.dead_time_assumed": "Temps mort supposé",
       "notes.model.response": "Le modèle de réponse décrit comment la pièce répond à la puissance : un temps mort (le début de la réponse), puis le reste du retard de l'émetteur après le temps mort (émetteur, air et masse proche ensemble). Le retard de l'émetteur, le temps moyen d'arrivée de la chaleur, est le temps mort plus ce reste. Le temps mort effectif est le temps mort plus la moitié du reste du retard de l'émetteur. L'erreur de prédiction indique si le modèle prévoit bien les nouveaux événements. Ce modèle est lu par l'apprentissage de A et B, l'anticipation (son horizon), les maintiens de l'intégrale, la bande proche de la consigne et les limites des impulsions de calibration.",
-      "graphs.model.effective_dead_time": "Temps mort effectif",
       "status.anticipation.source.response_model": "Modèle de réponse",
       "metrics.near_band_source": "Origine de la zone proche",
       "status.near_band_source.model": "Calculée par le modèle",
@@ -452,7 +450,19 @@
       "notes.room.data": "Une raison d’exclusion indique que les données courantes ne servent pas au modèle de pièce. « -- » signifie qu’aucune raison n’est fournie : les données sont valides.",
       "metrics.room.used": "Utilisé par la régulation",
       "metrics.room.used.true": "Oui",
-      "metrics.room.used.false": "Non (observation)"
+      "metrics.room.used.false": "Non (observation)",
+      "graphs.command.p": "Terme proportionnel",
+      "graphs.command.i": "Terme intégral",
+      "notes.command.why": "Les courbes montrent la commande calculée par SmartPI, la commande appliquée, le feed-forward et les termes proportionnel et intégral ; les bandeaux dessous indiquent le mode de l'intégrale et le régime de gouvernance tels que SmartPI les publie. Survolez un segment pour lire sa valeur.",
+      "graphs.holding.title": "Température extérieure et puissance de maintien",
+      "graphs.holding.outdoor": "Température extérieure",
+      "graphs.approach.phase": "Phase de régulation",
+      "graphs.model.response": "Modèle de réponse",
+      "graphs.model.horizon": "Horizon d'anticipation (retard de l'émetteur utilisé)",
+      "graphs.learning.title": "Apprentissage : A et B, phase et raisons",
+      "notes.learning.history": "Les bandeaux sous les courbes indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie. Survolez un segment pour lire sa valeur.",
+      "graphs.water.title": "Eau chaude",
+      "graphs.water.output": "Facteur de puissance de l'émetteur (1 = pleine puissance)"
     },
     "en": {
       "sections.overview.title": "Overview",
@@ -606,10 +616,9 @@
       "actions.force_calibration.confirm": "Smart PI will start calibration if the current state allows it.",
       "actions.reset_integral": "Reset integral",
       "actions.reset_integral.confirm": "Smart PI will set the integral term to zero without clearing the learned model.",
-      "graphs.command.title": "Smart PI command",
+      "graphs.command.title": "Why the command moves",
       "graphs.command.applied": "Applied command",
       "graphs.command.command": "Calculated command",
-      "graphs.command.pi": "PI branch",
       "graphs.command.ff": "Total feed-forward",
       "graphs.overview.title": "Temperature, setpoint and power (6h)",
       "graphs.overview.temperature": "Measured temperature",
@@ -628,7 +637,7 @@
       "notes.approach.anticipation": "In the stable phase, the measured temperature is corrected by the distance the room is about to travel during the time between a command and its effect (at most 1 °C). The correction is zero outside the stable phase, without a horizon or without a temperature slope. The horizon is the emitter lag of the response model (the dead time plus the rest of the emitter lag) when it is published; without a model, it comes from the measurement pulses of the direct start when they gave an emitter lag, else from the dead time after a start.",
       "graphs.approach.temperature": "Measured temperature, anticipated temperature and setpoint",
       "graphs.approach.command": "Calculated and applied command",
-      "notes.approach.history": "The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.",
+      "notes.approach.history": "The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint, with the control phase as a ribbon below. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.",
       "metrics.ti": "Effective integral time (Ti)",
       "groups.command.gains": "PI gains",
       "metrics.learning_stage": "Learning stage",
@@ -863,7 +872,6 @@
       "status.response.confidence.provisional": "Provisional",
       "status.response.confidence.dead_time_assumed": "Dead time assumed",
       "notes.model.response": "The response model describes how the room answers the power: a dead time (the start of the response), then the rest of the emitter lag after the dead time (emitter, air and nearby mass together). The emitter lag, the mean arrival time of the heat, is the dead time plus that rest. The effective dead time is the dead time plus half of the rest of the emitter lag. The prediction error tells how well the model predicts new events. This model is read by the learning of A and B, the anticipation (its horizon), the integral holds, the near band and the limits of the calibration pulses.",
-      "graphs.model.effective_dead_time": "Effective dead time",
       "status.anticipation.source.response_model": "Response model",
       "metrics.near_band_source": "Near band source",
       "status.near_band_source.model": "Computed from the model",
@@ -902,7 +910,19 @@
       "notes.room.data": "An exclusion reason means the data currently recorded are not used by the room model. \"--\" means no reason is given: the data are valid.",
       "metrics.room.used": "Used by the regulation",
       "metrics.room.used.true": "Yes",
-      "metrics.room.used.false": "No (observation only)"
+      "metrics.room.used.false": "No (observation only)",
+      "graphs.command.p": "Proportional term",
+      "graphs.command.i": "Integral term",
+      "notes.command.why": "The curves show the command SmartPI calculated, the one it applied, the feed-forward and the proportional and integral terms; the ribbons below show the integral mode and the governance regime as SmartPI publishes them. Hover a segment to read its value.",
+      "graphs.holding.title": "Outdoor temperature and holding power",
+      "graphs.holding.outdoor": "Outdoor temperature",
+      "graphs.approach.phase": "Control phase",
+      "graphs.model.response": "Response model",
+      "graphs.model.horizon": "Anticipation horizon (emitter lag in use)",
+      "graphs.learning.title": "Learning: A and B, stage and reasons",
+      "notes.learning.history": "The ribbons below the curves show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them. Hover a segment to read its value.",
+      "graphs.water.title": "Hot water",
+      "graphs.water.output": "Emitter output factor (1 = full output)"
     }
   },
   "sections": [
@@ -1762,6 +1782,59 @@
           }
         },
         {
+          "type": "history",
+          "title_key": "graphs.water.title",
+          "range": "12h",
+          "series": [
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/water/water_temperature",
+              "label_key": "metrics.water.temperature",
+              "unit": "°C",
+              "scale_group": "water",
+              "scale_preference": "primary"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/water/heat_output_factor",
+              "label_key": "graphs.water.output",
+              "scale_group": "water",
+              "scale_preference": "secondary"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/power/command_percent",
+              "label_key": "graphs.command.command",
+              "unit": "%",
+              "scale_group": "water_command"
+            }
+          ],
+          "options": {
+            "tooltip": true,
+            "legend": true,
+            "scales": true,
+            "tools": false,
+            "date_picker": false,
+            "entity_picker": false,
+            "range_picker": false
+          },
+          "visible_if": {
+            "and": [
+              {
+                "var": "diagnostic/live/water/mode"
+              },
+              {
+                "!=": [
+                  {
+                    "var": "diagnostic/live/water/mode"
+                  },
+                  "off"
+                ]
+              }
+            ]
+          }
+        },
+        {
           "type": "metric_grid",
           "title_key": "groups.command.gains",
           "columns": 3,
@@ -1836,13 +1909,6 @@
           "series": [
             {
               "entity": "$diagnostic_entity",
-              "attribute": "history/power/applied_percent",
-              "label_key": "graphs.command.applied",
-              "unit": "%",
-              "scale_group": "power"
-            },
-            {
-              "entity": "$diagnostic_entity",
               "attribute": "history/power/command_percent",
               "label_key": "graphs.command.command",
               "unit": "%",
@@ -1850,8 +1916,8 @@
             },
             {
               "entity": "$diagnostic_entity",
-              "attribute": "history/power/pi_percent",
-              "label_key": "graphs.command.pi",
+              "attribute": "history/power/applied_percent",
+              "label_key": "graphs.command.applied",
               "unit": "%",
               "scale_group": "power"
             },
@@ -1864,9 +1930,73 @@
             },
             {
               "entity": "$diagnostic_entity",
+              "attribute": "history/power/p_percent",
+              "label_key": "graphs.command.p",
+              "unit": "%",
+              "scale_group": "power"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/power/i_percent",
+              "label_key": "graphs.command.i",
+              "unit": "%",
+              "scale_group": "power"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/temperature/integral_mode",
+              "label_key": "metrics.integral_mode",
+              "scale_group": "power"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/governance/regime",
+              "label_key": "metrics.governance",
+              "scale_group": "power"
+            }
+          ],
+          "options": {
+            "tooltip": true,
+            "legend": true,
+            "scales": true,
+            "tools": false,
+            "date_picker": false,
+            "entity_picker": false,
+            "range_picker": false
+          }
+        },
+        {
+          "type": "section_note",
+          "text_key": "notes.command.why",
+          "tone": "info",
+          "icon": "mdi:information-outline"
+        },
+        {
+          "type": "history",
+          "title_key": "graphs.holding.title",
+          "range": "12h",
+          "series": [
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/temperature/outdoor",
+              "label_key": "graphs.holding.outdoor",
+              "unit": "°C",
+              "scale_group": "holding",
+              "scale_preference": "secondary"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/power/ff_percent",
+              "label_key": "graphs.command.ff",
+              "unit": "%",
+              "scale_group": "holding",
+              "scale_preference": "primary"
+            },
+            {
+              "entity": "$diagnostic_entity",
               "attribute": "history/feedforward/source",
               "label_key": "graphs.holding.source",
-              "scale_group": "power"
+              "scale_group": "holding"
             }
           ],
           "options": {
@@ -2074,10 +2204,16 @@
               "scale_group": "temperature"
             },
             {
-              "entity": "$climate_entity",
-              "attribute": "temperature",
+              "entity": "$diagnostic_entity",
+              "attribute": "history/temperature/setpoint",
               "label_key": "metrics.user_setpoint",
               "unit": "°C",
+              "scale_group": "temperature"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/control/phase",
+              "label_key": "graphs.approach.phase",
               "scale_group": "temperature"
             }
           ],
@@ -2394,15 +2530,36 @@
             },
             {
               "type": "history",
-              "title_key": "graphs.model.effective_dead_time",
+              "title_key": "graphs.model.response",
               "range": "7d",
               "series": [
                 {
                   "entity": "$diagnostic_entity",
+                  "attribute": "history/model/dead_time_s",
+                  "label_key": "metrics.response.dead_time",
+                  "unit": "s",
+                  "scale_group": "deadtime"
+                },
+                {
+                  "entity": "$diagnostic_entity",
+                  "attribute": "history/model/response_time_constant_s",
+                  "label_key": "metrics.response.time_constant",
+                  "unit": "s",
+                  "scale_group": "deadtime"
+                },
+                {
+                  "entity": "$diagnostic_entity",
                   "attribute": "history/model/effective_dead_time_s",
                   "label_key": "metrics.response.effective_dead_time",
-                  "scale_group": "deadtime",
-                  "unit": "s"
+                  "unit": "s",
+                  "scale_group": "deadtime"
+                },
+                {
+                  "entity": "$diagnostic_entity",
+                  "attribute": "history/control/anticipation_horizon_s",
+                  "label_key": "graphs.model.horizon",
+                  "unit": "s",
+                  "scale_group": "deadtime"
                 }
               ],
               "options": {
@@ -4234,6 +4391,66 @@
               "fallback_show_value": true
             }
           ]
+        },
+        {
+          "type": "history",
+          "title_key": "graphs.learning.title",
+          "range": "24h",
+          "series": [
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/model/a",
+              "label_key": "graphs.model.a",
+              "unit": "°C/min",
+              "scale_group": "coefficients"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/model/b",
+              "label_key": "graphs.model.b",
+              "unit": "min⁻¹",
+              "scale_group": "coefficients"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/learning/stage",
+              "label_key": "metrics.learning_stage",
+              "scale_group": "coefficients"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/learning/block_reason",
+              "label_key": "metrics.learning_block_reason",
+              "scale_group": "coefficients"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/learning/last_reason",
+              "label_key": "metrics.learning_last_reason",
+              "scale_group": "coefficients"
+            },
+            {
+              "entity": "$diagnostic_entity",
+              "attribute": "history/calibration/state",
+              "label_key": "metrics.calibration_state",
+              "scale_group": "coefficients"
+            }
+          ],
+          "options": {
+            "tooltip": true,
+            "legend": true,
+            "scales": true,
+            "tools": false,
+            "date_picker": false,
+            "entity_picker": false,
+            "range_picker": false
+          }
+        },
+        {
+          "type": "section_note",
+          "text_key": "notes.learning.history",
+          "tone": "info",
+          "icon": "mdi:information-outline"
         },
         {
           "type": "section_note",

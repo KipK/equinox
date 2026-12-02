@@ -65,7 +65,7 @@ The existing section IDs remain valid for selection, desktop navigation and
 the mobile section menu.
 
 The built-in definition requires SmartPI diagnostic schema v2. It reads current
-controller data directly from `live/...` and its seventeen historical series from
+controller data directly from `live/...` and its recorded series from
 `history/...`; it does not branch on SmartPI debug mode or reconstruct controller
 state. The only derived live metrics divide published loss by heating response
 to compare the models’ static holding-power ratios. Published `live/power/*_percent` values are already percentages.
@@ -93,44 +93,71 @@ measurement pulses of the direct start), **Dead time** (the reliable dead time a
 styling. A short on-screen note explains the mechanism.
 
 The section also compares the recorded indoor temperature, the recorded anticipated
-temperature (`history/temperature/anticipated`) and the climate user setpoint in a
-°C graph, then calculated and applied commands in a separate % graph. When the
+temperature (`history/temperature/anticipated`) and the recorded setpoint
+(`history/temperature/setpoint`) in a °C graph, with the control phase
+(`history/control/phase`) as a text ribbon below, then calculated and applied commands in a separate % graph. When the
 anticipated curve reaches the setpoint before the measured one, the command drops
 ahead of time. Both use
 a 6-hour window. Applied power is an actuator command, not a measurement of
 delivered heat.
 
-The seventeen diagnostic Recorder series (SmartPI 1.0) are:
+The diagnostic Recorder series (SmartPI 1.0) are:
 
 - `history/temperature/indoor`
 - `history/temperature/anticipated`
+- `history/temperature/setpoint`
+- `history/temperature/outdoor`
 - `history/temperature/integral_error`
+- `history/temperature/integral_mode` (text timeline)
 - `history/control/kp`
 - `history/control/ki`
+- `history/control/phase` (text timeline)
+- `history/control/anticipation_horizon_s`
 - `history/power/applied_percent`
 - `history/power/command_percent`
 - `history/power/pi_percent`
+- `history/power/p_percent`
+- `history/power/i_percent`
 - `history/power/ff_percent`
+- `history/governance/regime` (text timeline)
 - `history/model/a`
 - `history/model/b`
+- `history/model/dead_time_s`
+- `history/model/response_time_constant_s`
 - `history/model/effective_dead_time_s`
+- `history/learning/stage` (text timeline)
+- `history/learning/block_reason` (text timeline)
+- `history/learning/last_reason` (text timeline)
+- `history/calibration/state` (text timeline)
+- `history/water/water_temperature`
+- `history/water/heat_output_factor`
 - `history/feedforward/source` (text timeline)
 - `history/room_model/a`
 - `history/room_model/b_eq`
 - `history/room_model/forecast_error_1h_c`
 - `history/room_model/forecast_error_12h_c`
 
+The setpoint, outdoor temperature, integral mode, proportional and integral terms,
+anticipation horizon, text states and water values are `null` when their block is
+missing. A text timeline is rendered by ha-better-history as a ribbon of colored
+segments, never as a numeric curve; the ribbon shows the strings as SmartPI publishes
+them (the library has no value-to-label mapping), and the tooltip gives the raw value.
+`history/power/pi_percent` is recorded but not drawn: the graphs show its proportional
+and integral terms.
+
 Command displays `live/feedforward/source`, always the learned A/B model, in
 French or English. The holding power comes from that model in every mode; the
 room model is observation only. A source change is absorbed by the integral
-rather than causing a command jump. The power history overlays FF and PI on the
-same percentage axis. `history/feedforward/source` shares that graph's group and
-is rendered by ha-better-history as a text ribbon, never a numeric curve.
+rather than causing a command jump.
 
-The six additional series are always published, with `null` for values not
-computed. Old recorded periods may lack them. No live values are substituted
-for missing history, and the applied power remains a command rather than a
-measurement of delivered heat.
+Command shows two graphs of the power history. **Why the command moves** draws the
+calculated command, the applied command, the feed-forward and the proportional and
+integral terms on one percentage axis, with the integral mode and the governance regime
+as ribbons. **Outdoor temperature and holding power** draws the outdoor temperature (°C,
+secondary axis) and the feed-forward (%), with `history/feedforward/source` as a ribbon
+of the same group. Old recorded periods may lack series; no live values are substituted
+for missing history, and the applied power remains a command rather than a measurement
+of delivered heat.
 
 When the SmartPI option Hot-water heating with a heating curve is on
 (`live/water/mode` is not `off`), Command shows a group with the mode (with or
@@ -140,7 +167,9 @@ emitter delivers; the command is divided by it) and `live/water/water_too_cold`,
 during which the learning of the heating rate is skipped. The group is hidden
 when the mode is `off` or absent. Learning translates the reasons
 `skip: water too cold`, `skip: water output limited` and the block reason
-`water temperature missing`.
+`water temperature missing`. While the mode is on, a **Hot water** graph below the group
+draws `history/water/water_temperature` (°C), `history/water/heat_output_factor` (secondary
+axis, as published: 1 is full output) and the calculated command (%).
 
 #### Room model / Modèle de pièce
 
@@ -225,7 +254,7 @@ shows the dead time read by the gain rule (`live/analysis/control/gain_delay_s`,
 `null` without a reliable dead time (safe gains): the durations render as `--` and
 the source status is hidden.
 
-Below the existing power history, Command shows two additional 12-hour graphs:
+Below the power graphs, Command shows two additional 12-hour graphs:
 the integral state in **°C·min**, then **Kp and Ki** together. The gains share a
 time axis with separate Y axes because their units differ: Kp is `1/°C`, Ki is
 `1/(°C·min)`. They use a dedicated group separate from power and temperature.
@@ -277,6 +306,11 @@ With the direct start, `live/learning/stage` reads **Measurement pulses**,
 `live/model/confidence` `ab_learning` reads like the bootstrap confidence, and
 Overview shows a measurement-pulses notice while `live/control/phase` is `Learning`.
 
+A 24-hour **Learning** graph draws `history/model/a` and `history/model/b` with the learning
+stage (`history/learning/stage`), the block reason (`history/learning/block_reason`), the
+latest reason (`history/learning/last_reason`) and the calibration state
+(`history/calibration/state`) as ribbons that show the published strings.
+
 The learning notes explain that A uses estimated delivered power, that transient
 responses and insufficient sensor variation can delay a window, and that A can
 change when B is refined without a new A measurement. The learning reason
@@ -290,7 +324,8 @@ Next to the dead time after a start, a **Response model** group reads `live/mode
 `live/analysis/learning/response_model/prediction_rms_c`: dead time, rest of the
 emitter lag (after the dead time) and effective dead time as compact durations, the median prediction error
 in °C, the source of the latest accepted event and the response confidence. `live/analysis/learning/response_model/pending_outliers` counts the events kept aside because they are far from the model in force, waiting for a confirming event (events awaiting confirmation); it is hidden while it is 0 or absent. A
-seven-day graph reads `history/model/effective_dead_time_s` in seconds. Null values
+seven-day **Response model** graph reads `history/model/{dead_time_s,response_time_constant_s,effective_dead_time_s}`
+and `history/control/anticipation_horizon_s` (the emitter lag in use) in seconds. Null values
 stay `--`; unknown sources stay raw with neutral styling.
 Only the dead time after a start of the active mode is shown: one row, its
 reliability and the last wait outcome follow the thermostat mode, read from
@@ -307,7 +342,7 @@ prove a successful detection. Each retained outcome describes the last wait for
 that direction: `detected` is successful, `timeout` is a warning, and `aborted`
 is a neutral interruption after a power transition. Missing outcomes remain
 `--`; unknown codes remain visible with neutral styling. No countdown or timeout
-is inferred by Equinox. These live diagnostics are separate from the seventeen Recorder series,
+is inferred by Equinox. These live diagnostics are separate from the Recorder series,
 and an entity can leave them absent.
 
 Overview and Protections translate `I:OVERRIDE(guard_cut)` as **Thermal protection
@@ -346,7 +381,7 @@ The configuration and actual renderer methods are covered by
 documentation examples, anticipation values and horizon sources, missing/null/zero values,
 unknown enums, HEAT/COOL units, Ti, response model, calibration, detector waits/outcomes, early
 initial-learning collection and early publication, pause notices, the calibration
-notice in any letter case, thermal protection cuts, the seventeen Recorder paths, room-model ratios and
+notice in any letter case, thermal protection cuts, the Recorder paths, room-model ratios and
 forecast comparisons, quiet periods and data quality, source timelines and desktop/mobile
 selection templates. The reference fixture in
 `tests/fixtures/smartpi-diagnostics-paths.json` copies the published paths from

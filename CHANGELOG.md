@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## Unreleased
+
+- SmartPI history graphs follow the richer recorded diagnostics. Command: "Why the command moves" (calculated and applied command, feed-forward, proportional and integral terms, integral mode and governance regime ribbons), "Outdoor temperature and holding power" and, with hot-water heating, a "Hot water" graph (water temperature, emitter output factor, command). Target approach: the recorded setpoint and the control phase ribbon. Model and prediction: a "Response model" graph (dead time, rest of the emitter lag, effective dead time, anticipation horizon). Learning: A and B with the stage, block reason, latest reason and calibration state ribbons. Ribbons show the values as SmartPI publishes them.
+
 ## 0.5.0-rc.3
 
 - SmartPI hot-water heating with a heating curve: Command shows, when the option is on, the mode (with or without water sensor), the emitter type, the supply water temperature, the emitter output in % and whether the water is too cold to learn the heating rate. Learning explains the new reasons (water too cold, emitter output limited, water temperature missing), in French and English.

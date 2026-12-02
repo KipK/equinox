@@ -170,7 +170,7 @@ test("the approach section no longer binds a trajectory, a filtered setpoint or 
   }
   assert.ok(![...nodes].some((entry) => typeof entry.path === "string" && entry.path.startsWith("live/setpoint/") && entry.path !== "live/setpoint/boost_active"));
   const thermal = section("anticipation").items.find((entry) => entry.type === "history");
-  assert.deepEqual(thermal.series.map((entry) => entry.attribute), ["history/temperature/indoor", "history/temperature/anticipated", "temperature"]);
+  assert.deepEqual(thermal.series.map((entry) => entry.attribute), ["history/temperature/indoor", "history/temperature/anticipated", "history/temperature/setpoint", "history/control/phase"]);
 });
 
 test("anticipation values keep their sign, zero and unit, and read as a readable duration", () => {
@@ -638,30 +638,32 @@ test("hot-water heating shows its group in Command only when the option is on, a
   }
 });
 
-test("history covers all seventeen published Recorder paths and keeps compact approach graphs separate", () => {
+// Recorded but not drawn: the PI sum is shown as its proportional and integral terms.
+const recordedOnly = new Set(["history/power/pi_percent"]);
+
+test("history draws every published Recorder path except the recorded-only ones and keeps compact approach graphs separate", () => {
   const histories = nodes.filter((entry) => entry.type === "history");
   const diagnosticPaths = new Set(histories.flatMap((entry) => entry.series).filter((entry) => entry.entity === "$diagnostic_entity").map((entry) => entry.attribute));
   assert.equal(published.source.version, "1.0-dev");
-  assert.equal(diagnosticPaths.size, 17);
-  assert.deepEqual(diagnosticPaths, new Set(published.history.map((path) => `history/${path}`)));
+  assert.deepEqual(diagnosticPaths, new Set(published.history.map((path) => `history/${path}`).filter((path) => !recordedOnly.has(path))));
   const [thermal, command] = section("anticipation").items.filter((entry) => entry.type === "history");
   assert.equal(thermal.range, "6h");
   assert.equal(command.range, thermal.range);
-  assert.ok(thermal.series.every((entry) => entry.scale_group === "temperature" && entry.unit === "°C"));
+  assert.ok(thermal.series.every((entry) => entry.scale_group === "temperature" && (entry.unit === "°C" || entry.attribute === "history/control/phase")));
   assert.ok(command.series.every((entry) => entry.scale_group === "power" && entry.unit === "%"));
   const view = renderer({});
   const config = view._betterHistoryConfig(thermal);
   assert.equal(config.debugPerformance, false);
-  assert.ok(config.series.some((entry) => entry.entity === "climate.test" && entry.attribute.join("/") === "temperature"));
-  assert.equal(config.series.length, 3);
+  assert.ok(config.series.every((entry) => entry.entity === "sensor.diag"));
+  assert.equal(config.series.length, 4);
   assert.ok(config.series.some((entry) => entry.attribute.join("/") === "history/temperature/anticipated"));
-  assert.ok(config.series.every((entry) => !entry.attribute.join("/").includes("setpoint/")));
+  assert.ok(config.series.some((entry) => entry.attribute.join("/") === "history/temperature/setpoint"));
 });
 
 test("command histories resolve integral and PI gains with distinct physical scales and translated labels", () => {
   const histories = section("command").items.filter((entry) => entry.type === "history");
-  assert.deepEqual(histories.map((entry) => entry.title_key), ["graphs.command.title", "graphs.command.integral", "graphs.command.gains"]);
-  const [, integral, gains] = histories;
+  assert.deepEqual(histories.map((entry) => entry.title_key), ["graphs.water.title", "graphs.command.title", "graphs.holding.title", "graphs.command.integral", "graphs.command.gains"]);
+  const [, , , integral, gains] = histories;
   const units = JSON.parse(readFileSync(new URL("../src/data/attributes.json", import.meta.url)));
   for (const language of ["en", "fr"]) {
     const view = renderer({});
@@ -803,7 +805,7 @@ test("room identification guidance handles learning, coarse sensors, unsupported
 
 test("feedforward has one published source with its history ribbon and the wall power view is gone", () => {
   const current = sectionPath("command", "live/feedforward/source");
-  const chart = section("command").items.find((item) => item.title_key === "graphs.command.title");
+  const chart = section("command").items.find((item) => item.title_key === "graphs.holding.title");
   assert.deepEqual(Object.keys(current.map), ["learned model"]);
   for (const language of ["en", "fr"]) {
     const view = renderer({ feedforward: { source: "learned model" } });
@@ -813,12 +815,12 @@ test("feedforward has one published source with its history ribbon and the wall 
     assert.match(text, language === "fr" ? /Modèle appris/ : /Learned A\/B model/);
     const config = view._betterHistoryConfig(chart);
     const ribbon = config.series.find((item) => item.attribute?.join("/") === "history/feedforward/source");
-    assert.equal(ribbon.group, "power");
+    assert.equal(ribbon.group, "holding");
     assert.equal(ribbon.unit, undefined);
     assert.equal(ribbon.entity, "sensor.diag");
-    const powers = config.series.filter((item) => ["history/power/ff_percent", "history/power/pi_percent"].includes(item.attribute?.join("/")));
-    assert.equal(powers.length, 2);
-    assert.ok(powers.every((item) => item.group === ribbon.group && item.unit === "%"));
+    const power = config.series.filter((item) => item.attribute?.join("/") === "history/power/ff_percent");
+    assert.equal(power.length, 1);
+    assert.ok(power.every((item) => item.group === ribbon.group && item.unit === "%"));
   }
   assert.doesNotMatch(JSON.stringify(dashboard), /feedforward\/wall_power_percent|room model \(/u);
   for (const value of [0, 12.5, -12.5, null, undefined]) {
@@ -973,4 +975,66 @@ test("room model refusals use the current quiet-period wording and cover the hea
   }
   // Waiting reasons keep the status at `learning`, so no `not identified` status exists for them.
   assert.ok(!Object.keys(status.map).some((key) => /recorded data|heat balance to check|second series/u.test(key)));
+});
+
+test("history charts of the command, response model, learning and hot water read the recorded series with translated labels", () => {
+  const find = (id, title) => section(id).items.flatMap((item) => [item, ...(item.items ?? [])]).find((item) => item.title_key === title);
+  const expected = [
+    ["command", "graphs.command.title", "12h", [
+      ["history/power/command_percent", "Calculated command", "%", "power"],
+      ["history/power/applied_percent", "Applied command", "%", "power"],
+      ["history/power/ff_percent", "Total feed-forward", "%", "power"],
+      ["history/power/p_percent", "Proportional term", "%", "power"],
+      ["history/power/i_percent", "Integral term", "%", "power"],
+      ["history/temperature/integral_mode", "Integral mode", undefined, "power"],
+      ["history/governance/regime", "Governance regime", undefined, "power"]
+    ]],
+    ["command", "graphs.holding.title", "12h", [
+      ["history/temperature/outdoor", "Outdoor temperature", "°C", "holding"],
+      ["history/power/ff_percent", "Total feed-forward", "%", "holding"],
+      ["history/feedforward/source", "Holding source", undefined, "holding"]
+    ]],
+    ["command", "graphs.water.title", "12h", [
+      ["history/water/water_temperature", "Water temperature", "°C", "water"],
+      ["history/water/heat_output_factor", "Emitter output factor (1 = full output)", undefined, "water"],
+      ["history/power/command_percent", "Calculated command", "%", "water_command"]
+    ]],
+    ["model", "graphs.model.response", "7d", [
+      ["history/model/dead_time_s", "Dead time", "s", "deadtime"],
+      ["history/model/response_time_constant_s", "Rest of the emitter lag (after the dead time)", "s", "deadtime"],
+      ["history/model/effective_dead_time_s", "Effective dead time", "s", "deadtime"],
+      ["history/control/anticipation_horizon_s", "Anticipation horizon (emitter lag in use)", "s", "deadtime"]
+    ]],
+    ["learning", "graphs.learning.title", "24h", [
+      ["history/model/a", "A - Signed response (heat + / cool -)", "°C/min", "coefficients"],
+      ["history/model/b", "B - Thermal losses", "min⁻¹", "coefficients"],
+      ["history/learning/stage", "Learning stage", undefined, "coefficients"],
+      ["history/learning/block_reason", "Learning blocked by", undefined, "coefficients"],
+      ["history/learning/last_reason", "Latest reason", undefined, "coefficients"],
+      ["history/calibration/state", "Calibration", undefined, "coefficients"]
+    ]]
+  ];
+  for (const [id, title, range, series] of expected) {
+    const chart = find(id, title);
+    assert.ok(chart, title);
+    assert.equal(chart.range, range);
+    const config = renderer({})._betterHistoryConfig(chart);
+    assert.deepEqual(config.series.map((item) => [item.attribute.join("/"), item.label, item.unit, item.group]), series);
+    assert.ok(config.series.every((item) => item.entity === "sensor.diag"));
+  }
+  const view = renderer({});
+  view.language = "fr";
+  assert.equal(view._betterHistoryConfig(find("model", "graphs.model.response")).series[1].label, "Reste du retard de l'émetteur (après le temps mort)");
+  const outdoor = view._betterHistoryConfig(find("command", "graphs.holding.title")).series[0];
+  assert.equal(outdoor.scalePreference, "secondary");
+  assert.equal(view._betterHistoryConfig(find("command", "graphs.water.title")).series[1].scalePreference, "secondary");
+});
+
+test("the hot water chart is shown only while the water mode is on", () => {
+  const chart = section("command").items.find((item) => item.title_key === "graphs.water.title");
+  const visible = (live) => renderer(live)._conditionMatches(chart.visible_if);
+  assert.equal(visible(undefined), false);
+  assert.equal(visible({ water: { mode: "off" } }), false);
+  assert.equal(visible({ water: { mode: "with sensor" } }), true);
+  assert.equal(visible({ water: { mode: "without sensor" } }), true);
 });
