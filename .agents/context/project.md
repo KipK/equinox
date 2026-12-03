@@ -27,8 +27,8 @@
 
 ## Branch lines
 
-- Each branch line follows one generation of the SmartPI diagnostics contract; a card feature is written on the main line, then ported to the other lines. The built bundle is rebuilt and committed on each branch, never merged (it conflicts and must match the branch sources).
-- This line follows the SmartPI 1.0 diagnostics: eight sections, no feed-forward wall power (`feedforward/wall_power_percent`), no emitter-lag tab (`context/data-contract.md`).
+- `master` follows the latest released SmartPI line (SmartPI 1.0 diagnostics: eight sections, no feed-forward wall power `feedforward/wall_power_percent`, no emitter-lag tab, `context/data-contract.md`); features land there. `smartpi-1.0` is merged into it and no longer maintained.
+- A future SmartPI line with another diagnostics contract gets its own branch; a card feature is then written on `master` and ported. The built bundle is rebuilt and committed on each branch, never merged (it conflicts and must match the branch sources).
 
 ## Conventions
 

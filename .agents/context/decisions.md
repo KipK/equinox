@@ -25,7 +25,7 @@ Adopted and rejected approaches with the reason. Do not re-propose a rejected id
 | The schedule dialog embeds the ha-chauffage card through its documented element only, shown when the integration is loaded, its element defined and `show_schedule` is not false | Public contract; no dependency on its internals |
 | Per-element visibility options (`show_*`) default to true; hiding a selector never deletes its YAML value | Temporary unavailability must not rewrite user configuration |
 | Light/dark styling follows the Home Assistant theme (`hass.themes.darkMode`), not the OS | Mobile OS dark with Home Assistant light is common |
-| Feature work lands on the main line then is ported to the other SmartPI lines; each line rebuilds and commits its own bundle | The bundle embeds the line's dashboard and cannot be merged |
+| Feature work lands on `master` (latest released SmartPI line) then is ported to any other SmartPI line; each line rebuilds and commits its own bundle | The bundle embeds the line's dashboard and cannot be merged |
 | Tests use Node's built-in runner with module hooks, no test framework dependency | Keeps the dependency list to Lit and the two helper packages |
 
 ## Rejected or removed (do not restore)
