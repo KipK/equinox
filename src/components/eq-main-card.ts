@@ -2122,7 +2122,7 @@ export class EquinoxMainCard extends LitElement {
   config?: EquinoxCardConfig;
   viewModel?: EquinoxViewModel;
 
-  private _activeDialog: "fan" | "swing" | "hvac" | "preset" | "temperature" | "menu" | "boost" | "history" | "schedule" | "regulation" | "sensor-more-info" | null = null;
+  private _activeDialog: LightweightDialog | "history" | "schedule" | "regulation" | "sensor-more-info" | null = null;
   private _dialogAnchor?: { element: HTMLElement; clientX?: number; clientY?: number };
   private _activeMessageKey?: string;
   private _activeSensorInfoTarget?: SensorMoreInfoTarget;
