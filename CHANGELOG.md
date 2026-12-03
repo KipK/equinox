@@ -2,6 +2,19 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.0
+
+- Equinox for SmartPI 1.0: the SmartPI dashboard follows SmartPI 1.0.0, which it requires. With SmartPI 0.6, stay on Equinox 0.4.9.
+- SmartPI 1.0 model: the room model is observation only, and the dashboard no longer shows what SmartPI 1.0 removed (feed-forward correction FF3, slow feed-forward trim, time-to-setpoint, heating balance, emitter lag learning tab). The room model tab shows the quiet periods and the recorded history used; Model and prediction shows the response model (dead time after a start, response time constant, effective dead time, prediction error, confidence); Command shows the gain delay and the closed-loop time next to Kp, Ki and Ti.
+- Target approach shows the slope anticipation (correction in degrees, horizon in use and its source, anticipated temperature); Overview and Target approach plot the thermostat setpoint.
+- Protections shows the calibration by pulses (state, pulses, result, reading against the values in use, corrections) and the heating rate decision of the last calibration, in French and English. Learning shows why the learning is blocked.
+- Hot-water heating with a heating curve: Command shows the mode, the emitter type, the supply water temperature, the emitter output and whether the water is too cold to learn; Learning explains the matching reasons.
+- The dead band group of Model and prediction shows the integral speed in the dead band (in % of its normal speed, 0 when frozen).
+- New SmartPI history graphs drawn from the recorded diagnostics: "Why the command moves", "Outdoor temperature and holding power" and "Hot water" (Command), the recorded setpoint and the control phase ribbon (Target approach), "Response model" (Model and prediction), heating rate and loss coefficient with stage, block reason and calibration ribbons (Learning).
+- SmartPI wording: two names only, dead time and emitter lag, in French and English.
+- History graphs: tooltips sit beside the cursor, are compact on touch screens and show units; the header keeps its room when the graphs are fitted to the card (ha-better-history 0.6.3). Room model charts load 24 hours by default with a time-range selector.
+- Fix "Smart PI calibration active" shown on every SmartPI 1.0 thermostat.
+
 ## 0.5.0-rc.4
 
 - SmartPI 1.0.0-rc.5: the dead band group of Model and prediction shows the integral speed in the dead band (in % of its normal speed, 0 when frozen). The proportional modes of the removed option "Allow damped P near deadband edge" are no longer listed.
