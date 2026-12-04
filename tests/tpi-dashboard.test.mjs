@@ -140,3 +140,16 @@ test("the learning graph shows temperatures, then Kint and Kext on one panel wit
   assert.equal(renderer(activeDiagnostic)._betterHistoryConfig(graph).hours, 7 * 24);
   assert.equal(renderer(withStart(hoursAgo(60 * 24)))._betterHistoryConfig(graph).hours, 30 * 24);
 });
+
+test("coefficients and power are formatted in the card locale", () => {
+  const view = renderer(activeDiagnostic);
+  const metric = (path) => nodes.find((entry) => entry.path === path);
+  assert.equal(view._formatSourceValue(metric("vtherm_over_switch/tpi_coef_int")), "0.600");
+  assert.equal(view._formatSourceValue(metric("vtherm_over_switch/tpi_coef_ext")), "0.0100");
+  assert.equal(view._formatSourceValue(metric("on_percent")), "42 %");
+  view.language = "fr";
+  assert.equal(view._formatSourceValue(metric("vtherm_over_switch/tpi_coef_int")), "0,600");
+  assert.equal(view._formatSourceValue(metric("vtherm_over_switch/tpi_coef_ext")), "0,0100");
+  assert.equal(view._formatSourceValue(metric("power_percent")), "42 %");
+  assert.equal(view._formatSourceValue(metric("vtherm_over_switch/tpi_threshold_low")), "--");
+});

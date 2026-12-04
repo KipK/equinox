@@ -2,6 +2,12 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.1
+
+- Regulation dashboards: numbers follow the card language (decimal separator, grouping from five digits) and durations use short units. SmartPI shows A in °C/h and B in h⁻¹ (model, room model and calibration), and the thermal time constant τ in hours next to them while it is reliable; the A and B graphs are per hour too (ha-better-history 0.7.0). Dashboards accept `significant_digits` on values and metrics.
+- Regulation dashboards layout: blocks keep their own height instead of stretching to the tallest neighbour, notes take a full row and can fold a longer explanation under "Learn more" (`details_key`), and metric grids keep readable tiles (`columns` as a maximum, optional `min_width`), dropping columns on narrow screens. The SmartPI model, calibration, anticipation, forecasts, learning and hot-water groups are laid out more compactly.
+- SmartPI notes: a short text, with the full explanation under "Learn more".
+
 ## 0.5.0
 
 - Equinox for SmartPI 1.0: the SmartPI dashboard follows SmartPI 1.0.0, which it requires. With SmartPI 0.6, stay on Equinox 0.4.9.

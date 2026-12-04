@@ -177,6 +177,9 @@
         "hvac_action": "Akce HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Další informace"
+    },
     "boost": {
       "title": "Dočasný boost",
       "duration": "Doba trvání v minutách",

@@ -88,6 +88,7 @@ export interface RegulationDashboardValueItem extends RegulationDashboardBaseIte
   unit?: string;
   unit_key?: string;
   digits?: number;
+  significant_digits?: number;
   value_multiplier?: number;
   divide_by?: RegulationDashboardValueRef;
   format?: RegulationDashboardValueFormat;
@@ -101,7 +102,10 @@ export interface RegulationDashboardMetricGridItem extends RegulationDashboardBa
   title?: string;
   title_key?: string;
   metrics: RegulationDashboardMetric[];
+  /** Maximum tiles per row; a narrow container shows fewer so each tile keeps `min_width`. */
   columns?: number;
+  /** Minimum tile width in pixels for a grid with `columns`. */
+  min_width?: number;
 }
 
 export interface RegulationDashboardMetric extends RegulationDashboardLabelFields {
@@ -110,6 +114,7 @@ export interface RegulationDashboardMetric extends RegulationDashboardLabelField
   unit?: string;
   unit_key?: string;
   digits?: number;
+  significant_digits?: number;
   value_multiplier?: number;
   divide_by?: RegulationDashboardValueRef;
   format?: RegulationDashboardValueFormat;
@@ -172,6 +177,9 @@ export interface RegulationDashboardSectionNoteItem extends RegulationDashboardB
   type: "section_note";
   text?: string;
   text_key?: string;
+  /** Longer explanation shown in a collapsed "Learn more" element under the text. */
+  details?: string;
+  details_key?: string;
   tone?: RegulationDashboardTone;
   icon?: string;
 }
@@ -194,6 +202,8 @@ export interface RegulationDashboardHistorySeries extends RegulationDashboardLab
   unit_key?: string;
   scale_group?: string;
   scale_preference?: "auto" | "primary" | "secondary";
+  /** Factor applied to every numeric value of the series by the history library, for example 60 for per minute to per hour. */
+  value_multiplier?: number;
   color?: string;
   fallback?: RegulationDashboardHistorySeries;
 }

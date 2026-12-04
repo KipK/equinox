@@ -26,6 +26,7 @@ import type {
   RegulationDashboardMetricGridItem,
   RegulationDashboardProgressItem,
   RegulationDashboardSection,
+  RegulationDashboardSectionNoteItem,
   RegulationDashboardSource,
   RegulationDashboardStatusMapEntry,
   RegulationDashboardStatusItem,
@@ -37,6 +38,15 @@ import type {
 import type { EquinoxViewModel } from "../types/view-model";
 
 const VALUE_FALLBACK = "--";
+/** Group digits only from five integer digits (`3974`, `12 350`). */
+const NUMBER_GROUPING = "min2";
+/** The bundled TypeScript library types `useGrouping` as a boolean only; the runtime accepts `"min2"`. */
+type NumberFormatOptions = Omit<Intl.NumberFormatOptions, "useGrouping"> & { useGrouping?: boolean | "min2" };
+const MAX_FRACTION_DIGITS = 20;
+const MAX_SIGNIFICANT_DIGITS = 21;
+/** Number formats are reused across renders; keyed by locale and options. */
+const NUMBER_FORMAT_CACHE = new Map<string, Intl.NumberFormat>();
+
 const HISTORY_START_MARGIN_HOURS = 1;
 const HISTORY_PANEL_HEIGHT_PX = 180;
 const DESTRUCTIVE_ACTION_SERVICES = new Set([
@@ -44,6 +54,10 @@ const DESTRUCTIVE_ACTION_SERVICES = new Set([
   "vtherm_smartpi.force_smartpi_calibration",
   "vtherm_smartpi.reset_smartpi_integral"
 ]);
+
+function isValidSignificantDigits(value: number): boolean {
+  return Number.isInteger(value) && value >= 1 && value <= MAX_SIGNIFICANT_DIGITS;
+}
 
 export class EquinoxRegulationRenderer extends LitElement {
   static properties = {
@@ -179,17 +193,38 @@ export class EquinoxRegulationRenderer extends LitElement {
       justify-content: center;
     }
 
+    /*
+     * At most --metric-columns tiles per row, each at least --metric-min-width wide: a narrow
+     * container drops columns instead of squeezing labels into one word per line, and fewer
+     * tiles than columns share the full width.
+     */
     .metric-grid.grid-layout {
+      --metric-gap: 8px;
       display: grid !important;
-      gap: 8px;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(
+          max(
+            min(100%, var(--metric-min-width, 120px)),
+            calc((100% - (var(--metric-columns, 1) - 1) * var(--metric-gap)) / var(--metric-columns, 1))
+          ),
+          1fr
+        )
+      );
+      gap: var(--metric-gap);
       justify-content: stretch;
       width: 100%;
     }
 
+    /*
+     * Tiles of one row share the row height: the label keeps the spare space under it so the
+     * values of a row line up at the bottom instead of floating in the middle of the tile.
+     */
     .metric {
       display: grid;
+      grid-template-rows: 1fr auto;
       gap: 4px;
-      align-content: center;
+      align-content: start;
       justify-items: center;
       text-align: center;
       min-width: 0;
@@ -204,6 +239,10 @@ export class EquinoxRegulationRenderer extends LitElement {
     .metric-grid.grid-layout .metric {
       flex: none !important;
       max-width: none !important;
+    }
+
+    .metric > .label {
+      align-self: start;
     }
 
     .metric .value {
@@ -281,18 +320,51 @@ export class EquinoxRegulationRenderer extends LitElement {
 
     .note {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 10px;
       align-items: start;
       padding: 8px 10px;
     }
 
+    .note-body {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .note-details > summary {
+      width: fit-content;
+      color: var(--primary-color);
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .note-details > summary:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .note-details > .text {
+      margin-block-start: 4px;
+    }
+
+    /*
+     * Blocks keep their own height: a tall neighbour (or an opened note) never stretches the
+     * other blocks of its row.
+     */
     .layout-grid {
       container-type: inline-size;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-width, 240px)), 1fr));
-      align-items: stretch;
+      align-items: start;
       gap: 10px;
+    }
+
+    /* A note explains its group: it takes a full row below the blocks it follows. */
+    .layout-grid > .note {
+      grid-column: 1 / -1;
     }
 
     .layout-grid[fixed-columns] {
@@ -310,8 +382,13 @@ export class EquinoxRegulationRenderer extends LitElement {
       width: min(100%, var(--grid-min-width, 240px));
     }
 
+    .layout-grid[fixed-items] > .note {
+      flex-basis: 100%;
+      width: 100%;
+    }
+
     @container (min-width: 610px) {
-      .layout-grid[center-orphan] > :last-child:nth-child(odd) {
+      .layout-grid[center-orphan] > :last-child:nth-child(odd):not(.note) {
         grid-column: 1 / -1;
         justify-self: center;
         width: min(100%, calc((100% - 10px) / 2));
@@ -556,12 +633,7 @@ export class EquinoxRegulationRenderer extends LitElement {
       case "text":
         return html`<article class="block"><p class="text">${this._translate(item.text_key, item.text)}</p></article>`;
       case "section_note":
-        return html`
-          <aside class="note" tone=${item.tone ?? "muted"}>
-            ${item.icon ? html`<ha-icon icon=${item.icon}></ha-icon>` : html`<ha-icon icon="mdi:note-text-outline"></ha-icon>`}
-            <p class="text">${this._translate(item.text_key, item.text)}</p>
-          </aside>
-        `;
+        return this._renderNote(item);
       case "history":
         return this._renderHistory(item);
       case "action":
@@ -590,6 +662,27 @@ export class EquinoxRegulationRenderer extends LitElement {
     }
   }
 
+  /** A short note, with its optional longer explanation folded in a native, closed `<details>`. */
+  private _renderNote(item: RegulationDashboardSectionNoteItem): TemplateResult {
+    const details = this._translate(item.details_key, item.details);
+    return html`
+      <aside class="note" tone=${item.tone ?? "muted"}>
+        ${item.icon ? html`<ha-icon icon=${item.icon}></ha-icon>` : html`<ha-icon icon="mdi:note-text-outline"></ha-icon>`}
+        <div class="note-body">
+          <p class="text">${this._translate(item.text_key, item.text)}</p>
+          ${details
+            ? html`
+                <details class="note-details">
+                  <summary>${localize(this.language, "dialog.regulation.note_details")}</summary>
+                  <p class="text">${details}</p>
+                </details>
+              `
+            : nothing}
+        </div>
+      </aside>
+    `;
+  }
+
   private _renderValue(item: RegulationDashboardValueItem): TemplateResult {
     const sourceMissing = this._sourceMissing(item.source);
     return html`
@@ -611,11 +704,20 @@ export class EquinoxRegulationRenderer extends LitElement {
     return html`
       <article class="block">
         ${this._translate(item.title_key, item.title) ? html`<h3>${this._translate(item.title_key, item.title)}</h3>` : nothing}
-        <div class="metric-grid ${item.columns ? 'grid-layout' : ''}" style=${item.columns ? `grid-template-columns: repeat(${item.columns}, 1fr);` : ''}>
+        <div class="metric-grid ${item.columns ? "grid-layout" : ""}" style=${this._metricGridStyle(item)}>
           ${visibleMetrics.map((metric) => this._renderMetric(metric))}
         </div>
       </article>
     `;
+  }
+
+  /** Column count and tile minimum width of a fixed-column metric grid, as CSS variables. */
+  private _metricGridStyle(item: RegulationDashboardMetricGridItem): string | typeof nothing {
+    if (!item.columns) {
+      return nothing;
+    }
+    const columns = `--metric-columns: ${Math.max(1, Math.floor(item.columns))};`;
+    return item.min_width ? `${columns} --metric-min-width: ${item.min_width}px;` : columns;
   }
 
   private _renderMetric(metric: RegulationDashboardMetric): TemplateResult {
@@ -914,6 +1016,7 @@ export class EquinoxRegulationRenderer extends LitElement {
         unit: this._translate(series.unit_key, series.unit) || undefined,
         group: series.scale_group,
         scalePreference: series.scale_preference,
+        ...(series.value_multiplier !== undefined ? { multiplier: series.value_multiplier } : {}),
         color: series.color,
         forced: true
       }
@@ -1018,7 +1121,8 @@ export class EquinoxRegulationRenderer extends LitElement {
           item.digits,
           fallback,
           item.value_multiplier,
-          item.format === "number"
+          item.format === "number",
+          item.significant_digits
         );
     const unit = this._translate(item.unit_key, item.unit);
     const formatProvidesUnit = item.format === "duration_s" || item.format === "datetime";
@@ -1030,7 +1134,8 @@ export class EquinoxRegulationRenderer extends LitElement {
     digits?: number,
     fallback = VALUE_FALLBACK,
     multiplier?: number,
-    requireNumber = false
+    requireNumber = false,
+    significantDigits?: number
   ): string {
     if (isMissingRegulationValue(value)) {
       return fallback || VALUE_FALLBACK;
@@ -1041,7 +1146,7 @@ export class EquinoxRegulationRenderer extends LitElement {
       if (valueNumber !== undefined) {
         const multiplied = valueNumber * (multiplier ?? 1);
         return Number.isFinite(multiplied)
-          ? multiplied.toFixed(Math.max(0, digits ?? 0))
+          ? this._formatNumber(multiplied, digits, significantDigits)
           : fallback || VALUE_FALLBACK;
       }
       if (typeof value === "number" || requireNumber) {
@@ -1054,6 +1159,41 @@ export class EquinoxRegulationRenderer extends LitElement {
     }
 
     return String(value);
+  }
+
+  /**
+   * Format a finite number in the card locale. `significantDigits` (a valid count) wins over
+   * `digits`; it drops trailing zeros. `digits` fixes the number of decimals. Grouping starts at five
+   * integer digits so four-digit values stay compact.
+   */
+  private _formatNumber(amount: number, digits?: number, significantDigits?: number): string {
+    const options: NumberFormatOptions = { useGrouping: NUMBER_GROUPING };
+    if (significantDigits !== undefined && isValidSignificantDigits(significantDigits)) {
+      options.maximumSignificantDigits = significantDigits;
+    } else {
+      const decimals = Math.max(0, Math.min(MAX_FRACTION_DIGITS, Math.trunc(digits ?? 0)));
+      options.minimumFractionDigits = decimals;
+      options.maximumFractionDigits = decimals;
+    }
+    return this._numberFormat(options).format(amount);
+  }
+
+  /** Cached `Intl.NumberFormat` for the card locale; an unsupported locale falls back to the default one. */
+  private _numberFormat(options: NumberFormatOptions): Intl.NumberFormat {
+    const locale = this._formatLocale();
+    const key = `${locale ?? ""}|${JSON.stringify(options)}`;
+    const cached = NUMBER_FORMAT_CACHE.get(key);
+    if (cached) {
+      return cached;
+    }
+    let format: Intl.NumberFormat;
+    try {
+      format = new Intl.NumberFormat(locale, options as Intl.NumberFormatOptions);
+    } catch {
+      format = new Intl.NumberFormat(undefined, options as Intl.NumberFormatOptions);
+    }
+    NUMBER_FORMAT_CACHE.set(key, format);
+    return format;
   }
 
   private _formatStatusValue(item: RegulationDashboardStatusItem, value: unknown): string {
@@ -1099,10 +1239,11 @@ export class EquinoxRegulationRenderer extends LitElement {
           : [seconds, "second"];
 
     try {
-      return new Intl.NumberFormat(this._formatLocale(), {
+      return this._numberFormat({
         style: "unit",
         unit,
-        unitDisplay: "narrow",
+        unitDisplay: "short",
+        useGrouping: NUMBER_GROUPING,
         maximumFractionDigits: Math.max(0, digits ?? 1)
       }).format(amount);
     } catch {

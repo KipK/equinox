@@ -202,8 +202,8 @@ still yield a simple room model, but cannot identify the walls. The waiting
 note explains this while no model is published; the simple-model note preserves
 the sensor explanation once a simple model is in use.
 
-The parameter grid compares `live/room_model/a` with `live/model/a` (°C/min),
-`live/room_model/b_eq` with `live/model/b` (min⁻¹), and their holding-power ratios
+The parameter grid compares `live/room_model/a` with `live/model/a` (°C/h),
+`live/room_model/b_eq` with `live/model/b` (h⁻¹), and their holding-power ratios
 `100 × b_eq / a` and `100 × b / a` (% of full power per °C). The optional
 `divide_by` value reference reads the corresponding heating response; missing,
 non-numeric or non-positive denominators remain `--`. `b_air` and `b_wall` are
@@ -319,6 +319,15 @@ variable details retain their raw value.
 
 Model and prediction places A and B dispersion indicators side by side on their
 own compact row, wrapping only when the available width is too narrow.
+The model values are published per minute and displayed per hour
+(`value_multiplier: 60`, four significant digits): A in °C/h and B in h⁻¹, here
+and in the room model and calibration blocks. The thermal time constant τ
+(`live/model/tau_min`, published in minutes, displayed in hours) sits next to A
+and B and is visible only while `live/model/tau_reliable` is `true`: SmartPI
+publishes the sentinel `9999` while it is not reliable. τ is approximately 1/B,
+since SmartPI derives it from a median of recent estimates of B. The dead time
+after a start is shown as a duration. A note explains that A is the temperature
+change at full power, negative when cooling.
 Next to the dead time after a start, a **Response model** group reads `live/model/{dead_time_s,response_time_constant_s,response_source,response_confidence}`,
 `live/analysis/control/effective_dead_time_s` and
 `live/analysis/learning/response_model/prediction_rms_c`: dead time, rest of the
@@ -703,6 +712,7 @@ Fields:
 | `path` | no | string | Source path. |
 | `unit`, `unit_key` | no | string | Appended after non-missing values. |
 | `digits` | no | number | Decimal digits for numeric values. Defaults to `0`. |
+| `significant_digits` | no | positive integer | Maximum significant digits, without trailing zeros (`0.0150912` shows `0.01509`). Wins over `digits` when both are set. |
 | `value_multiplier` | no | number | Multiplies a valid numeric value after optional division, before rounding. Useful for explicit ratio-to-percent conversion. |
 | `divide_by` | no | value reference | Optional `{source, path}` denominator. Requires finite numbers and a strictly positive denominator; otherwise renders the fallback. |
 | `format` | no | `"number"`, `"duration_s"`, or `"datetime"` | Applies the bounded formatter described below. An absent format keeps the compatible default rendering. |
@@ -766,6 +776,11 @@ Fields:
 | `type` | yes | `"metric_grid"` | |
 | `title`, `title_key` | no | string | Optional group title. |
 | `metrics` | yes | array | Metric definitions. |
+| `columns` | no | number | Maximum tiles per row. Without it, tiles wrap in centered rows of 128 to 180 px. |
+| `min_width` | no | number | Minimum tile width in pixels when `columns` is set. Defaults to `120`. A narrower container shows fewer tiles per row, and fewer tiles than `columns` share the full width. |
+
+Tiles of one row share the row height: labels stay at the top and the values of
+the row line up at the bottom.
 
 Metric fields:
 
@@ -776,6 +791,7 @@ Metric fields:
 | `path` | no | string | Source path. |
 | `unit`, `unit_key` | no | string | Appended after non-missing values. |
 | `digits` | no | number | Decimal digits for numeric values. Defaults to `0`. |
+| `significant_digits` | no | positive integer | Same rule as in a `value` block. |
 | `value_multiplier` | no | number | Multiplies a valid numeric value after optional division, before rounding. |
 | `divide_by` | no | value reference | Same optional `{source, path}` division and missing-value rules as `value`. |
 | `format` | no | `"number"`, `"duration_s"`, or `"datetime"` | Uses the same formatter as a `value` block. |
@@ -814,9 +830,14 @@ Example:
 
 | Format | Input and output |
 | ------ | ---------------- |
-| `number` | Requires a finite numeric value (numeric strings are accepted), applies `value_multiplier` first, then rounds with `digits`. |
-| `duration_s` | Requires a finite, non-negative number of seconds and displays a localized compact value in seconds, minutes, hours, or days. `digits` is the maximum decimal precision and defaults to `1`. |
+| `number` | Requires a finite numeric value (numeric strings are accepted), applies `value_multiplier` first, then rounds with `digits` or `significant_digits`. |
+| `duration_s` | Requires a finite, non-negative number of seconds and displays a localized value with a short unit (for example `8.9 min`, `66.3 hr`) in seconds, minutes, hours, or days. `digits` is the maximum decimal precision and defaults to `1`. |
 | `datetime` | Requires an ISO date-time string and displays a localized short date and time. Offset-aware values use `hass.config.time_zone` when available; ISO strings without an offset are displayed without timezone conversion. |
+
+Numeric values are formatted in the card language: the decimal separator
+follows the locale (`20.50` in English, `20,50` in French) and digits are grouped
+only from five integer digits (`3974`, `12,350`). `digits` fixes the number of
+decimals; `significant_digits` limits the significant digits instead.
 
 Formats that provide their own unit (`duration_s` and `datetime`) do not append
 `unit` or `unit_key`. Missing values, non-finite numbers, negative durations,
@@ -1032,8 +1053,12 @@ Fields:
 | ----- | -------- | ---- | ----- |
 | `type` | yes | `"section_note"` | |
 | `text`, `text_key` | no | string | Note content. |
+| `details`, `details_key` | no | string | Longer explanation, folded under the text in a closed "Learn more" element (translated by the card language). |
 | `tone` | no | tone | Visual tone. |
 | `icon` | no | string | Home Assistant icon. |
+
+Inside a `layout_grid`, a note takes a full row below the blocks it follows, so
+opening its details only pushes the content below it.
 
 Example:
 
@@ -1041,6 +1066,7 @@ Example:
 {
   "type": "section_note",
   "text_key": "learning.note",
+  "details_key": "learning.note_details",
   "tone": "info",
   "icon": "mdi:information-outline"
 }
@@ -1049,8 +1075,8 @@ Example:
 ## Block: `layout_grid`
 
 A responsive grid for grouping related blocks. The grid itself is unframed; each
-child block keeps its own visual surface. Items in the same row share the tallest
-item height so their frames remain aligned.
+child block keeps its own visual surface and its own content height, so a tall
+block never stretches its neighbours. A `section_note` child spans the full row.
 
 Fields:
 
@@ -1060,7 +1086,7 @@ Fields:
 | `title`, `title_key` | no | string | Optional heading displayed above the grid. |
 | `min_width` | no | number | Minimum responsive column width in pixels. Defaults to `240`. |
 | `columns` | no | number | Fixed desktop column count. The grid collapses to one column on narrow screens. |
-| `stretch_items` | no | boolean | Defaults to `true`. Set to `false` to keep each child at `min_width`, wrap rows as needed, and center every incomplete row. |
+| `stretch_items` | no | boolean | Defaults to `true`. Set to `false` to keep each child at `min_width`, wrap rows as needed, and center every incomplete row; a `section_note` child takes the full width. |
 | `center_orphan` | no | boolean | Centers the last item when it is alone on a desktop two-column row. Useful for 3-card groups. |
 | `items` | yes | array | Child dashboard blocks. |
 
@@ -1129,6 +1155,7 @@ Series fields:
 | `unit`, `unit_key` | no | string | Series unit. |
 | `scale_group` | no | string | Shared scale group passed to `ha-better-history`. |
 | `scale_preference` | no | `"auto"`, `"primary"`, `"secondary"` | Y axis of the series inside its scale group: `primary` on the left, `secondary` on the right. Two series of the same unit in one group get their own scale this way. Defaults to `auto`. |
+| `value_multiplier` | no | number | Factor applied to every numeric value of the series before it is drawn (axis, tooltip). For example `60` shows a value published per minute as per hour; set `unit` to the scaled unit. A value that is not a finite, non-zero number is ignored. |
 | `color` | no | string | CSS color. |
 | `fallback` | no | object | Series used instead when `entity` resolves to no entity, for example `$temperature_entity` without `config.temperature_entity`. |
 

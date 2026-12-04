@@ -177,6 +177,9 @@
         "hvac_action": "Действие на HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Научете повече"
+    },
     "boost": {
       "title": "Временен импулс",
       "duration": "Продължителност в минути",

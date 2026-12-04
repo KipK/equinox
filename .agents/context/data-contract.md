@@ -65,6 +65,7 @@ Producer: the `vtherm_smartpi` plugin, sensor entity whose attributes are `schem
 - Current values are read only under `live/`; chart attributes only under `history/`. No v1 fallback, no debug-mode branch.
 - A publisher field that is absent stays absent in the UI (`--`); `null` means unavailable, `0` and `false` are real values.
 - Sections (ids are stable navigation ids): `overview`, `command`, `anticipation`, `model`, `room_model`, `learning`, `health`, `actions`.
+- Model coefficients `model/{a,b}`, `room_model/{a,b_eq,b_air,b_wall}` and `calibration/{reading,in_force}_{a,b}` are published per minute and displayed per hour (multiplier 60). `model/tau_min` is published in minutes (displayed in hours) and equals the sentinel `9999` while `model/tau_reliable` is false: the card shows tau only when `tau_reliable` is `true`. Tau is approximately 1/B, not exactly (SmartPI derives it from a median of recent B estimates).
 
 | Section | Live paths read |
 | --- | --- |

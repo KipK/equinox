@@ -111,7 +111,7 @@
         },
         {
           "type": "layout_grid",
-          "min_width": 260,
+          "min_width": 200,
           "items": [
             {
               "type": "status",

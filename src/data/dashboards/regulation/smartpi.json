@@ -48,9 +48,9 @@
       "metrics.hold": "Maintien",
       "metrics.kp": "Kp",
       "metrics.ki": "Ki",
-      "metrics.a": "A - Réponse signée (chauffage + / refroidissement -)",
-      "metrics.b": "B - Pertes thermiques",
-      "metrics.tau": "Constante de temps de la pièce",
+      "metrics.a": "A - Vitesse à pleine puissance",
+      "metrics.b": "B - Coefficient d'échange thermique",
+      "metrics.tau": "τ - Constante de temps thermique (≈ 1/B)",
       "metrics.a_stability": "Dispersion A",
       "metrics.b_stability": "Dispersion B",
       "metrics.accepted_a": "Mises à jour A acceptées",
@@ -66,7 +66,7 @@
       "metrics.learning_last_reason": "Dernière raison",
       "metrics.confidence": "Confiance modèle",
       "metrics.reliability": "Fiabilité",
-      "metrics.tau_reliable": "Constante de temps de la pièce",
+      "metrics.tau_reliable": "Constante de temps thermique",
       "metrics.governance": "Régime de gouvernance",
       "metrics.thermal_decision": "Décision thermique",
       "metrics.thermal_reason": "Raison",
@@ -146,7 +146,8 @@
       "status.saturation.SAT_HI": "Limite haute",
       "status.saturation.SAT_LO": "Limite basse",
       "fallback.unknown_code": "Code inconnu",
-      "notes.learning": "A décrit l'effet du chauffage ou du refroidissement sur la température ; B décrit les échanges thermiques avec l'extérieur. Les mesures attendent une réponse stabilisée et des variations de température suffisantes. A peut être ajusté lorsque B est affiné, sans nouvelle mesure de réponse.",
+      "notes.learning": "A décrit l'effet du chauffage ou du refroidissement sur la température ; B décrit les échanges thermiques avec l'extérieur.",
+      "notes.learning.details": "Les mesures attendent une réponse stabilisée et des variations de température suffisantes. A peut être ajusté lorsque B est affiné, sans nouvelle mesure de réponse.",
       "actions.reset_learning": "Réinitialiser l'apprentissage",
       "actions.reset_learning.confirm": "Smart PI va effacer les mesures apprises et recommencer l'apprentissage initial de l'installation.",
       "actions.pause_learning": "Mettre l'apprentissage en pause",
@@ -165,8 +166,8 @@
       "graphs.overview.temperature": "Température mesurée",
       "graphs.overview.applied": "Commande appliquée",
       "graphs.model.title": "Paramètres A et B (1R1C) (24h)",
-      "graphs.model.a": "A - Réponse signée (chauffage + / refroidissement -)",
-      "graphs.model.b": "B - Pertes thermiques",
+      "graphs.model.a": "A - Vitesse à pleine puissance",
+      "graphs.model.b": "B - Coefficient d'échange thermique",
       "metrics.user_setpoint": "Consigne utilisateur",
       "groups.approach.setpoint": "Consigne et température",
       "groups.approach.anticipation": "Anticipation",
@@ -175,10 +176,12 @@
       "metrics.anticipation.horizon": "Horizon d'anticipation",
       "metrics.anticipation.source": "Origine de l'horizon",
       "status.anticipation.source.none": "Aucun",
-      "notes.approach.anticipation": "En phase stable, la température mesurée est corrigée de la distance que la pièce va parcourir pendant le temps entre une commande et son effet (au plus 1 °C). La correction est nulle hors phase stable, sans horizon ou sans pente de la température. L'horizon est le retard de l'émetteur du modèle de réponse (le temps mort plus le reste du retard de l'émetteur) quand il est publié ; sans modèle, il vient des impulsions de mesure du démarrage direct quand elles ont donné un retard de l'émetteur, à défaut du temps mort après un démarrage.",
+      "notes.approach.anticipation": "En phase stable, la température mesurée est corrigée de la distance que la pièce va parcourir entre une commande et son effet (au plus 1 °C).",
+      "notes.approach.anticipation.details": "La correction est nulle hors phase stable, sans horizon ou sans pente de la température. L'horizon est le retard de l'émetteur du modèle de réponse (le temps mort plus le reste du retard de l'émetteur) quand il est publié ; sans modèle, il vient des impulsions de mesure du démarrage direct quand elles ont donné un retard de l'émetteur, à défaut du temps mort après un démarrage.",
       "graphs.approach.temperature": "Température mesurée, température anticipée et consigne",
       "graphs.approach.command": "Commande calculée et commande appliquée",
-      "notes.approach.history": "Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne, avec la phase de régulation en bandeau dessous. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.",
+      "notes.approach.history": "Le premier graphique compare température mesurée, température anticipée et consigne ; le second montre la commande calculée et appliquée.",
+      "notes.approach.history.details": "Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne, avec la phase de régulation en bandeau dessous. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.",
       "metrics.ti": "Temps intégral effectif (Ti)",
       "groups.command.gains": "Gains PI",
       "metrics.learning_stage": "Phase d'apprentissage",
@@ -186,7 +189,8 @@
       "status.learning.stage.learning": "Enrichissement du modèle",
       "status.learning.stage.monitoring": "Surveillance du modèle",
       "status.learning.stage.degraded": "Modèle dégradé",
-      "notes.learning.bootstrap": "Les barres comptent les mesures collectées, pas la progression totale de l'apprentissage. Atteindre un objectif ne garantit pas leur validation : les mesures de réponse peuvent encore attendre le modèle de réponse, puis être réévaluées. L'apprentissage peut donc continuer ou demander des mesures supplémentaires.",
+      "notes.learning.bootstrap": "Les barres comptent les mesures collectées, pas la progression totale de l'apprentissage.",
+      "notes.learning.bootstrap.details": "Atteindre un objectif ne garantit pas leur validation : les mesures de réponse peuvent encore attendre le modèle de réponse, puis être réévaluées. L'apprentissage peut donc continuer ou demander des mesures supplémentaires.",
       "groups.model.deadtime_detection": "Détection du temps mort",
       "metrics.deadtime_state": "État du détecteur",
       "status.deadtime.off": "Au repos",
@@ -196,6 +200,7 @@
       "status.deadtime.cooling": "Suivi de la réponse descendante",
       "metrics.deadtime_waiting_elapsed": "Attente en cours",
       "notes.model.deadtime": "Les résultats concernent la dernière attente de la réponse à un démarrage. Une interruption indique un changement de puissance avant la détection, pas un défaut du modèle.",
+      "notes.model.parameters": "A : variation de température à pleine puissance, négative en refroidissement. Plus τ est grand, plus la pièce rejoint lentement la température extérieure.",
       "status.deadtime.outcome.detected": "Détecté",
       "status.deadtime.outcome.timeout": "Attente expirée",
       "status.deadtime.outcome.aborted": "Interrompu",
@@ -207,10 +212,12 @@
       "status.learning.transient_b": "Stabilisation avant une mesure de B",
       "status.learning.water_too_cold": "Eau trop froide : mesure ignorée",
       "status.learning.water_output_limited": "Puissance de l'émetteur limitée : mesure ignorée",
-      "notes.command.integral": "L'intégrale corrige les écarts persistants à l'échelle de quelques heures. Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.",
+      "notes.command.integral": "L'intégrale corrige les écarts persistants à l'échelle de quelques heures.",
+      "notes.command.integral.details": "Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.",
       "graphs.command.integral": "Évolution de l'intégrale",
       "graphs.command.gains": "Évolution des gains PI",
-      "notes.command.history": "L'intégrale est un cumul d'écart de température en °C·min, pas un pourcentage de puissance. Les gains Kp et Ki traduisent les écarts et ce cumul en commande ; leurs courbes utilisent des échelles distinctes.",
+      "notes.command.history": "L'intégrale est un cumul d'écart de température en °C·min, pas un pourcentage de puissance.",
+      "notes.command.history.details": "Les gains Kp et Ki traduisent les écarts et ce cumul en commande ; leurs courbes utilisent des échelles distinctes.",
       "notes.learning.paused": "L’apprentissage est en pause : A/B et le modèle de réponse ne mesurent plus. La régulation utilise le modèle courant ; les mesures reprendront à sa réactivation.",
       "status.integral.guard_cut": "Coupure de protection thermique",
       "status.integral.guard_cut.description": "Le chauffage est coupé pour éviter une surchauffe. La reprise attend une baisse suffisante de température ; l'excès d'intégrale diminue pendant la coupure tout en conservant la correction utile.",
@@ -227,11 +234,13 @@
       "metrics.water.heat_output_factor": "Puissance de l'émetteur",
       "metrics.water.too_cold": "Eau trop froide",
       "status.water.too_cold.true": "Oui : vitesse de chauffe non apprise",
-      "notes.command.water": "La commande est divisée par la puissance de l'émetteur : plus l'eau est froide, moins l'émetteur chauffe, et plus la commande est élevée. Sans sonde d'eau, la commande n'est pas divisée et l'anticipation par la température extérieure est coupée : l'intégrale porte le maintien. Tant que l'eau est trop froide, l'apprentissage de la vitesse de chauffe est suspendu.",
+      "notes.command.water": "La commande est ajustée selon la puissance de l'émetteur : plus l'eau est froide, plus elle est élevée.",
+      "notes.command.water.details": "La commande est divisée par la puissance de l'émetteur : plus l'eau est froide, moins l'émetteur chauffe, et plus la commande est élevée. Sans sonde d'eau, la commande n'est pas divisée et l'anticipation par la température extérieure est coupée : l'intégrale porte le maintien. Tant que l'eau est trop froide, l'apprentissage de la vitesse de chauffe est suspendu.",
       "graphs.holding.source": "Source du maintien",
       "notes.holding.timeline": "Le bandeau sous les courbes indique la source du maintien : le modèle appris A/B.",
       "notes.room.experimental": "Expérimental : le modèle de pièce est en observation seulement. Ses valeurs servent à l’étude et ne pilotent pas le chauffage.",
-      "notes.room.intro": "Ce modèle représente l’air, les murs et l’émetteur. Il est identifié chaque jour à partir des nuits enregistrées. Il est observé seulement : il ne fournit pas le maintien et n’intervient pas dans la régulation. Les valeurs publiées restent affichées si une nouvelle identification est refusée.",
+      "notes.room.intro": "Ce modèle représente l’air, les murs et l’émetteur ; il est observé seulement et n’intervient pas dans la régulation.",
+      "notes.room.intro.details": "Il est identifié chaque jour à partir des nuits enregistrées. Il ne fournit pas le maintien. Les valeurs publiées restent affichées si une nouvelle identification est refusée.",
       "metrics.room.status.0": "Apprentissage en cours",
       "metrics.room.status.1": "Modèle avec murs identifié",
       "metrics.room.status.2": "Modèle simple sans murs",
@@ -292,8 +301,9 @@
       "metrics.room.refusal.17": "En attente d’un bilan thermique qualifié pour vérifier les pertes du modèle",
       "metrics.room.refusal.18": "Les émetteurs à vanne ne sont pas encore pris en charge",
       "metrics.room.refusal.19": "Bibliothèques de calcul indisponibles",
-      "notes.room.waiting": "Une première identification demande environ 6 jours de nuits enregistrées avec du chauffage. Une sonde par pas de 0,1 °C ne permet pas d’identifier les murs : il faut des pas de 0,015 °C ou moins ; un modèle simple peut toutefois être publié. Les émetteurs à vanne ne sont pas pris en charge.",
-      "notes.room.sensor": "Les murs demandent une sonde dont les pas sont de 0,015 °C ou moins. Avec une sonde à 0,1 °C, seul le modèle simple peut être identifié. Une vanne ne permet pas encore d’identifier la pièce ni ses murs.",
+      "notes.room.waiting": "Une première identification demande environ 6 jours de nuits enregistrées avec du chauffage.",
+      "notes.room.waiting.details": "Une sonde par pas de 0,1 °C ne permet pas d’identifier les murs : il faut des pas de 0,015 °C ou moins ; un modèle simple peut toutefois être publié. Les émetteurs à vanne ne sont pas pris en charge.",
+      "notes.room.sensor": "Les murs demandent une sonde à pas de 0,015 °C ou moins. Avec une sonde à 0,1 °C, seul le modèle simple peut être identifié. Une vanne ne permet pas encore d’identifier la pièce ni ses murs.",
       "metrics.room.day": "Valeurs en service depuis",
       "metrics.room.attempt": "Dernière identification",
       "metrics.room.resolution": "Pas de sonde observé",
@@ -305,7 +315,8 @@
       "metrics.room.ratio": "Pièce : b_eq / a",
       "metrics.room.learned_ratio": "Appris : b / a",
       "groups.room.parameters": "Comparaison des modèles",
-      "notes.room.ratio": "Le rapport b/a exprime la puissance statique de maintien par degré d’écart intérieur/extérieur, ici en % de pleine puissance par °C. Plus il est élevé, plus le maintien demande de puissance. b_eq = b_air − b_wall : b_air inclut les échanges vers l’extérieur et les murs, b_wall leur part stationnaire passant par les murs.",
+      "notes.room.ratio": "Le rapport b/a est la puissance statique de maintien par degré d’écart intérieur/extérieur, en % de pleine puissance par °C.",
+      "notes.room.ratio.details": "Plus il est élevé, plus le maintien demande de puissance. b_eq = b_air − b_wall : b_air inclut les échanges vers l’extérieur et les murs, b_wall leur part stationnaire passant par les murs.",
       "metrics.room.b_air": "Pertes totales de l’air b_air",
       "metrics.room.b_wall": "Part stationnaire des murs b_wall",
       "groups.room.wall_parameters": "Échanges air et murs",
@@ -315,7 +326,8 @@
       "metrics.room.forecast.12h": "Dans 12 h",
       "groups.room.forecasts": "Prévisions de température",
       "notes.room.forecasts": "Ces températures sont prévues si la puissance de chauffage actuelle reste constante. Elles restent indisponibles tant que le suivi ne produit pas de prévision.",
-      "notes.room.accuracy": "Le modèle prévoit-il mieux que « rien ne bouge » ? Comparez les erreurs ci-dessous : une erreur du modèle plus faible que celle de la température inchangée indique une meilleure prévision. Ce sont les racines des erreurs quadratiques moyennes sur 7 jours, avec le nombre de prévisions vérifiées. Les prévisions passées sont rejouées avec la puissance réellement appliquée et la température extérieure mesurée. Sans vérification, on ne peut pas conclure.",
+      "notes.room.accuracy": "Le modèle prévoit-il mieux que « rien ne bouge » ? Une erreur du modèle plus faible que celle de la température inchangée indique une meilleure prévision.",
+      "notes.room.accuracy.details": "Comparez les erreurs ci-dessous. Ce sont les racines des erreurs quadratiques moyennes sur 7 jours, avec le nombre de prévisions vérifiées. Les prévisions passées sont rejouées avec la puissance réellement appliquée et la température extérieure mesurée. Sans vérification, on ne peut pas conclure.",
       "metrics.room.error": "Erreur du modèle",
       "metrics.room.unchanged": "Erreur si température inchangée",
       "metrics.room.checks": "Prévisions vérifiées",
@@ -324,14 +336,16 @@
       "groups.room.accuracy.6h": "Justesse à 6 h",
       "groups.room.accuracy.12h": "Justesse à 12 h",
       "metrics.room.wall_power": "Puissance supplémentaire des murs",
-      "notes.room.wall_power": "En % de pleine puissance, au-delà de leur part stationnaire : positif quand les murs absorbent de la chaleur, négatif quand ils en rendent. Indisponible sans murs identifiés, sans sonde précise ou quand le suivi n’est pas fiable.",
+      "notes.room.wall_power": "En % de pleine puissance : positif quand les murs absorbent de la chaleur, négatif quand ils en rendent.",
+      "notes.room.wall_power.details": "La valeur est comptée au-delà de la part stationnaire des murs. Indisponible sans murs identifiés, sans sonde précise ou quand le suivi n’est pas fiable.",
       "graphs.room.a": "Réponse a de la pièce",
       "graphs.room.b": "Pertes statiques b_eq de la pièce",
       "graphs.room.parameters": "Modèles appris et de pièce",
       "graphs.room.error_1h": "Erreur à 1 h",
       "graphs.room.error_12h": "Erreur à 12 h",
       "graphs.room.errors": "Évolution de la justesse des prévisions",
-      "notes.room.history": "Les courbes de paramètres comparent a sur une échelle et b / b_eq sur l’autre, dans leurs unités physiques. Les courbes d’erreur montrent la justesse à 1 h et 12 h. Les températures prévues, la référence « température inchangée » et les nombres de vérifications sont des valeurs courantes seulement.",
+      "notes.room.history": "Les courbes de paramètres comparent a sur une échelle et b / b_eq sur l’autre ; les courbes d’erreur montrent la justesse à 1 h et 12 h.",
+      "notes.room.history.details": "Les paramètres sont tracés dans leurs unités physiques. Les températures prévues, la référence « température inchangée » et les nombres de vérifications sont des valeurs courantes seulement.",
       "sections.room_model.title": "Modèle de pièce",
       "groups.model.deadband": "Bande morte",
       "hero.overview.pulses": "L'installation collecte ses premières mesures par impulsions de mesure : repos, pleine puissance, puis arrêt pendant la lecture du pic de température.",
@@ -395,7 +409,8 @@
       "status.calibration.interruption.stopped": "Thermostat arrêté",
       "status.calibration.interruption.mode": "Changement de mode",
       "status.calibration.interruption.paused": "Apprentissage en pause",
-      "notes.health.calibration": "Une calibration automatique se lance après une mise à jour ; une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur ; dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé ; le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur ; l'horizon d'anticipation en usage est celui du modèle de réponse.",
+      "notes.health.calibration": "Une calibration automatique se lance après une mise à jour ; ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur.",
+      "notes.health.calibration.details": "Une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé. Le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur. L'horizon d'anticipation en usage est celui du modèle de réponse.",
       "metrics.learning_block_reason": "Apprentissage bloqué par",
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
@@ -414,7 +429,8 @@
       "status.response.confidence.measured": "Mesurée",
       "status.response.confidence.provisional": "Provisoire",
       "status.response.confidence.dead_time_assumed": "Temps mort supposé",
-      "notes.model.response": "Le modèle de réponse décrit comment la pièce répond à la puissance : un temps mort (le début de la réponse), puis le reste du retard de l'émetteur après le temps mort (émetteur, air et masse proche ensemble). Le retard de l'émetteur, le temps moyen d'arrivée de la chaleur, est le temps mort plus ce reste. Le temps mort effectif est le temps mort plus la moitié du reste du retard de l'émetteur. L'erreur de prédiction indique si le modèle prévoit bien les nouveaux événements. Ce modèle est lu par l'apprentissage de A et B, l'anticipation (son horizon), les maintiens de l'intégrale, la bande proche de la consigne et les limites des impulsions de calibration.",
+      "notes.model.response": "Le modèle de réponse décrit comment la pièce répond à la puissance : un temps mort, puis le reste du retard de l'émetteur.",
+      "notes.model.response.details": "Le temps mort est le début de la réponse. Le reste du retard de l'émetteur après le temps mort regroupe l'émetteur, l'air et la masse proche. Le retard de l'émetteur, le temps moyen d'arrivée de la chaleur, est le temps mort plus ce reste. Le temps mort effectif est le temps mort plus la moitié du reste du retard de l'émetteur. L'erreur de prédiction indique si le modèle prévoit bien les nouveaux événements. Ce modèle est lu par l'apprentissage de A et B, l'anticipation (son horizon), les maintiens de l'intégrale, la bande proche de la consigne et les limites des impulsions de calibration.",
       "status.anticipation.source.response_model": "Modèle de réponse",
       "metrics.near_band_source": "Origine de la zone proche",
       "status.near_band_source.model": "Calculée par le modèle",
@@ -449,21 +465,24 @@
       "metrics.room.quiet_start": "Dernière période calme : début",
       "metrics.room.quiet_end": "Dernière période calme : fin",
       "metrics.room.quiet_regulated": "Régulation à la consigne basse depuis",
-      "notes.room.quiet": "Les périodes calmes sont les plages sombres, à consigne constante et aux données valides, que le modèle de pièce utilise pour s’identifier. « -- » en régulation signifie que la pièce n’a jamais été régulée à sa consigne basse pendant la dernière période.",
+      "notes.room.quiet": "Les périodes calmes sont les plages sombres, à consigne constante et aux données valides, que le modèle de pièce utilise pour s’identifier.",
+      "notes.room.quiet.details": "« -- » en régulation signifie que la pièce n’a jamais été régulée à sa consigne basse pendant la dernière période.",
       "notes.room.data": "Une raison d’exclusion indique que les données courantes ne servent pas au modèle de pièce. « -- » signifie qu’aucune raison n’est fournie : les données sont valides.",
       "metrics.room.used": "Utilisé par la régulation",
       "metrics.room.used.true": "Oui",
       "metrics.room.used.false": "Non (observation)",
       "graphs.command.p": "Terme proportionnel",
       "graphs.command.i": "Terme intégral",
-      "notes.command.why": "Les courbes montrent la commande calculée par SmartPI, la commande appliquée, le feed-forward et les termes proportionnel et intégral ; les bandeaux dessous indiquent le mode de l'intégrale et le régime de gouvernance tels que SmartPI les publie. Survolez un segment pour lire sa valeur.",
+      "notes.command.why": "Commande calculée et commande appliquée, avec leurs termes. Survolez un segment pour lire sa valeur.",
+      "notes.command.why.details": "Les courbes montrent la commande calculée par SmartPI, la commande appliquée, le feed-forward et les termes proportionnel et intégral ; les bandeaux dessous indiquent le mode de l'intégrale et le régime de gouvernance tels que SmartPI les publie.",
       "graphs.holding.title": "Température extérieure et puissance de maintien",
       "graphs.holding.outdoor": "Température extérieure",
       "graphs.approach.phase": "Phase de régulation",
       "graphs.model.response": "Modèle de réponse",
       "graphs.model.horizon": "Horizon d'anticipation (retard de l'émetteur utilisé)",
       "graphs.learning.title": "Apprentissage : A et B, phase et raisons",
-      "notes.learning.history": "Les bandeaux sous les courbes indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie. Survolez un segment pour lire sa valeur.",
+      "notes.learning.history": "Les bandeaux sous les courbes indiquent la phase d'apprentissage et l'état de la calibration. Survolez un segment pour lire sa valeur.",
+      "notes.learning.history.details": "Les bandeaux indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie.",
       "graphs.water.title": "Eau chaude",
       "graphs.water.output": "Facteur de puissance de l'émetteur (1 = pleine puissance)"
     },
@@ -511,9 +530,9 @@
       "metrics.hold": "Hold",
       "metrics.kp": "Kp",
       "metrics.ki": "Ki",
-      "metrics.a": "A - Signed response (heat + / cool -)",
-      "metrics.b": "B - Thermal losses",
-      "metrics.tau": "Time constant of the room",
+      "metrics.a": "A - Rate at full power",
+      "metrics.b": "B - Thermal exchange coefficient",
+      "metrics.tau": "τ - Thermal time constant (≈ 1/B)",
       "metrics.a_stability": "A dispersion",
       "metrics.b_stability": "B dispersion",
       "metrics.accepted_a": "Accepted A updates",
@@ -529,7 +548,7 @@
       "metrics.learning_last_reason": "Latest reason",
       "metrics.confidence": "Model confidence",
       "metrics.reliability": "Reliability",
-      "metrics.tau_reliable": "Time constant of the room",
+      "metrics.tau_reliable": "Thermal time constant",
       "metrics.governance": "Governance regime",
       "metrics.thermal_decision": "Thermal decision",
       "metrics.thermal_reason": "Reason",
@@ -609,7 +628,8 @@
       "status.saturation.SAT_HI": "Upper limit",
       "status.saturation.SAT_LO": "Lower limit",
       "fallback.unknown_code": "Unknown code",
-      "notes.learning": "A describes how heating or cooling changes the temperature; B describes heat exchange with the outdoors. Measurements wait for a settled response and enough temperature variation. A can be adjusted when B is refined, without a new response measurement.",
+      "notes.learning": "A describes how heating or cooling changes the temperature; B describes heat exchange with the outdoors.",
+      "notes.learning.details": "Measurements wait for a settled response and enough temperature variation. A can be adjusted when B is refined, without a new response measurement.",
       "actions.reset_learning": "Reset learning",
       "actions.reset_learning.confirm": "Smart PI will clear learned measurements and start initial system learning again.",
       "actions.pause_learning": "Pause learning",
@@ -628,8 +648,8 @@
       "graphs.overview.temperature": "Measured temperature",
       "graphs.overview.applied": "Applied command",
       "graphs.model.title": "1R1C Parameters A and B (24h)",
-      "graphs.model.a": "A - Signed response (heat + / cool -)",
-      "graphs.model.b": "B - Thermal losses",
+      "graphs.model.a": "A - Rate at full power",
+      "graphs.model.b": "B - Thermal exchange coefficient",
       "metrics.user_setpoint": "User setpoint",
       "groups.approach.setpoint": "Setpoint and temperature",
       "groups.approach.anticipation": "Anticipation",
@@ -638,10 +658,12 @@
       "metrics.anticipation.horizon": "Anticipation horizon",
       "metrics.anticipation.source": "Horizon source",
       "status.anticipation.source.none": "None",
-      "notes.approach.anticipation": "In the stable phase, the measured temperature is corrected by the distance the room is about to travel during the time between a command and its effect (at most 1 °C). The correction is zero outside the stable phase, without a horizon or without a temperature slope. The horizon is the emitter lag of the response model (the dead time plus the rest of the emitter lag) when it is published; without a model, it comes from the measurement pulses of the direct start when they gave an emitter lag, else from the dead time after a start.",
+      "notes.approach.anticipation": "In the stable phase, the measured temperature is corrected by the distance the room is about to travel between a command and its effect (at most 1 °C).",
+      "notes.approach.anticipation.details": "The correction is zero outside the stable phase, without a horizon or without a temperature slope. The horizon is the emitter lag of the response model (the dead time plus the rest of the emitter lag) when it is published; without a model, it comes from the measurement pulses of the direct start when they gave an emitter lag, else from the dead time after a start.",
       "graphs.approach.temperature": "Measured temperature, anticipated temperature and setpoint",
       "graphs.approach.command": "Calculated and applied command",
-      "notes.approach.history": "The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint, with the control phase as a ribbon below. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.",
+      "notes.approach.history": "The first graph compares the measured temperature, the anticipated temperature and the setpoint; the second shows the calculated and applied commands.",
+      "notes.approach.history.details": "The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint, with the control phase as a ribbon below. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.",
       "metrics.ti": "Effective integral time (Ti)",
       "groups.command.gains": "PI gains",
       "metrics.learning_stage": "Learning stage",
@@ -649,7 +671,8 @@
       "status.learning.stage.learning": "Model refinement",
       "status.learning.stage.monitoring": "Model monitoring",
       "status.learning.stage.degraded": "Degraded model",
-      "notes.learning.bootstrap": "The bars count collected measurements, not overall learning progress. Reaching a target does not guarantee validation: response measurements may still wait for the response model, then be reassessed. Learning can therefore continue or require additional measurements.",
+      "notes.learning.bootstrap": "The bars count collected measurements, not overall learning progress.",
+      "notes.learning.bootstrap.details": "Reaching a target does not guarantee validation: response measurements may still wait for the response model, then be reassessed. Learning can therefore continue or require additional measurements.",
       "groups.model.deadtime_detection": "Dead time detection",
       "metrics.deadtime_state": "Detector state",
       "status.deadtime.off": "Idle",
@@ -659,6 +682,7 @@
       "status.deadtime.cooling": "Tracking the falling response",
       "metrics.deadtime_waiting_elapsed": "Current wait",
       "notes.model.deadtime": "Outcomes describe the last wait for the response to a start. An interruption means power changed before detection, not a model failure.",
+      "notes.model.parameters": "A: temperature change at full power, negative when cooling. The larger τ, the more slowly the room drifts towards the outdoor temperature.",
       "status.deadtime.outcome.detected": "Detected",
       "status.deadtime.outcome.timeout": "Timed out",
       "status.deadtime.outcome.aborted": "Interrupted",
@@ -670,10 +694,12 @@
       "status.learning.transient_b": "Settling before a B measurement",
       "status.learning.water_too_cold": "Water too cold: measure skipped",
       "status.learning.water_output_limited": "Emitter output limited: measure skipped",
-      "notes.command.integral": "The integral corrects persistent errors over a few hours. Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.",
+      "notes.command.integral": "The integral corrects persistent errors over a few hours.",
+      "notes.command.integral.details": "Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.",
       "graphs.command.integral": "Integral history",
       "graphs.command.gains": "PI gains history",
-      "notes.command.history": "The integral accumulates temperature error in °C·min, rather than a power percentage. Kp and Ki translate the errors and this accumulated value into the command; their curves use separate scales.",
+      "notes.command.history": "The integral accumulates temperature error in °C·min, rather than a power percentage.",
+      "notes.command.history.details": "Kp and Ki translate the errors and this accumulated value into the command; their curves use separate scales.",
       "notes.learning.paused": "Learning is paused: A/B and the response model take no measurements. Regulation uses the current model; measurements resume when learning is enabled again.",
       "status.integral.guard_cut": "Thermal protection cut",
       "status.integral.guard_cut.description": "Heating is off to prevent overheating. It resumes after the temperature falls enough; excess integral decreases during the cut while retaining the useful correction.",
@@ -690,11 +716,13 @@
       "metrics.water.heat_output_factor": "Emitter output",
       "metrics.water.too_cold": "Water too cold",
       "status.water.too_cold.true": "Yes: heating rate not learned",
-      "notes.command.water": "The command is divided by the emitter output: the colder the water, the less heat the emitter delivers, and the higher the command. Without a water sensor the command is not divided and the outdoor feed-forward is off: the integral carries the holding power. While the water is too cold, the learning of the heating rate is suspended.",
+      "notes.command.water": "The command is adjusted to the emitter output: the colder the water, the higher the command.",
+      "notes.command.water.details": "The command is divided by the emitter output: the colder the water, the less heat the emitter delivers, and the higher the command. Without a water sensor the command is not divided and the outdoor feed-forward is off: the integral carries the holding power. While the water is too cold, the learning of the heating rate is suspended.",
       "graphs.holding.source": "Holding source",
       "notes.holding.timeline": "The ribbon below the curves shows the holding source: the learned A/B model.",
       "notes.room.experimental": "Experimental: the room model is for observation only. Its values are for study and do not drive the heating.",
-      "notes.room.intro": "This model represents the air, walls and emitter. It is identified daily from recorded nights. It is observation only: it does not supply holding power and does not take part in the regulation. Published values remain displayed if a new identification is refused.",
+      "notes.room.intro": "This model represents the air, walls and emitter; it is observation only and does not take part in the regulation.",
+      "notes.room.intro.details": "It is identified daily from recorded nights. It does not supply holding power. Published values remain displayed if a new identification is refused.",
       "metrics.room.status.0": "Learning",
       "metrics.room.status.1": "Model with walls identified",
       "metrics.room.status.2": "Simple model without walls",
@@ -755,7 +783,8 @@
       "metrics.room.refusal.17": "Waiting for a qualified heat balance to check the model's heat loss",
       "metrics.room.refusal.18": "Valve heaters are not supported yet",
       "metrics.room.refusal.19": "Numerical libraries unavailable",
-      "notes.room.waiting": "A first identification needs about 6 days of recorded nights with some heating. A sensor in 0.1 °C steps cannot identify the walls: steps of 0.015 °C or less are needed; a simple model can still be published. Valve heaters are not supported.",
+      "notes.room.waiting": "A first identification needs about 6 days of recorded nights with some heating.",
+      "notes.room.waiting.details": "A sensor in 0.1 °C steps cannot identify the walls: steps of 0.015 °C or less are needed; a simple model can still be published. Valve heaters are not supported.",
       "notes.room.sensor": "Walls require a sensor with steps of 0.015 °C or less. With a 0.1 °C sensor, only the simple model can be identified. A valve cannot yet identify the room or its walls.",
       "metrics.room.day": "Values in use since",
       "metrics.room.attempt": "Latest identification",
@@ -768,7 +797,8 @@
       "metrics.room.ratio": "Room: b_eq / a",
       "metrics.room.learned_ratio": "Learned: b / a",
       "groups.room.parameters": "Model comparison",
-      "notes.room.ratio": "The b/a ratio expresses static holding power per degree of indoor-outdoor difference, shown here as % of full power per °C. A higher ratio means more holding power is needed. b_eq = b_air − b_wall: b_air includes losses to the outside and the walls; b_wall is the steady share passing through the walls.",
+      "notes.room.ratio": "The b/a ratio is the static holding power per degree of indoor-outdoor difference, in % of full power per °C.",
+      "notes.room.ratio.details": "A higher ratio means more holding power is needed. b_eq = b_air − b_wall: b_air includes losses to the outside and the walls; b_wall is the steady share passing through the walls.",
       "metrics.room.b_air": "Total air loss b_air",
       "metrics.room.b_wall": "Steady wall share b_wall",
       "groups.room.wall_parameters": "Air and wall exchanges",
@@ -778,7 +808,8 @@
       "metrics.room.forecast.12h": "In 12 h",
       "groups.room.forecasts": "Temperature forecasts",
       "notes.room.forecasts": "These temperatures are forecast assuming the current heating power stays constant. They remain unavailable while tracking produces no forecast.",
-      "notes.room.accuracy": "Does the model predict better than “nothing changes”? Compare the errors below: a model error below the unchanged-temperature error means a better forecast. These are root mean square errors over 7 days, with the number of forecasts checked. Past forecasts are replayed with the power actually applied and the measured outdoor temperature. Without checks, no conclusion can be drawn.",
+      "notes.room.accuracy": "Does the model predict better than “nothing changes”? A model error below the unchanged-temperature error means a better forecast.",
+      "notes.room.accuracy.details": "Compare the errors below. These are root mean square errors over 7 days, with the number of forecasts checked. Past forecasts are replayed with the power actually applied and the measured outdoor temperature. Without checks, no conclusion can be drawn.",
       "metrics.room.error": "Model error",
       "metrics.room.unchanged": "Unchanged-temperature error",
       "metrics.room.checks": "Forecasts checked",
@@ -787,14 +818,16 @@
       "groups.room.accuracy.6h": "Accuracy at 6 h",
       "groups.room.accuracy.12h": "Accuracy at 12 h",
       "metrics.room.wall_power": "Wall extra power",
-      "notes.room.wall_power": "In % of full power, beyond their steady share: positive when walls absorb heat, negative when they give heat back. Unavailable without identified walls, a precise sensor or reliable tracking.",
+      "notes.room.wall_power": "In % of full power: positive when walls absorb heat, negative when they give heat back.",
+      "notes.room.wall_power.details": "The value is counted beyond the steady share of the walls. Unavailable without identified walls, a precise sensor or reliable tracking.",
       "graphs.room.a": "Room response a",
       "graphs.room.b": "Room static loss b_eq",
       "graphs.room.parameters": "Learned and room models",
       "graphs.room.error_1h": "1 h error",
       "graphs.room.error_12h": "12 h error",
       "graphs.room.errors": "Forecast accuracy over time",
-      "notes.room.history": "The parameter curves compare a on one scale and b / b_eq on the other, in their physical units. The error curves show accuracy at 1 h and 12 h. Forecast temperatures, the unchanged-temperature reference and check counts are current values only.",
+      "notes.room.history": "The parameter curves compare a on one scale and b / b_eq on the other; the error curves show accuracy at 1 h and 12 h.",
+      "notes.room.history.details": "The parameters are drawn in their physical units. Forecast temperatures, the unchanged-temperature reference and check counts are current values only.",
       "sections.room_model.title": "Room model",
       "groups.model.deadband": "Dead band",
       "hero.overview.pulses": "The system is collecting its first measurements with measurement pulses: rest, full power, then a stop while the temperature peak is read.",
@@ -858,7 +891,8 @@
       "status.calibration.interruption.stopped": "Thermostat stopped",
       "status.calibration.interruption.mode": "Mode changed",
       "status.calibration.interruption.paused": "Learning paused",
-      "notes.health.calibration": "An automatic calibration is started after an update; a notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Its pulses read the heating rate, the loss coefficient and the emitter lag; once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected; the emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %; the anticipation horizon in use is the one of the response model.",
+      "notes.health.calibration": "An automatic calibration is started after an update; its pulses read the heating rate, the loss coefficient and the emitter lag.",
+      "notes.health.calibration.details": "A notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected. The emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %. The anticipation horizon in use is the one of the response model.",
       "metrics.learning_block_reason": "Learning blocked by",
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
@@ -877,7 +911,8 @@
       "status.response.confidence.measured": "Measured",
       "status.response.confidence.provisional": "Provisional",
       "status.response.confidence.dead_time_assumed": "Dead time assumed",
-      "notes.model.response": "The response model describes how the room answers the power: a dead time (the start of the response), then the rest of the emitter lag after the dead time (emitter, air and nearby mass together). The emitter lag, the mean arrival time of the heat, is the dead time plus that rest. The effective dead time is the dead time plus half of the rest of the emitter lag. The prediction error tells how well the model predicts new events. This model is read by the learning of A and B, the anticipation (its horizon), the integral holds, the near band and the limits of the calibration pulses.",
+      "notes.model.response": "The response model describes how the room answers the power: a dead time, then the rest of the emitter lag.",
+      "notes.model.response.details": "The dead time is the start of the response. The rest of the emitter lag after the dead time covers the emitter, the air and the nearby mass together. The emitter lag, the mean arrival time of the heat, is the dead time plus that rest. The effective dead time is the dead time plus half of the rest of the emitter lag. The prediction error tells how well the model predicts new events. This model is read by the learning of A and B, the anticipation (its horizon), the integral holds, the near band and the limits of the calibration pulses.",
       "status.anticipation.source.response_model": "Response model",
       "metrics.near_band_source": "Near band source",
       "status.near_band_source.model": "Computed from the model",
@@ -912,21 +947,24 @@
       "metrics.room.quiet_start": "Last quiet period: start",
       "metrics.room.quiet_end": "Last quiet period: end",
       "metrics.room.quiet_regulated": "Regulated at the low setpoint from",
-      "notes.room.quiet": "Quiet periods are the dark spans, at a constant setpoint and with valid data, that the room model identifies itself from. \"--\" for the regulated start means the room never regulated at its low setpoint during the last period.",
+      "notes.room.quiet": "Quiet periods are the dark spans, at a constant setpoint and with valid data, that the room model identifies itself from.",
+      "notes.room.quiet.details": "\"--\" for the regulated start means the room never regulated at its low setpoint during the last period.",
       "notes.room.data": "An exclusion reason means the data currently recorded are not used by the room model. \"--\" means no reason is given: the data are valid.",
       "metrics.room.used": "Used by the regulation",
       "metrics.room.used.true": "Yes",
       "metrics.room.used.false": "No (observation only)",
       "graphs.command.p": "Proportional term",
       "graphs.command.i": "Integral term",
-      "notes.command.why": "The curves show the command SmartPI calculated, the one it applied, the feed-forward and the proportional and integral terms; the ribbons below show the integral mode and the governance regime as SmartPI publishes them. Hover a segment to read its value.",
+      "notes.command.why": "The calculated command and the applied command, with their terms. Hover a segment to read its value.",
+      "notes.command.why.details": "The curves show the command SmartPI calculated, the one it applied, the feed-forward and the proportional and integral terms; the ribbons below show the integral mode and the governance regime as SmartPI publishes them.",
       "graphs.holding.title": "Outdoor temperature and holding power",
       "graphs.holding.outdoor": "Outdoor temperature",
       "graphs.approach.phase": "Control phase",
       "graphs.model.response": "Response model",
       "graphs.model.horizon": "Anticipation horizon (emitter lag in use)",
       "graphs.learning.title": "Learning: A and B, stage and reasons",
-      "notes.learning.history": "The ribbons below the curves show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them. Hover a segment to read its value.",
+      "notes.learning.history": "The ribbons below the curves show the learning stage and the calibration state. Hover a segment to read its value.",
+      "notes.learning.history.details": "The ribbons show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them.",
       "graphs.water.title": "Hot water",
       "graphs.water.output": "Emitter output factor (1 = full output)"
     }
@@ -1521,7 +1559,7 @@
             },
             {
               "type": "layout_grid",
-              "min_width": 160,
+              "min_width": 130,
               "stretch_items": false,
               "items": [
                 {
@@ -1651,7 +1689,7 @@
         {
           "type": "layout_grid",
           "title_key": "groups.command.water",
-          "min_width": 210,
+          "min_width": 150,
           "items": [
             {
               "type": "status",
@@ -1769,6 +1807,7 @@
         {
           "type": "section_note",
           "text_key": "notes.command.water",
+          "details_key": "notes.command.water.details",
           "tone": "info",
           "icon": "mdi:information-outline",
           "visible_if": {
@@ -1905,6 +1944,7 @@
         {
           "type": "section_note",
           "text_key": "notes.command.integral",
+          "details_key": "notes.command.integral.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -1974,6 +2014,7 @@
         {
           "type": "section_note",
           "text_key": "notes.command.why",
+          "details_key": "notes.command.why.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -2024,6 +2065,7 @@
         {
           "type": "section_note",
           "text_key": "notes.command.history",
+          "details_key": "notes.command.history.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -2122,7 +2164,7 @@
           "items": [
             {
               "type": "metric_grid",
-              "columns": 2,
+              "columns": 3,
               "metrics": [
                 {
                   "label_key": "metrics.anticipation.correction",
@@ -2185,6 +2227,7 @@
             {
               "type": "section_note",
               "text_key": "notes.approach.anticipation",
+              "details_key": "notes.approach.anticipation.details",
               "tone": "info",
               "icon": "mdi:information-outline"
             }
@@ -2267,7 +2310,8 @@
           "type": "section_note",
           "tone": "muted",
           "icon": "mdi:information-outline",
-          "text_key": "notes.approach.history"
+          "text_key": "notes.approach.history",
+          "details_key": "notes.approach.history.details"
         }
       ]
     },
@@ -2330,79 +2374,78 @@
         },
         {
           "type": "metric_grid",
-          "columns": 1,
+          "columns": 4,
+          "min_width": 140,
           "metrics": [
+            {
+              "label_key": "metrics.a",
+              "source": "diagnostic",
+              "path": "live/model/a",
+              "unit": "°C/h",
+              "value_multiplier": 60,
+              "significant_digits": 4
+            },
+            {
+              "label_key": "metrics.b",
+              "source": "diagnostic",
+              "path": "live/model/b",
+              "unit": "h⁻¹",
+              "value_multiplier": 60,
+              "significant_digits": 4
+            },
             {
               "label_key": "metrics.tau",
               "source": "diagnostic",
               "path": "live/model/tau_min",
-              "unit": "min",
-              "digits": 1
+              "unit": "h",
+              "value_multiplier": 0.016666666666666666,
+              "digits": 1,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "diagnostic/live/model/tau_reliable"
+                  },
+                  true
+                ]
+              }
+            },
+            {
+              "label_key": "metrics.deadtime_start",
+              "source": "diagnostic",
+              "path": "live/model/deadtime_heat_s",
+              "format": "duration_s",
+              "digits": 1,
+              "visible_if": {
+                "!=": [
+                  {
+                    "var": "climate/state"
+                  },
+                  "cool"
+                ]
+              }
+            },
+            {
+              "label_key": "metrics.deadtime_start",
+              "source": "diagnostic",
+              "path": "live/model/deadtime_cool_s",
+              "format": "duration_s",
+              "digits": 1,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "climate/state"
+                  },
+                  "cool"
+                ]
+              }
             }
           ]
         },
         {
-          "type": "layout_grid",
-          "min_width": 240,
-          "stretch_items": false,
-          "items": [
-            {
-              "type": "metric_grid",
-              "columns": 2,
-              "metrics": [
-                {
-                  "label_key": "metrics.a",
-                  "source": "diagnostic",
-                  "path": "live/model/a",
-                  "unit": "°C/min",
-                  "digits": 4
-                },
-                {
-                  "label_key": "metrics.b",
-                  "source": "diagnostic",
-                  "path": "live/model/b",
-                  "unit": "min⁻¹",
-                  "digits": 4
-                }
-              ]
-            },
-            {
-              "type": "metric_grid",
-              "columns": 1,
-              "metrics": [
-                {
-                  "label_key": "metrics.deadtime_start",
-                  "source": "diagnostic",
-                  "path": "live/model/deadtime_heat_s",
-                  "unit": "s",
-                  "digits": 0,
-                  "visible_if": {
-                    "!=": [
-                      {
-                        "var": "climate/state"
-                      },
-                      "cool"
-                    ]
-                  }
-                },
-                {
-                  "label_key": "metrics.deadtime_start",
-                  "source": "diagnostic",
-                  "path": "live/model/deadtime_cool_s",
-                  "unit": "s",
-                  "digits": 0,
-                  "visible_if": {
-                    "==": [
-                      {
-                        "var": "climate/state"
-                      },
-                      "cool"
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
+          "type": "section_note",
+          "text_key": "notes.model.parameters",
+          "tone": "info",
+          "icon": "mdi:information-outline"
         },
         {
           "type": "layout_grid",
@@ -2532,7 +2575,8 @@
               "type": "section_note",
               "tone": "info",
               "icon": "mdi:information-outline",
-              "text_key": "notes.model.response"
+              "text_key": "notes.model.response",
+              "details_key": "notes.model.response.details"
             },
             {
               "type": "history",
@@ -2673,7 +2717,7 @@
         {
           "type": "layout_grid",
           "title_key": "metrics.reliability",
-          "min_width": 160,
+          "min_width": 130,
           "stretch_items": false,
           "items": [
             {
@@ -3007,12 +3051,16 @@
               "fallback_show_value": true
             },
             {
-              "type": "value",
-              "label_key": "metrics.deadband_integral_speed",
-              "source": "diagnostic",
-              "path": "live/analysis/control/deadband_integral_percent",
-              "unit": "%",
-              "digits": 0
+              "type": "metric_grid",
+              "metrics": [
+                {
+                  "label_key": "metrics.deadband_integral_speed",
+                  "source": "diagnostic",
+                  "path": "live/analysis/control/deadband_integral_percent",
+                  "unit": "%",
+                  "digits": 0
+                }
+              ]
             },
             {
               "type": "status",
@@ -3050,14 +3098,16 @@
               "entity": "$diagnostic_entity",
               "attribute": "history/model/a",
               "label_key": "graphs.model.a",
-              "unit": "°C/min",
+              "unit": "°C/h",
+              "value_multiplier": 60,
               "scale_group": "coefficients"
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "history/model/b",
               "label_key": "graphs.model.b",
-              "unit": "min⁻¹",
+              "unit": "h⁻¹",
+              "value_multiplier": 60,
               "scale_group": "coefficients"
             }
           ],
@@ -3087,6 +3137,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.intro",
+          "details_key": "notes.room.intro.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -3459,6 +3510,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.waiting",
+          "details_key": "notes.room.waiting.details",
           "tone": "info",
           "icon": "mdi:information-outline",
           "visible_if": {
@@ -3591,6 +3643,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.quiet",
+          "details_key": "notes.room.quiet.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -3668,29 +3721,33 @@
               "source": "diagnostic",
               "path": "live/room_model/a",
               "label_key": "metrics.room.a",
-              "digits": 5,
-              "unit": "°C/min"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "°C/h"
             },
             {
               "source": "diagnostic",
               "path": "live/model/a",
               "label_key": "metrics.room.learned_a",
-              "digits": 5,
-              "unit": "°C/min"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "°C/h"
             },
             {
               "source": "diagnostic",
               "path": "live/room_model/b_eq",
               "label_key": "metrics.room.b",
-              "digits": 5,
-              "unit": "min⁻¹"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "h⁻¹"
             },
             {
               "source": "diagnostic",
               "path": "live/model/b",
               "label_key": "metrics.room.learned_b",
-              "digits": 5,
-              "unit": "min⁻¹"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "h⁻¹"
             },
             {
               "source": "diagnostic",
@@ -3721,6 +3778,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.ratio",
+          "details_key": "notes.room.ratio.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -3733,22 +3791,24 @@
               "source": "diagnostic",
               "path": "live/room_model/b_air",
               "label_key": "metrics.room.b_air",
-              "digits": 5,
-              "unit": "min⁻¹"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "h⁻¹"
             },
             {
               "source": "diagnostic",
               "path": "live/room_model/b_wall",
               "label_key": "metrics.room.b_wall",
-              "digits": 5,
-              "unit": "min⁻¹"
+              "value_multiplier": 60,
+              "significant_digits": 4,
+              "unit": "h⁻¹"
             }
           ]
         },
         {
           "type": "metric_grid",
           "title_key": "groups.room.forecasts",
-          "columns": 2,
+          "columns": 4,
           "metrics": [
             {
               "source": "diagnostic",
@@ -3789,6 +3849,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.accuracy",
+          "details_key": "notes.room.accuracy.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -3918,6 +3979,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.wall_power",
+          "details_key": "notes.room.wall_power.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
@@ -3931,28 +3993,32 @@
               "attribute": "history/model/a",
               "label_key": "graphs.model.a",
               "scale_group": "room_coefficients",
-              "unit": "°C/min"
+              "unit": "°C/h",
+              "value_multiplier": 60
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "history/room_model/a",
               "label_key": "graphs.room.a",
               "scale_group": "room_coefficients",
-              "unit": "°C/min"
+              "unit": "°C/h",
+              "value_multiplier": 60
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "history/model/b",
               "label_key": "graphs.model.b",
               "scale_group": "room_coefficients",
-              "unit": "min⁻¹"
+              "unit": "h⁻¹",
+              "value_multiplier": 60
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "history/room_model/b_eq",
               "label_key": "graphs.room.b",
               "scale_group": "room_coefficients",
-              "unit": "min⁻¹"
+              "unit": "h⁻¹",
+              "value_multiplier": 60
             }
           ],
           "options": {
@@ -3998,6 +4064,7 @@
         {
           "type": "section_note",
           "text_key": "notes.room.history",
+          "details_key": "notes.room.history.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         }
@@ -4017,106 +4084,112 @@
           "tone": "info"
         },
         {
-          "type": "status",
-          "label_key": "metrics.learning_stage",
-          "source": "diagnostic",
-          "path": "live/learning/stage",
-          "align": "center",
-          "map": {
-            "bootstrap": {
-              "label_key": "status.learning.stage.bootstrap",
-              "tone": "info",
-              "icon": "mdi:information-outline"
+          "type": "layout_grid",
+          "min_width": 180,
+          "items": [
+            {
+              "type": "status",
+              "label_key": "metrics.learning_stage",
+              "source": "diagnostic",
+              "path": "live/learning/stage",
+              "align": "center",
+              "map": {
+                "bootstrap": {
+                  "label_key": "status.learning.stage.bootstrap",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                },
+                "learning": {
+                  "label_key": "status.learning.stage.learning",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                },
+                "monitoring": {
+                  "label_key": "status.learning.stage.monitoring",
+                  "tone": "ok",
+                  "icon": "mdi:information-outline"
+                },
+                "degraded": {
+                  "label_key": "status.learning.stage.degraded",
+                  "tone": "warning",
+                  "icon": "mdi:information-outline"
+                },
+                "measurement pulses": {
+                  "label_key": "status.learning.stage.measurement_pulses",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
             },
-            "learning": {
-              "label_key": "status.learning.stage.learning",
-              "tone": "info",
-              "icon": "mdi:information-outline"
+            {
+              "type": "status",
+              "label_key": "metrics.learning_enabled",
+              "source": "diagnostic",
+              "path": "live/learning/enabled",
+              "align": "center",
+              "map": {
+                "true": {
+                  "label_key": "status.learning.enabled",
+                  "tone": "ok",
+                  "icon": "mdi:school-outline"
+                },
+                "false": {
+                  "label_key": "status.learning.paused",
+                  "tone": "warning",
+                  "icon": "mdi:pause-circle-outline"
+                }
+              },
+              "fallback": {
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
             },
-            "monitoring": {
-              "label_key": "status.learning.stage.monitoring",
-              "tone": "ok",
-              "icon": "mdi:information-outline"
-            },
-            "degraded": {
-              "label_key": "status.learning.stage.degraded",
-              "tone": "warning",
-              "icon": "mdi:information-outline"
-            },
-            "measurement pulses": {
-              "label_key": "status.learning.stage.measurement_pulses",
-              "tone": "info",
-              "icon": "mdi:information-outline"
+            {
+              "type": "status",
+              "label_key": "metrics.learning_block_reason",
+              "source": "diagnostic",
+              "path": "live/learning/block_reason",
+              "align": "center",
+              "map": {
+                "heating unavailable": {
+                  "label_key": "status.learning.block.heating_unavailable",
+                  "tone": "warning",
+                  "icon": "mdi:radiator-off"
+                },
+                "disturbance": {
+                  "label_key": "status.learning.block.disturbance",
+                  "tone": "warning",
+                  "icon": "mdi:alert-outline"
+                },
+                "paused": {
+                  "label_key": "status.learning.block.paused",
+                  "tone": "warning",
+                  "icon": "mdi:pause-circle-outline"
+                },
+                "water temperature missing": {
+                  "label_key": "status.learning.block.water_missing",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-off"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true,
+              "visible_if": {
+                "var": "diagnostic/live/learning/block_reason"
+              }
             }
-          },
-          "fallback": {
-            "label_key": "fallback.unknown_code",
-            "tone": "muted",
-            "icon": "mdi:help-circle-outline"
-          },
-          "fallback_show_value": true
-        },
-        {
-          "type": "status",
-          "label_key": "metrics.learning_enabled",
-          "source": "diagnostic",
-          "path": "live/learning/enabled",
-          "align": "center",
-          "map": {
-            "true": {
-              "label_key": "status.learning.enabled",
-              "tone": "ok",
-              "icon": "mdi:school-outline"
-            },
-            "false": {
-              "label_key": "status.learning.paused",
-              "tone": "warning",
-              "icon": "mdi:pause-circle-outline"
-            }
-          },
-          "fallback": {
-            "tone": "muted",
-            "icon": "mdi:help-circle-outline"
-          },
-          "fallback_show_value": true
-        },
-        {
-          "type": "status",
-          "label_key": "metrics.learning_block_reason",
-          "source": "diagnostic",
-          "path": "live/learning/block_reason",
-          "align": "center",
-          "map": {
-            "heating unavailable": {
-              "label_key": "status.learning.block.heating_unavailable",
-              "tone": "warning",
-              "icon": "mdi:radiator-off"
-            },
-            "disturbance": {
-              "label_key": "status.learning.block.disturbance",
-              "tone": "warning",
-              "icon": "mdi:alert-outline"
-            },
-            "paused": {
-              "label_key": "status.learning.block.paused",
-              "tone": "warning",
-              "icon": "mdi:pause-circle-outline"
-            },
-            "water temperature missing": {
-              "label_key": "status.learning.block.water_missing",
-              "tone": "warning",
-              "icon": "mdi:thermometer-off"
-            }
-          },
-          "fallback": {
-            "label_key": "fallback.unknown_code",
-            "tone": "muted",
-            "icon": "mdi:help-circle-outline"
-          },
-          "fallback_show_value": true,
-          "visible_if": {
-            "var": "diagnostic/live/learning/block_reason"
-          }
+          ]
         },
         {
           "type": "section_note",
@@ -4225,6 +4298,7 @@
         {
           "type": "section_note",
           "text_key": "notes.learning.bootstrap",
+          "details_key": "notes.learning.bootstrap.details",
           "tone": "info",
           "icon": "mdi:information-outline",
           "visible_if": {
@@ -4301,7 +4375,7 @@
         {
           "type": "layout_grid",
           "title_key": "groups.learning.drift",
-          "min_width": 160,
+          "min_width": 130,
           "stretch_items": false,
           "items": [
             {
@@ -4435,14 +4509,16 @@
               "entity": "$diagnostic_entity",
               "attribute": "history/model/a",
               "label_key": "graphs.model.a",
-              "unit": "°C/min",
+              "unit": "°C/h",
+              "value_multiplier": 60,
               "scale_group": "coefficients"
             },
             {
               "entity": "$diagnostic_entity",
               "attribute": "history/model/b",
               "label_key": "graphs.model.b",
-              "unit": "min⁻¹",
+              "unit": "h⁻¹",
+              "value_multiplier": 60,
               "scale_group": "coefficients"
             },
             {
@@ -4483,12 +4559,14 @@
         {
           "type": "section_note",
           "text_key": "notes.learning.history",
+          "details_key": "notes.learning.history.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         },
         {
           "type": "section_note",
           "text_key": "notes.learning",
+          "details_key": "notes.learning.details",
           "tone": "info",
           "icon": "mdi:information-outline"
         }
@@ -4597,7 +4675,7 @@
         {
           "type": "layout_grid",
           "title_key": "groups.health.protections",
-          "min_width": 160,
+          "min_width": 130,
           "stretch_items": false,
           "items": [
             {
@@ -4894,252 +4972,258 @@
         {
           "type": "layout_grid",
           "title_key": "groups.health.calibration",
-          "min_width": 180,
+          "columns": 1,
           "items": [
             {
-              "type": "status",
-              "label_key": "metrics.calibration_state",
-              "source": "diagnostic",
-              "path": "live/calibration/state",
-              "align": "center",
-              "map": {
-                "idle": {
-                  "label_key": "status.calibration.state.idle",
-                  "tone": "muted",
-                  "icon": "mdi:sleep"
+              "type": "layout_grid",
+              "min_width": 180,
+              "items": [
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_state",
+                  "source": "diagnostic",
+                  "path": "live/calibration/state",
+                  "align": "center",
+                  "map": {
+                    "idle": {
+                      "label_key": "status.calibration.state.idle",
+                      "tone": "muted",
+                      "icon": "mdi:sleep"
+                    },
+                    "waiting": {
+                      "label_key": "status.calibration.state.waiting",
+                      "tone": "info",
+                      "icon": "mdi:timer-sand"
+                    },
+                    "rest": {
+                      "label_key": "status.calibration.state.rest",
+                      "tone": "info",
+                      "icon": "mdi:tune-variant"
+                    },
+                    "full power": {
+                      "label_key": "status.calibration.state.full_power",
+                      "tone": "info",
+                      "icon": "mdi:tune-variant"
+                    },
+                    "stop": {
+                      "label_key": "status.calibration.state.stop",
+                      "tone": "info",
+                      "icon": "mdi:tune-variant"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true
                 },
-                "waiting": {
-                  "label_key": "status.calibration.state.waiting",
-                  "tone": "info",
-                  "icon": "mdi:timer-sand"
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_result",
+                  "source": "diagnostic",
+                  "path": "live/calibration/result",
+                  "align": "center",
+                  "map": {
+                    "in progress": {
+                      "label_key": "status.calibration.result.in_progress",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "readings agree": {
+                      "label_key": "status.calibration.result.agree",
+                      "tone": "ok",
+                      "icon": "mdi:check-circle-outline"
+                    },
+                    "pulses done": {
+                      "label_key": "status.calibration.result.pulses_done",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "time limit": {
+                      "label_key": "status.calibration.result.time_limit",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "cancelled": {
+                      "label_key": "status.calibration.result.cancelled",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true
                 },
-                "rest": {
-                  "label_key": "status.calibration.state.rest",
-                  "tone": "info",
-                  "icon": "mdi:tune-variant"
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_last_request",
+                  "source": "diagnostic",
+                  "path": "live/calibration/last_request",
+                  "align": "center",
+                  "map": {
+                    "started": {
+                      "label_key": "status.calibration.request.started",
+                      "tone": "ok",
+                      "icon": "mdi:check-circle-outline"
+                    },
+                    "started: measurement pulse": {
+                      "label_key": "status.calibration.request.started_pulse",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "refused: learning stage": {
+                      "label_key": "status.calibration.request.learning_stage",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "refused: learning paused": {
+                      "label_key": "status.calibration.request.paused",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "refused: thermostat off": {
+                      "label_key": "status.calibration.request.off",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "ignored: in progress": {
+                      "label_key": "status.calibration.request.in_progress",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true
                 },
-                "full power": {
-                  "label_key": "status.calibration.state.full_power",
-                  "tone": "info",
-                  "icon": "mdi:tune-variant"
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_origin",
+                  "source": "diagnostic",
+                  "path": "live/calibration/automatic",
+                  "align": "center",
+                  "map": {
+                    "true": {
+                      "label_key": "status.calibration.origin.automatic",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "false": {
+                      "label_key": "status.calibration.origin.requested",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/result"
+                  }
                 },
-                "stop": {
-                  "label_key": "status.calibration.state.stop",
-                  "tone": "info",
-                  "icon": "mdi:tune-variant"
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_automatic_status",
+                  "source": "diagnostic",
+                  "path": "live/calibration/automatic_status",
+                  "align": "center",
+                  "map": {
+                    "not needed": {
+                      "label_key": "status.calibration.automatic.not_needed",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    },
+                    "waiting: 3 days after the update": {
+                      "label_key": "status.calibration.automatic.waiting_days",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "waiting: quiet night": {
+                      "label_key": "status.calibration.automatic.waiting_night",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "waiting: quiet night (first model not measured)": {
+                      "label_key": "status.calibration.automatic.waiting_night_unmeasured",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "in progress": {
+                      "label_key": "status.calibration.automatic.in_progress",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "attempts used": {
+                      "label_key": "status.calibration.automatic.attempts_used",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "home position unknown": {
+                      "label_key": "status.calibration.automatic.home_unknown",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true
+                },
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_interruption",
+                  "source": "diagnostic",
+                  "path": "live/calibration/interruptions/0/reason",
+                  "align": "center",
+                  "map": {
+                    "setpoint change": {
+                      "label_key": "status.calibration.interruption.setpoint",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "thermostat stopped": {
+                      "label_key": "status.calibration.interruption.stopped",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "mode change": {
+                      "label_key": "status.calibration.interruption.mode",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    },
+                    "learning paused": {
+                      "label_key": "status.calibration.interruption.paused",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/interruptions/0/reason"
+                  }
                 }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_result",
-              "source": "diagnostic",
-              "path": "live/calibration/result",
-              "align": "center",
-              "map": {
-                "in progress": {
-                  "label_key": "status.calibration.result.in_progress",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "readings agree": {
-                  "label_key": "status.calibration.result.agree",
-                  "tone": "ok",
-                  "icon": "mdi:check-circle-outline"
-                },
-                "pulses done": {
-                  "label_key": "status.calibration.result.pulses_done",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "time limit": {
-                  "label_key": "status.calibration.result.time_limit",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "cancelled": {
-                  "label_key": "status.calibration.result.cancelled",
-                  "tone": "muted",
-                  "icon": "mdi:information-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_last_request",
-              "source": "diagnostic",
-              "path": "live/calibration/last_request",
-              "align": "center",
-              "map": {
-                "started": {
-                  "label_key": "status.calibration.request.started",
-                  "tone": "ok",
-                  "icon": "mdi:check-circle-outline"
-                },
-                "started: measurement pulse": {
-                  "label_key": "status.calibration.request.started_pulse",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "refused: learning stage": {
-                  "label_key": "status.calibration.request.learning_stage",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "refused: learning paused": {
-                  "label_key": "status.calibration.request.paused",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "refused: thermostat off": {
-                  "label_key": "status.calibration.request.off",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "ignored: in progress": {
-                  "label_key": "status.calibration.request.in_progress",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_origin",
-              "source": "diagnostic",
-              "path": "live/calibration/automatic",
-              "align": "center",
-              "map": {
-                "true": {
-                  "label_key": "status.calibration.origin.automatic",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "false": {
-                  "label_key": "status.calibration.origin.requested",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true,
-              "visible_if": {
-                "var": "diagnostic/live/calibration/result"
-              }
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_automatic_status",
-              "source": "diagnostic",
-              "path": "live/calibration/automatic_status",
-              "align": "center",
-              "map": {
-                "not needed": {
-                  "label_key": "status.calibration.automatic.not_needed",
-                  "tone": "muted",
-                  "icon": "mdi:information-outline"
-                },
-                "waiting: 3 days after the update": {
-                  "label_key": "status.calibration.automatic.waiting_days",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "waiting: quiet night": {
-                  "label_key": "status.calibration.automatic.waiting_night",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "waiting: quiet night (first model not measured)": {
-                  "label_key": "status.calibration.automatic.waiting_night_unmeasured",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "in progress": {
-                  "label_key": "status.calibration.automatic.in_progress",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "attempts used": {
-                  "label_key": "status.calibration.automatic.attempts_used",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "home position unknown": {
-                  "label_key": "status.calibration.automatic.home_unknown",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_interruption",
-              "source": "diagnostic",
-              "path": "live/calibration/interruptions/0/reason",
-              "align": "center",
-              "map": {
-                "setpoint change": {
-                  "label_key": "status.calibration.interruption.setpoint",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "thermostat stopped": {
-                  "label_key": "status.calibration.interruption.stopped",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "mode change": {
-                  "label_key": "status.calibration.interruption.mode",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                },
-                "learning paused": {
-                  "label_key": "status.calibration.interruption.paused",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true,
-              "visible_if": {
-                "var": "diagnostic/live/calibration/interruptions/0/reason"
-              }
+              ]
             },
             {
               "type": "metric_grid",
-              "columns": 1,
+              "columns": 3,
               "metrics": [
                 {
                   "label_key": "metrics.calibration_interruption_time",
@@ -5149,13 +5233,7 @@
                   "visible_if": {
                     "var": "diagnostic/live/calibration/interruptions/0/reason"
                   }
-                }
-              ]
-            },
-            {
-              "type": "metric_grid",
-              "columns": 2,
-              "metrics": [
+                },
                 {
                   "label_key": "metrics.calibration_pulses",
                   "source": "diagnostic",
@@ -5178,29 +5256,33 @@
                   "label_key": "metrics.calibration_reading_a",
                   "source": "diagnostic",
                   "path": "live/calibration/reading_a",
-                  "unit": "°C/min",
-                  "digits": 5
+                  "unit": "°C/h",
+                  "value_multiplier": 60,
+                  "significant_digits": 4
                 },
                 {
                   "label_key": "metrics.calibration_in_force_a",
                   "source": "diagnostic",
                   "path": "live/calibration/in_force_a",
-                  "unit": "°C/min",
-                  "digits": 5
+                  "unit": "°C/h",
+                  "value_multiplier": 60,
+                  "significant_digits": 4
                 },
                 {
                   "label_key": "metrics.calibration_reading_b",
                   "source": "diagnostic",
                   "path": "live/calibration/reading_b",
-                  "unit": "min⁻¹",
-                  "digits": 6
+                  "unit": "h⁻¹",
+                  "value_multiplier": 60,
+                  "significant_digits": 4
                 },
                 {
                   "label_key": "metrics.calibration_in_force_b",
                   "source": "diagnostic",
                   "path": "live/calibration/in_force_b",
-                  "unit": "min⁻¹",
-                  "digits": 6
+                  "unit": "h⁻¹",
+                  "value_multiplier": 60,
+                  "significant_digits": 4
                 },
                 {
                   "label_key": "metrics.calibration_reading_lag",
@@ -5219,76 +5301,83 @@
               ]
             },
             {
-              "type": "status",
-              "label_key": "metrics.calibration_corrected",
-              "source": "diagnostic",
-              "path": "live/calibration/corrected",
-              "align": "center",
-              "map": {
-                "": {
-                  "label_key": "status.calibration.corrected.none",
-                  "tone": "muted",
-                  "icon": "mdi:information-outline"
+              "type": "layout_grid",
+              "min_width": 180,
+              "items": [
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_corrected",
+                  "source": "diagnostic",
+                  "path": "live/calibration/corrected",
+                  "align": "center",
+                  "map": {
+                    "": {
+                      "label_key": "status.calibration.corrected.none",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    },
+                    "heating rate": {
+                      "label_key": "status.calibration.corrected.heating_rate",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/result"
+                  }
                 },
-                "heating rate": {
-                  "label_key": "status.calibration.corrected.heating_rate",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_heating_rate_decision",
+                  "source": "diagnostic",
+                  "path": "live/calibration/heating_rate_decision",
+                  "align": "center",
+                  "map": {
+                    "kept: close to the reading": {
+                      "label_key": "status.calibration.decision.close",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    },
+                    "corrected: no learned value yet": {
+                      "label_key": "status.calibration.decision.stands",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
+                    "moving: confirmed by the learning": {
+                      "label_key": "status.calibration.decision.moving",
+                      "tone": "info",
+                      "icon": "mdi:trending-up"
+                    },
+                    "kept: not confirmed by the learning": {
+                      "label_key": "status.calibration.decision.not_confirmed",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/heating_rate_decision"
+                  }
                 }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true,
-              "visible_if": {
-                "var": "diagnostic/live/calibration/result"
-              }
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.calibration_heating_rate_decision",
-              "source": "diagnostic",
-              "path": "live/calibration/heating_rate_decision",
-              "align": "center",
-              "map": {
-                "kept: close to the reading": {
-                  "label_key": "status.calibration.decision.close",
-                  "tone": "muted",
-                  "icon": "mdi:information-outline"
-                },
-                "corrected: no learned value yet": {
-                  "label_key": "status.calibration.decision.stands",
-                  "tone": "info",
-                  "icon": "mdi:information-outline"
-                },
-                "moving: confirmed by the learning": {
-                  "label_key": "status.calibration.decision.moving",
-                  "tone": "info",
-                  "icon": "mdi:trending-up"
-                },
-                "kept: not confirmed by the learning": {
-                  "label_key": "status.calibration.decision.not_confirmed",
-                  "tone": "warning",
-                  "icon": "mdi:alert-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "fallback.unknown_code",
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true,
-              "visible_if": {
-                "var": "diagnostic/live/calibration/heating_rate_decision"
-              }
+              ]
             },
             {
               "type": "section_note",
               "tone": "info",
               "icon": "mdi:information-outline",
-              "text_key": "notes.health.calibration"
+              "text_key": "notes.health.calibration",
+              "details_key": "notes.health.calibration.details"
             }
           ]
         }

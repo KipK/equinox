@@ -177,6 +177,9 @@
         "hvac_action": "HVAC-actie"
       }
     },
+    "regulation": {
+      "note_details": "Meer informatie"
+    },
     "boost": {
       "title": "Tijdelijke verhoging",
       "duration": "Duur in minuten",

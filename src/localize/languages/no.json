@@ -177,6 +177,9 @@
         "hvac_action": "HVAC-handling"
       }
     },
+    "regulation": {
+      "note_details": "Les mer"
+    },
     "boost": {
       "title": "Midlertidig boost",
       "duration": "Varighet i minutter",

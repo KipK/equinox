@@ -177,6 +177,9 @@
         "hvac_action": "HVAC művelet"
       }
     },
+    "regulation": {
+      "note_details": "További információ"
+    },
     "boost": {
       "title": "Ideiglenes erősítés",
       "duration": "Időtartam percben",

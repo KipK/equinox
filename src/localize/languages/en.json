@@ -220,7 +220,8 @@
       "action_running": "Running action...",
       "confirm_action_title": "Confirm action",
       "confirm_action_text": "This action will call a Home Assistant service.",
-      "sections": "Regulation sections"
+      "sections": "Regulation sections",
+      "note_details": "Learn more"
     },
     "boost": {
       "title": "Temporary boost",

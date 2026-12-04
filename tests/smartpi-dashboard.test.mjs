@@ -256,8 +256,8 @@ test("the gain delay, its source and the closed-loop time sit next to the PI gai
   const gains = section("command").items.find((entry) => entry.title_key === "groups.command.gains");
   const [delay, loop] = gains.metrics.slice(3);
   const view = renderer({ analysis: { control: { gain_delay_s: 900, gain_delay_source: "dead time", gain_closed_loop_time_s: 2700 } } });
-  assert.equal(view._formatSourceValue(delay), "15m");
-  assert.equal(view._formatSourceValue(loop), "45m");
+  assert.equal(view._formatSourceValue(delay), "15 min");
+  assert.equal(view._formatSourceValue(loop), "45 min");
   const source = sectionPath("command", "live/analysis/control/gain_delay_source");
   assert.deepEqual(source.visible_if, { var: "diagnostic/live/analysis/control/gain_delay_source" });
   for (const [language, label, text, delayLabel, loopLabel] of [
@@ -368,8 +368,8 @@ test("dead time waiting age follows detector state and retained outcomes stay se
         state: code, waiting_elapsed_s: 43200, heat_last_outcome: "detected", cool_last_outcome: "aborted"
       } } }, mode);
       assert.match(templateText(view._renderStatus(state)), new RegExp(expected));
-      assert.equal(view._formatSourceValue(age), "12h");
-      assert.match(templateText(view._renderItem(age)), /12h/);
+      assert.equal(view._formatSourceValue(age), "12 hr");
+      assert.match(templateText(view._renderItem(age)), /12 hr/);
       assert.match(templateText(view._renderStatus(sectionPath("model", "live/analysis/deadtime/heat_last_outcome"))), /Detected/);
       assert.match(templateText(view._renderStatus(sectionPath("model", "live/analysis/deadtime/cool_last_outcome"))), /Interrupted/);
     }
@@ -432,9 +432,9 @@ test("null response model values remain absent, while zero remains valid", () =>
   }
   const view = renderer({ model: { dead_time_s: 0, response_time_constant_s: 0 },
     analysis: { deadtime: { state: "WAITING_HEAT_RESPONSE", waiting_elapsed_s: 0 } } });
-  assert.equal(view._formatSourceValue(dead), "0s");
-  assert.equal(view._formatSourceValue(constant), "0s");
-  assert.match(templateText(view._renderItem(sectionPath("model", "live/analysis/deadtime/waiting_elapsed_s"))), /0s/);
+  assert.equal(view._formatSourceValue(dead), "0 sec");
+  assert.equal(view._formatSourceValue(constant), "0 sec");
+  assert.match(templateText(view._renderItem(sectionPath("model", "live/analysis/deadtime/waiting_elapsed_s"))), /0 sec/);
 });
 
 test("learning reasons and integral unwind modes translate with neutral future fallbacks", () => {
@@ -541,8 +541,8 @@ test("the calibration block shows the pulses, the result, the reading against th
   assert.equal(templateText(view._renderItem(origin)), "");
   calibration.result = "readings agree";
   assert.equal(view._formatSourceValue(sectionPath("health", "live/calibration/pulses_done")), "2");
-  assert.equal(view._formatSourceValue(sectionPath("health", "live/calibration/reading_a")), "0.01230 °C/min");
-  assert.match(view._formatSourceValue(sectionPath("health", "live/calibration/in_force_lag_s")), /^25\s?m/u);
+  assert.equal(view._formatSourceValue(sectionPath("health", "live/calibration/reading_a")), "0.738 °C/h");
+  assert.match(view._formatSourceValue(sectionPath("health", "live/calibration/in_force_lag_s")), /^25 min/u);
   const corrected = sectionPath("health", "live/calibration/corrected");
   // `corrected` is a list of plain names, read by the status as its comma-joined text.
   for (const [list, label] of [[[], /Nothing corrected/], [["heating rate"], /Heating rate/]]) {
@@ -559,9 +559,9 @@ test("the calibration block shows the pulses, the result, the reading against th
 test("the response model sits next to the dead times with its source, confidence and prediction error", () => {
   const view = renderer({ model: { dead_time_s: 300, response_time_constant_s: 1200, response_source: "measurement pulses", response_confidence: "dead time assumed" },
     analysis: { control: { effective_dead_time_s: 900 }, learning: { response_model: { prediction_rms_c: 0.042 } } } });
-  assert.match(view._formatSourceValue(sectionPath("model", "live/model/dead_time_s")), /^5\s?m/u);
-  assert.match(view._formatSourceValue(sectionPath("model", "live/model/response_time_constant_s")), /^20\s?m/u);
-  assert.match(view._formatSourceValue(sectionPath("model", "live/analysis/control/effective_dead_time_s")), /^15\s?m/u);
+  assert.match(view._formatSourceValue(sectionPath("model", "live/model/dead_time_s")), /^5 min/u);
+  assert.match(view._formatSourceValue(sectionPath("model", "live/model/response_time_constant_s")), /^20 min/u);
+  assert.match(view._formatSourceValue(sectionPath("model", "live/analysis/control/effective_dead_time_s")), /^15 min/u);
   assert.equal(view._formatSourceValue(sectionPath("model", "live/analysis/learning/response_model/prediction_rms_c")), "0.042 °C");
   for (const [language, source, confidence] of [["en", /Measurement pulses/, /Dead time assumed/], ["fr", /Impulsions de mesure/, /Temps mort supposé/]]) {
     view.language = language;
@@ -570,13 +570,15 @@ test("the response model sits next to the dead times with its source, confidence
   }
   const items = section("model").items;
   const deadTimes = items.findIndex((item) => [...walk(item)].some((entry) => entry.path === "live/model/deadtime_heat_s"));
-  assert.equal(items[deadTimes + 1].title_key, "groups.model.response");
+  assert.equal(items[deadTimes + 1].text_key, "notes.model.parameters");
+  assert.equal(items[deadTimes + 2].title_key, "groups.model.response");
 });
 
 test("the learning block reason, the direct-start labels, the cut mode and the new integral holds are translated", () => {
   const block = sectionPath("learning", "live/learning/block_reason");
   assert.deepEqual(block.visible_if, { var: "diagnostic/live/learning/block_reason" });
-  const learning = section("learning").items;
+  // The learning statuses sit side by side in one layout grid; their order is what matters.
+  const learning = section("learning").items.flatMap((item) => item.type === "layout_grid" ? item.items : [item]);
   assert.equal(learning.indexOf(block), learning.findIndex((item) => item.path === "live/learning/enabled") + 1);
   const checks = [
     ["learning", "live/learning/block_reason", { learning: { block_reason: "heating unavailable" } }, /Heating unavailable/, /Chauffage indisponible/],
@@ -762,9 +764,10 @@ test("all forecast horizons compare model RMSE, unchanged-temperature RMSE and c
       assert.match(rendered, language === "fr" ? /Erreur du modèle/ : /Model error/);
       assert.match(rendered, language === "fr" ? /Erreur si température inchangée/ : /Unchanged-temperature error/);
       assert.match(rendered, language === "fr" ? /Prévisions vérifiées/ : /Forecasts checked/);
-      assert.equal(view._formatSourceValue(sectionPath("room_model", `live/room_model/forecast_c/${horizon}`)), `${forecast_c[horizon].toFixed(2)} °C`);
+      assert.equal(view._formatSourceValue(sectionPath("room_model", `live/room_model/forecast_c/${horizon}`)), `${forecast_c[horizon].toFixed(2).replace(".", language === "fr" ? "," : ".")} °C`);
     }
   }
+  view.language = "en";
   assert.equal(view._formatSourceValue(sectionPath("room_model", "live/room_model/forecast_error_c/1h")), "0.000 °C");
   assert.equal(view._formatSourceValue(sectionPath("room_model", "live/room_model/forecast_error_c/12h")), "--");
   assert.equal(view._formatSourceValue(sectionPath("room_model", "live/room_model/forecast_checks/12h")), "0");
@@ -786,7 +789,7 @@ test("room identification guidance handles learning, coarse sensors, unsupported
     assert.equal(templateText(view._renderItem(waiting)) !== "", !["identified", "simple model"].includes(code));
     assert.equal(templateText(view._renderItem(sensor)) !== "", code === "simple model");
     assert.match(templateText(view._renderStatus(refusal)), /Waiting for a second series/);
-    assert.equal(view._formatSourceValue(sectionPath("room_model", "live/room_model/a")), "0.20000 °C/min");
+    assert.equal(view._formatSourceValue(sectionPath("room_model", "live/room_model/a")), "12 °C/h");
     view.language = "fr";
     if (code === "learning") {
       assert.match(templateText(view._renderItem(waiting)), /6 jours/);
@@ -867,15 +870,16 @@ test("absent 0.7 blocks, null scores and future enums stay unavailable or neutra
   }
 });
 
-test("new histories keep coefficient units and recorded forecast errors without live substitutions", () => {
+test("new histories show coefficients per hour and recorded forecast errors without live substitutions", () => {
   const view = renderer({});
   const parameters = section("room_model").items.find((item) => item.title_key === "graphs.room.parameters");
   const coefficients = view._betterHistoryConfig(parameters);
   assert.equal(coefficients.hours, 24);
   assert.equal(coefficients.showTimeRangeSelector, true);
-  assert.deepEqual(coefficients.series.map((item) => [item.attribute.join("/"), item.unit]), [
-    ["history/model/a", "°C/min"], ["history/room_model/a", "°C/min"],
-    ["history/model/b", "min⁻¹"], ["history/room_model/b_eq", "min⁻¹"]
+  // Coefficients are published per minute and shown per hour through the series multiplier.
+  assert.deepEqual(coefficients.series.map((item) => [item.attribute.join("/"), item.unit, item.multiplier]), [
+    ["history/model/a", "°C/h", 60], ["history/room_model/a", "°C/h", 60],
+    ["history/model/b", "h⁻¹", 60], ["history/room_model/b_eq", "h⁻¹", 60]
   ]);
   assert.ok(coefficients.series.every((item) => item.group === "room_coefficients"));
   const errors = view._betterHistoryConfig(section("room_model").items.find((item) => item.title_key === "graphs.room.errors"));
@@ -884,9 +888,13 @@ test("new histories keep coefficient units and recorded forecast errors without 
   assert.deepEqual(errors.series.map((item) => item.attribute.join("/")), ["history/room_model/forecast_error_1h_c", "history/room_model/forecast_error_12h_c"]);
   assert.ok(errors.series.every((item) => item.unit === "°C" && item.group === "forecast_error"));
   const units = JSON.parse(readFileSync(new URL("../src/data/attributes.json", import.meta.url)));
+  const perMinute = { "°C/h": "°C/min", "h⁻¹": "min⁻¹" };
   for (const config of [coefficients, errors]) {
     assert.equal(config.debugPerformance, false);
-    for (const item of config.series) assert.equal(item.unit, units[item.attribute.join(".")]);
+    // The attribute unit map describes raw published values; a scaled series names the scaled unit.
+    for (const item of config.series) {
+      assert.equal(item.multiplier === undefined ? item.unit : perMinute[item.unit], units[item.attribute.join(".")]);
+    }
   }
 });
 
@@ -1006,8 +1014,8 @@ test("history charts of the command, response model, learning and hot water read
       ["history/control/anticipation_horizon_s", "Anticipation horizon (emitter lag in use)", "s", "deadtime"]
     ]],
     ["learning", "graphs.learning.title", "24h", [
-      ["history/model/a", "A - Signed response (heat + / cool -)", "°C/min", "coefficients"],
-      ["history/model/b", "B - Thermal losses", "min⁻¹", "coefficients"],
+      ["history/model/a", "A - Rate at full power", "°C/h", "coefficients"],
+      ["history/model/b", "B - Thermal exchange coefficient", "h⁻¹", "coefficients"],
       ["history/learning/stage", "Learning stage", undefined, "coefficients"],
       ["history/learning/block_reason", "Learning blocked by", undefined, "coefficients"],
       ["history/learning/last_reason", "Latest reason", undefined, "coefficients"],
@@ -1037,4 +1045,141 @@ test("the hot water chart is shown only while the water mode is on", () => {
   assert.equal(visible({ water: { mode: "off" } }), false);
   assert.equal(visible({ water: { mode: "with sensor" } }), true);
   assert.equal(visible({ water: { mode: "without sensor" } }), true);
+});
+
+function numberItem(extra) {
+  return { type: "value", source: "diagnostic", path: "live/model/a", format: "number", ...extra };
+}
+
+function formatted(language, value, extra) {
+  const view = renderer({ model: { a: value } });
+  view.language = language;
+  return view._formatSourceValue(numberItem(extra));
+}
+
+test("numbers use the card locale, with decimals fixed by digits and grouping from five integer digits", () => {
+  assert.equal(formatted("en", 20.5, { digits: 2 }), "20.50");
+  assert.equal(formatted("fr", 20.5, { digits: 2 }), "20,50");
+  assert.equal(formatted("en", 20.4), "20");
+  assert.equal(formatted("fr", 3973.9, { digits: 1 }), "3973,9");
+  assert.equal(formatted("fr", 12350, { digits: 0 }).replace(/\s/gu, " "), "12 350");
+  assert.equal(formatted("en", 12350), "12,350");
+  assert.equal(formatted("en", 3974), "3974");
+  assert.equal(formatted("en", 0, { digits: 2 }), "0.00");
+  assert.equal(formatted("fr", -1.5, { digits: 1, unit: "°C" }), "-1,5 °C");
+  for (const value of [null, undefined, "unavailable", "abc", Number.NaN]) assert.equal(formatted("en", value, { digits: 2 }), "--");
+});
+
+test("significant_digits drops trailing zeros, wins over digits and applies after the multiplier", () => {
+  assert.equal(formatted("en", 0.0150912, { significant_digits: 4 }), "0.01509");
+  assert.equal(formatted("fr", 0.0150912, { significant_digits: 4 }), "0,01509");
+  assert.equal(formatted("en", 0.5, { significant_digits: 4 }), "0.5");
+  assert.equal(formatted("en", 0, { significant_digits: 4 }), "0");
+  assert.equal(formatted("en", 0.0150912, { significant_digits: 3, digits: 6 }), "0.0151");
+  assert.equal(formatted("en", 0.0123, { value_multiplier: 60, significant_digits: 4 }), "0.738");
+  assert.equal(formatted("fr", 0.000185, { value_multiplier: 60, significant_digits: 4, unit: "h⁻¹" }), "0,0111 h⁻¹");
+  assert.equal(formatted("fr", 12345.6, { significant_digits: 4 }).replace(/\s/gu, " "), "12 350");
+  assert.equal(formatted("en", 1.23456, { significant_digits: 0, digits: 1 }), "1.2");
+  assert.equal(formatted("en", null, { significant_digits: 4 }), "--");
+  assert.equal(formatted("en", "abc", { significant_digits: 4 }), "--");
+});
+
+test("model coefficients are shown per hour and the time constant in hours", () => {
+  const grid = section("model").items.flatMap((item) => item.items ?? [item]).find((item) => item.metrics?.some((metric) => metric.path === "live/model/tau_min"));
+  assert.deepEqual(grid.metrics.slice(0, 3).map((metric) => [metric.path, metric.unit]), [["live/model/a", "°C/h"], ["live/model/b", "h⁻¹"], ["live/model/tau_min", "h"]]);
+  // The dead time after a start completes the same row of model values.
+  assert.deepEqual(grid.metrics.slice(3).map((metric) => metric.label_key), ["metrics.deadtime_start", "metrics.deadtime_start"]);
+  const [a, b, tau] = grid.metrics;
+  const view = renderer({ model: { a: 0.0123, b: 0.000185, tau_min: 3973.9, tau_reliable: true } });
+  assert.equal(view._formatSourceValue(a), "0.738 °C/h");
+  assert.equal(view._formatSourceValue(b), "0.0111 h⁻¹");
+  assert.equal(view._formatSourceValue(tau), "66.2 h");
+  view.language = "fr";
+  assert.equal(view._formatSourceValue(tau).replace(/\s/gu, " "), "66,2 h");
+  for (const [language, label] of [["en", /Thermal time constant/], ["fr", /Constante de temps thermique/]]) {
+    view.language = language;
+    assert.match(templateText(view._renderMetric(tau)), label);
+    assert.ok(dashboard.translations[language]["notes.model.parameters"]);
+  }
+});
+
+test("the time constant is hidden unless the model reports it as reliable", () => {
+  const grid = section("model").items.flatMap((item) => item.items ?? [item]).find((item) => item.metrics?.some((metric) => metric.path === "live/model/tau_min"));
+  const tau = grid.metrics.find((metric) => metric.path === "live/model/tau_min");
+  const shown = (live) => templateText(renderer(live)._renderMetricGrid(grid)).includes("Thermal time constant");
+  assert.equal(shown({ model: { a: 0.01, b: 0.0002, tau_min: 9999, tau_reliable: false } }), false);
+  assert.equal(shown({ model: { a: 0.01, b: 0.0002, tau_min: 9999 } }), false);
+  assert.equal(shown({ model: { a: 0.01, b: 0.0002, tau_min: 3973.9, tau_reliable: true } }), true);
+  assert.equal(renderer({ model: { tau_reliable: false } })._conditionMatches(tau.visible_if), false);
+  assert.equal(renderer({ model: { tau_reliable: true } })._conditionMatches(tau.visible_if), true);
+});
+
+test("durations use localized short units and the dead time after a start is a duration", () => {
+  const view = renderer({ model: { deadtime_heat_s: 534, deadtime_cool_s: 30 } });
+  const item = (extra) => ({ type: "value", source: "diagnostic", path: "live/model/deadtime_heat_s", format: "duration_s", digits: 1, ...extra });
+  assert.equal(view._formatSourceValue(item()), "8.9 min");
+  view.language = "fr";
+  assert.equal(view._formatSourceValue(item()).replace(/\s/gu, " "), "8,9 min");
+  assert.equal(view._formatDuration(238300, 1, undefined, "--").replace(/\s/gu, " "), "2,8 j");
+  view.language = "en";
+  assert.equal(view._formatDuration(238300, 1, undefined, "--"), "2.8 days");
+  assert.equal(view._formatDuration(3600 * 20.5, 1, undefined, "--"), "20.5 hr");
+  assert.equal(view._formatDuration(-1, 1, undefined, "--"), "--");
+  assert.equal(view._formatDuration(null, 1, undefined, "--"), "--");
+  const model = section("model").items.flatMap((entry) => [...walk(entry)]);
+  for (const path of ["live/model/deadtime_heat_s", "live/model/deadtime_cool_s"]) {
+    const metric = model.find((entry) => entry.path === path && entry.label_key === "metrics.deadtime_start");
+    assert.equal(metric.format, "duration_s");
+    assert.equal(metric.unit, undefined);
+  }
+});
+
+test("number formats are reused between renders", () => {
+  const view = renderer({ model: { a: 1.5 } });
+  const first = view._numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  assert.equal(view._numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1 }), first);
+  view.language = "fr";
+  assert.notEqual(view._numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1 }), first);
+});
+
+test("SmartPI model values in the room model and calibration blocks are shown per hour with four significant digits", () => {
+  const perHour = [];
+  for (const entry of walk(dashboard.sections)) {
+    if (!entry.source || !entry.path || entry.divide_by) continue;
+    if (["°C/min", "min⁻¹"].includes(entry.unit)) assert.fail(`${entry.path} is still shown per minute`);
+    if (["°C/h", "h⁻¹"].includes(entry.unit)) perHour.push(entry);
+  }
+  assert.equal(perHour.length, 12);
+  for (const entry of perHour) {
+    assert.equal(entry.value_multiplier, 60, entry.path);
+    assert.equal(entry.significant_digits, 4, entry.path);
+    assert.equal(entry.digits, undefined, entry.path);
+  }
+});
+
+test("a note folds its details in a closed, translated Learn more element", () => {
+  const note = { type: "section_note", text_key: "notes.model.parameters", details_key: "notes.model.response" };
+  const view = renderer({});
+  for (const [language, summary] of [["en", "Learn more"], ["fr", "En savoir plus"], ["de", "Mehr erfahren"]]) {
+    view.language = language;
+    const text = templateText(view._renderItem(note));
+    assert.match(text, new RegExp(`<summary>${summary}</summary>`, "u"));
+    assert.doesNotMatch(text, /<details[^>]*\bopen\b/u);
+    const translationLanguage = language === "fr" ? "fr" : "en";
+    assert.ok(text.includes(dashboard.translations[translationLanguage]["notes.model.parameters"]));
+    assert.ok(text.includes(dashboard.translations[translationLanguage]["notes.model.response"]));
+  }
+  view.language = "en";
+  assert.match(templateText(view._renderItem({ type: "section_note", text: "Short.", details: "Longer." })), /Short\.[\s\S]*<details[\s\S]*Longer\./u);
+  assert.doesNotMatch(templateText(view._renderItem({ type: "section_note", text_key: "notes.model.parameters" })), /<details/u);
+});
+
+test("fixed-column metric grids pass their column count and tile width to the layout", () => {
+  const view = renderer({});
+  // Without columns the grid keeps its wrapping tiles and gets no style (Lit's `nothing`).
+  assert.equal(typeof view._metricGridStyle({ type: "metric_grid", metrics: [] }), "symbol");
+  assert.equal(view._metricGridStyle({ type: "metric_grid", columns: 3, metrics: [] }), "--metric-columns: 3;");
+  assert.equal(view._metricGridStyle({ type: "metric_grid", columns: 4.7, min_width: 140, metrics: [] }), "--metric-columns: 4; --metric-min-width: 140px;");
+  const model = section("model").items.find((item) => item.metrics?.some((metric) => metric.path === "live/model/a"));
+  assert.equal(model.columns, 4);
 });

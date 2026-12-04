@@ -777,13 +777,16 @@ function xt(e) {
 	let t = Number(e);
 	return Number.isFinite(t) ? t : void 0;
 }
+function St(e) {
+	return typeof e == "number" && Number.isFinite(e) && e !== 0 && e !== 1 ? e : void 0;
+}
 function k() {
 	return typeof performance < "u" ? performance.now() : Date.now();
 }
 function A(e, t, n) {
 	e && console.debug("[ha-better-history][perf]", t, n);
 }
-async function St(e, t = {}) {
+async function Ct(e, t = {}) {
 	let n = Math.max(1, Math.floor(t.concurrency ?? 1)), r = [], i = 0, a = 0, o = 0, s = (n, r) => {
 		t.onEvent?.({
 			event: n,
@@ -816,11 +819,18 @@ async function St(e, t = {}) {
 	}
 	return await Promise.all(Array.from({ length: Math.min(n, e.length) }, () => c())), r;
 }
-function Ct(e) {
-	return e.map((e) => JSON.stringify([e.id, e.valueType])).sort().join(",");
+function wt(e) {
+	return e.map((e) => {
+		let t = St(e.multiplier);
+		return JSON.stringify(t === void 0 ? [e.id, e.valueType] : [
+			e.id,
+			e.valueType,
+			t
+		]);
+	}).sort().join(",");
 }
-var wt = 6e4, Tt = 3, Et = 350, Dt = 216e5, Ot = 36e5, kt = 432e5, At = 2500, jt = 8e3, Mt = 15e3, Nt = 300, Pt = 700, Ft = 1100, It = 80;
-function Lt(e) {
+var Tt = 6e4, Et = 3, Dt = 350, Ot = 216e5, kt = 36e5, At = 432e5, jt = 2500, Mt = 8e3, Nt = 15e3, Pt = 300, Ft = 700, It = 1100, Lt = 80;
+function Rt(e) {
 	if (e.length <= 2) return e;
 	let t = [e[0]];
 	for (let n = 1; n < e.length - 1; n++) {
@@ -829,70 +839,70 @@ function Lt(e) {
 	}
 	return t.push(e[e.length - 1]), t;
 }
-var Rt = class extends Error {
+var zt = class extends Error {
 	constructor(e) {
 		super(`History chunk timed out after ${e}ms`), this.name = "HistoryChunkTimeoutError";
 	}
 };
-function zt(e) {
+function Bt(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function Bt(e, t) {
-	return t.reduce((e, t) => zt(e) ? e[t] : void 0, e);
-}
-function Vt(e) {
-	return e[e.length - 1] ?? "";
+function Vt(e, t) {
+	return t.reduce((e, t) => Bt(e) ? e[t] : void 0, e);
 }
 function Ht(e) {
-	return e instanceof Error ? e.message : String(e);
+	return e[e.length - 1] ?? "";
 }
 function Ut(e) {
-	if (!zt(e)) return;
+	return e instanceof Error ? e.message : String(e);
+}
+function Wt(e) {
+	if (!Bt(e)) return;
 	let t = e.status ?? e.statusCode ?? e.status_code;
 	return typeof t == "number" ? t : void 0;
 }
-function Wt(e) {
-	if (!zt(e)) return "";
+function Gt(e) {
+	if (!Bt(e)) return "";
 	let t = e.code;
 	return typeof t == "string" ? t.toLowerCase() : "";
 }
-function Gt(e) {
-	if (e instanceof Rt) return !0;
-	let t = Ut(e);
+function Kt(e) {
+	if (e instanceof zt) return !0;
+	let t = Wt(e);
 	if (t !== void 0) return t === 408 || t === 429 || t >= 500;
-	let n = Ht(e).toLowerCase(), r = `${Wt(e)} ${n}`;
+	let n = Ut(e).toLowerCase(), r = `${Gt(e)} ${n}`;
 	return r.includes("timeout") || r.includes("timed out") || r.includes("network") || r.includes("failed to fetch") || r.includes("connection") || r.includes("temporarily unavailable") || r.includes("unavailable") || r.includes("aborted");
 }
-function Kt(e, t) {
+function qt(e, t) {
 	let n = Math.floor(Math.random() * Math.max(1, t));
 	return t * 2 ** Math.max(0, e - 1) + n;
 }
-function qt(e) {
+function Jt(e) {
 	return new Promise((t) => setTimeout(t, e));
 }
-function Jt(e = 80) {
+function Yt(e = 80) {
 	let t = globalThis.requestIdleCallback;
 	return t ? new Promise((n) => t(() => n(), { timeout: e })) : new Promise((e) => {
 		typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => e()) : setTimeout(e, 0);
 	});
 }
-async function Yt(e, t) {
+async function Xt(e, t) {
 	let n;
 	try {
 		return await Promise.race([e, new Promise((e, r) => {
-			n = setTimeout(() => r(new Rt(t)), t);
+			n = setTimeout(() => r(new zt(t)), t);
 		})]);
 	} finally {
 		n !== void 0 && clearTimeout(n);
 	}
 }
-function Xt(e) {
+function Zt(e) {
 	if (typeof e == "number" && Number.isFinite(e)) return "number";
 	if (typeof e == "boolean") return "boolean";
 	if (typeof e == "string" && e !== "") return "string";
 }
-function Zt(e) {
-	let t = Number(e.state), n = e.attributes.unit_of_measurement, r = e.attributes.state_class, i = typeof r == "string" && r.trim() !== "" || typeof n == "string" && n.trim() !== "", a = yt(e.state) && i ? "number" : Xt(Number.isFinite(t) ? t : e.state);
+function Qt(e) {
+	let t = Number(e.state), n = e.attributes.unit_of_measurement, r = e.attributes.state_class, i = typeof r == "string" && r.trim() !== "" || typeof n == "string" && n.trim() !== "", a = yt(e.state) && i ? "number" : Zt(Number.isFinite(t) ? t : e.state);
 	if (a) return {
 		id: `state:${e.entity_id}`,
 		kind: "entity_state",
@@ -902,30 +912,34 @@ function Zt(e) {
 		unit: a === "number" && typeof n == "string" && n !== "" ? n : void 0
 	};
 }
-function Qt(e, t, n) {
-	let r = Bt(e.attributes, t), i = Xt(typeof r == "string" && Number.isFinite(Number(r)) ? Number(r) : r);
+function $t(e, t, n) {
+	let r = Vt(e.attributes, t), i = Zt(typeof r == "string" && Number.isFinite(Number(r)) ? Number(r) : r);
 	if (i) return {
 		id: `attr:${e.entity_id}:${t.join(".")}`,
 		kind: "entity_attribute",
 		entityId: e.entity_id,
-		label: n ?? Vt(t),
+		label: n ?? Ht(t),
 		path: t,
 		valueType: i
 	};
 }
-function $t(e, t) {
-	return t === "number" ? xt(e) : t === "boolean" ? typeof e == "boolean" ? e : void 0 : bt(e);
+function en(e, t, n = 1) {
+	if (t === "number") {
+		let t = xt(e), r = t === void 0 ? void 0 : t * n;
+		return r !== void 0 && Number.isFinite(r) ? r : void 0;
+	}
+	return t === "boolean" ? typeof e == "boolean" ? e : void 0 : bt(e);
 }
-function en(e, t) {
+function tn(e, t) {
 	let n = e.attributes ?? e.a ?? {};
-	return $t(t.kind === "entity_state" ? e.state ?? e.s : Bt(n, t.path ?? []), t.valueType);
+	return en(t.kind === "entity_state" ? e.state ?? e.s : Vt(n, t.path ?? []), t.valueType, St(t.multiplier));
 }
-function tn(e) {
+function nn(e) {
 	if (typeof e.lu == "number") return e.lu * 1e3;
 	let t = e.last_updated ?? e.last_changed;
 	return t ? Date.parse(t) : NaN;
 }
-function nn(e, t, n) {
+function rn(e, t, n) {
 	if (e.length === 0) return e;
 	let r = t.getTime(), i = Math.min(n.getTime(), Date.now()), a = [...e].sort((e, t) => e.time - t.time), o = a[0], s = a[a.length - 1];
 	return [
@@ -940,7 +954,7 @@ function nn(e, t, n) {
 		}] : []
 	];
 }
-function rn(e, t) {
+function an(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	if (Array.isArray(e)) return e.forEach((e, r) => {
 		let i = e[0]?.entity_id ?? t[r];
@@ -949,7 +963,7 @@ function rn(e, t) {
 	for (let [t, r] of Object.entries(e)) Array.isArray(r) && n.set(t, r);
 	return n;
 }
-function an(e, t, n = Date.now()) {
+function on(e, t, n = Date.now()) {
 	let r = e.states[t.entityId];
 	if (!r) return;
 	let i = {
@@ -958,14 +972,14 @@ function an(e, t, n = Date.now()) {
 		last_changed: r.last_changed,
 		last_updated: r.last_updated,
 		attributes: r.attributes
-	}, a = en(i, t), o = tn(i), s = Number.isFinite(o) ? o : n;
+	}, a = tn(i, t), o = nn(i), s = Number.isFinite(o) ? o : n;
 	return a === void 0 || !Number.isFinite(s) ? void 0 : {
 		time: s,
 		value: a
 	};
 }
-function on(e, t, n, r) {
-	let i = an(e, t, n.getTime());
+function sn(e, t, n, r) {
+	let i = on(e, t, n.getTime());
 	return i ? [{
 		time: n.getTime(),
 		value: i.value
@@ -974,7 +988,7 @@ function on(e, t, n, r) {
 		value: i.value
 	}] : [];
 }
-var sn = class {
+var cn = class {
 	constructor() {
 		this._entities = /* @__PURE__ */ new Map();
 	}
@@ -987,11 +1001,11 @@ var sn = class {
 	}
 	hasCoverage(e, t, n, r) {
 		let i = this._entities.get(e);
-		return i ? ln(r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage], t.getTime(), n.getTime()) : !1;
+		return i ? un(r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage], t.getTime(), n.getTime()) : !1;
 	}
 	missingIntervals(e, t, n, r) {
 		let i = this._entities.get(e);
-		return dn(i ? r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage] : [], t.getTime(), n.getTime()).map((e) => ({
+		return fn(i ? r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage] : [], t.getTime(), n.getTime()).map((e) => ({
 			start: new Date(e.startTime),
 			end: new Date(e.endTime)
 		}));
@@ -1002,24 +1016,24 @@ var sn = class {
 			stateCoverage: [],
 			fullCoverage: []
 		};
-		a.states = fn([...a.states, ...t]), a.stateCoverage = cn([...a.stateCoverage, {
+		a.states = pn([...a.states, ...t]), a.stateCoverage = ln([...a.stateCoverage, {
 			startTime: n.getTime(),
 			endTime: r.getTime()
-		}]), i === "full" && (a.fullCoverage = cn([...a.fullCoverage, {
+		}]), i === "full" && (a.fullCoverage = ln([...a.fullCoverage, {
 			startTime: n.getTime(),
 			endTime: r.getTime()
 		}])), this._entities.set(e, a);
 	}
 	buildSeries(e, t, n, r) {
 		let i = e.kind === "entity_attribute" ? "full" : "state", a = this.coverageEnd(e.entityId, n, r, i);
-		return _n(e, this._entities.get(e.entityId)?.states ?? [], t, n, new Date(a));
+		return vn(e, this._entities.get(e.entityId)?.states ?? [], t, n, new Date(a));
 	}
 	coverageEnd(e, t, n, r) {
 		let i = this._entities.get(e);
-		return i ? un(r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage], t.getTime(), n.getTime()) : n.getTime();
+		return i ? dn(r === "full" ? i.fullCoverage : [...i.stateCoverage, ...i.fullCoverage], t.getTime(), n.getTime()) : n.getTime();
 	}
 };
-function cn(e) {
+function ln(e) {
 	let t = e.filter((e) => e.endTime > e.startTime).sort((e, t) => e.startTime - t.startTime), n = [];
 	for (let e of t) {
 		let t = n[n.length - 1];
@@ -1027,22 +1041,22 @@ function cn(e) {
 	}
 	return n;
 }
-function ln(e, t, n) {
-	return un(e, t, n) >= n - 1;
-}
 function un(e, t, n) {
+	return dn(e, t, n) >= n - 1;
+}
+function dn(e, t, n) {
 	if (n <= t) return n;
 	let r = t;
-	for (let t of cn(e)) if (!(t.endTime < r)) {
+	for (let t of ln(e)) if (!(t.endTime < r)) {
 		if (t.startTime > r + 1) break;
 		if (r = Math.max(r, t.endTime), r >= n - 1) return n;
 	}
 	return r;
 }
-function dn(e, t, n) {
+function fn(e, t, n) {
 	if (n <= t) return [];
 	let r = [], i = t;
-	for (let t of cn(e)) if (!(t.endTime <= i) && (t.startTime > i + 1 && r.push({
+	for (let t of ln(e)) if (!(t.endTime <= i) && (t.startTime > i + 1 && r.push({
 		startTime: i,
 		endTime: Math.min(t.startTime, n)
 	}), i = Math.max(i, t.endTime), i >= n)) break;
@@ -1051,28 +1065,28 @@ function dn(e, t, n) {
 		endTime: n
 	}), r;
 }
-function fn(e) {
+function pn(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
-		let e = tn(n);
+		let e = nn(n);
 		Number.isFinite(e) && t.set(e, n);
 	}
 	return [...t.entries()].sort(([e], [t]) => e - t).map(([, e]) => e);
 }
-function pn(e, t) {
-	let n = t.normalizeDurationMs + t.mergeDurationMs + t.buildDurationMs, r = t.stateCount >= Mt || t.requestDurationMs >= Ft, i = r || t.stateCount >= jt || t.requestDurationMs >= Pt || n >= It, a = t.stateCount <= At && t.requestDurationMs <= Nt && n <= It / 2;
-	return i && e > Ot ? {
-		nextChunkMs: Math.max(Ot, Math.floor(e / (r ? 4 : 2))),
+function mn(e, t) {
+	let n = t.normalizeDurationMs + t.mergeDurationMs + t.buildDurationMs, r = t.stateCount >= Nt || t.requestDurationMs >= It, i = r || t.stateCount >= Mt || t.requestDurationMs >= Ft || n >= Lt, a = t.stateCount <= jt && t.requestDurationMs <= Pt && n <= Lt / 2;
+	return i && e > kt ? {
+		nextChunkMs: Math.max(kt, Math.floor(e / (r ? 4 : 2))),
 		reason: "decrease"
-	} : a && e < kt ? {
-		nextChunkMs: Math.min(kt, e * 2),
+	} : a && e < At ? {
+		nextChunkMs: Math.min(At, e * 2),
 		reason: "increase"
 	} : {
 		nextChunkMs: e,
 		reason: "keep"
 	};
 }
-async function mn(e, t, n, r, i, a, o) {
+async function hn(e, t, n, r, i, a, o) {
 	if (e.callWS) return e.callWS({
 		type: "history/history_during_period",
 		start_time: n.toISOString(),
@@ -1088,7 +1102,7 @@ async function mn(e, t, n, r, i, a, o) {
 	});
 	return i && s.set("minimal_response", "1"), a && s.set("no_attributes", "1"), o && s.set("significant_changes_only", "1"), e.callApi("GET", `history/period/${encodeURIComponent(n.toISOString())}?${s.toString()}`);
 }
-async function hn(e, t) {
+async function gn(e, t) {
 	let n = 1;
 	for (;;) {
 		if (t.isCancelled?.()) throw Error("History request cancelled");
@@ -1103,7 +1117,7 @@ async function hn(e, t) {
 					timeoutMs: t.timeoutMs
 				}
 			});
-			let i = await Yt(e(), t.timeoutMs);
+			let i = await Xt(e(), t.timeoutMs);
 			return t.onPerformance?.({
 				event: "history.chunk_success",
 				details: {
@@ -1113,7 +1127,7 @@ async function hn(e, t) {
 				}
 			}), i;
 		} catch (e) {
-			let i = Gt(e), a = i && n < t.maxAttempts && !t.isCancelled?.();
+			let i = Kt(e), a = i && n < t.maxAttempts && !t.isCancelled?.();
 			if (t.onPerformance?.({
 				event: a ? "history.chunk_retry" : "history.chunk_error",
 				details: {
@@ -1121,17 +1135,17 @@ async function hn(e, t) {
 					attempt: n,
 					maxAttempts: t.maxAttempts,
 					retryable: i,
-					error: Ht(e),
+					error: Ut(e),
 					durationMs: Math.round(k() - r)
 				}
 			}), !a) throw e;
-			await qt(Kt(n, t.retryBaseDelayMs)), n += 1;
+			await Jt(qt(n, t.retryBaseDelayMs)), n += 1;
 		}
 	}
 }
-async function gn(e, t, n, r, i, a, o = {}) {
+async function _n(e, t, n, r, i, a, o = {}) {
 	if (!e.callWS && !e.callApi) throw Error("Home Assistant history API is unavailable");
-	let s = [...new Set(t.map((e) => e.entityId))], c = new Set(t.filter((e) => e.kind === "entity_state").map((e) => e.entityId)), l = new Set(t.filter((e) => e.kind === "entity_attribute").map((e) => e.entityId)), u = s.filter((e) => c.has(e)), d = s.filter((e) => l.has(e)), f = o.accumulator ?? new sn(), p = [], m = Math.max(1, Math.floor(o.chunkTimeoutMs ?? wt)), h = Math.max(1, Math.floor(o.maxChunkAttempts ?? Tt)), g = Math.max(0, Math.floor(o.chunkRetryBaseDelayMs ?? Et)), _ = (e, t) => hn(t, {
+	let s = [...new Set(t.map((e) => e.entityId))], c = new Set(t.filter((e) => e.kind === "entity_state").map((e) => e.entityId)), l = new Set(t.filter((e) => e.kind === "entity_attribute").map((e) => e.entityId)), u = s.filter((e) => c.has(e)), d = s.filter((e) => l.has(e)), f = o.accumulator ?? new cn(), p = [], m = Math.max(1, Math.floor(o.chunkTimeoutMs ?? Tt)), h = Math.max(1, Math.floor(o.maxChunkAttempts ?? Et)), g = Math.max(0, Math.floor(o.chunkRetryBaseDelayMs ?? Dt)), _ = (e, t) => gn(t, {
 		taskId: e,
 		timeoutMs: m,
 		maxAttempts: h,
@@ -1165,7 +1179,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 	});
 	let te = ee.reduce((e, t) => {
 		let n = t.end.getTime() - t.start.getTime();
-		return e + Math.max(1, Math.ceil(n / Dt));
+		return e + Math.max(1, Math.ceil(n / Ot));
 	}, 0), b = v.size + te, x = 0, ne = /* @__PURE__ */ new Set(), re = async (s, c, l) => {
 		let u = x;
 		if (x += 1, o.isCancelled?.()) return {
@@ -1175,8 +1189,8 @@ async function gn(e, t, n, r, i, a, o = {}) {
 			mergeDurationMs: 0,
 			buildDurationMs: 0
 		};
-		await Jt();
-		let d = k(), p = rn(c, s.entityIds), m = k() - d, h = [...p.values()].reduce((e, t) => e + t.length, 0);
+		await Yt();
+		let d = k(), p = an(c, s.entityIds), m = k() - d, h = [...p.values()].reduce((e, t) => e + t.length, 0);
 		a?.({
 			event: "history.batch",
 			details: {
@@ -1202,7 +1216,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 		});
 		let y = 0;
 		if (i) {
-			await Jt();
+			await Yt();
 			let o = k(), c = /* @__PURE__ */ new Set();
 			for (let i of t) ((s.coverageKind === "full" ? i.kind === "entity_attribute" : i.kind === "entity_state") && _.has(i.entityId) || !ie.has(i.id)) && (i.kind === "entity_attribute" ? f.hasFullStates(i.entityId) : f.hasStates(i.entityId)) && (ie.set(i.id, f.buildSeries(i, e, n, r)), c.add(i.id));
 			let l = t.map((e) => ie.get(e.id)).filter((e) => e !== void 0);
@@ -1214,7 +1228,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 					pointCount: l.reduce((e, t) => e + t.points.length, 0),
 					buildDurationMs: Math.round(y)
 				}
-			}), i(l, [...c]), await Jt(120);
+			}), i(l, [...c]), await Yt(120);
 		}
 		return {
 			stateCount: h,
@@ -1232,7 +1246,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 			start: t.start,
 			end: t.end,
 			coverageKind: t.coverageKind,
-			run: () => _(i, () => mn(e, r, t.start, t.end, t.minimalResponse, t.noAttributes, t.significantChangesOnly))
+			run: () => _(i, () => hn(e, r, t.start, t.end, t.minimalResponse, t.noAttributes, t.significantChangesOnly))
 		});
 	}
 	a?.({
@@ -1241,9 +1255,9 @@ async function gn(e, t, n, r, i, a, o = {}) {
 			sourceCount: t.length,
 			entityCount: s.length,
 			batchCount: b,
-			attributeChunkHours: Dt / 36e5,
-			minAttributeChunkHours: Ot / 36e5,
-			maxAttributeChunkHours: kt / 36e5,
+			attributeChunkHours: Ot / 36e5,
+			minAttributeChunkHours: kt / 36e5,
+			maxAttributeChunkHours: At / 36e5,
 			adaptiveAttributeChunks: ee.length > 0,
 			cachedSourceCount: t.filter((e) => f.hasCoverage(e.entityId, n, r, e.kind === "entity_attribute" ? "full" : "state")).length,
 			chunkTimeoutMs: m,
@@ -1253,7 +1267,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 	});
 	let ie = /* @__PURE__ */ new Map();
 	for (let i of t) (i.kind === "entity_attribute" ? f.hasFullStates(i.entityId) : f.hasStates(i.entityId)) && ie.set(i.id, f.buildSeries(i, e, n, r));
-	await St(p, {
+	await Ct(p, {
 		concurrency: o.concurrency ?? 1,
 		isCancelled: o.isCancelled,
 		onEvent: (e) => {
@@ -1273,7 +1287,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 	});
 	let ae = 0;
 	for (let t of ee) {
-		let n = Dt;
+		let n = Ot;
 		for (let r = t.start.getTime(); r < t.end.getTime() && !o.isCancelled?.();) {
 			let i = new Date(r), o = new Date(Math.min(r + n, t.end.getTime())), s = o.getTime() - i.getTime(), c = `attr:${t.entityId}:${i.toISOString()}:${o.toISOString()}`;
 			a?.({
@@ -1285,7 +1299,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 					completedCount: ae
 				}
 			});
-			let l = k(), u = await _(c, () => mn(e, [t.entityId], i, o, !1, !1, !1)), d = k() - l;
+			let l = k(), u = await _(c, () => hn(e, [t.entityId], i, o, !1, !1, !1)), d = k() - l;
 			ae += 1, a?.({
 				event: "history.queue.task_complete",
 				details: {
@@ -1301,7 +1315,7 @@ async function gn(e, t, n, r, i, a, o = {}) {
 				start: i,
 				end: o,
 				coverageKind: "full"
-			}, u, d), p = pn(n, f);
+			}, u, d), p = mn(n, f);
 			a?.({
 				event: "history.adaptive_chunk",
 				details: {
@@ -1330,9 +1344,9 @@ async function gn(e, t, n, r, i, a, o = {}) {
 		}
 	}), S;
 }
-function _n(e, t, n, r, i) {
+function vn(e, t, n, r, i) {
 	let a = t.flatMap((t) => {
-		let n = en(t, e), r = tn(t);
+		let n = tn(t, e), r = nn(t);
 		return n !== void 0 && Number.isFinite(r) ? [{
 			time: r,
 			value: n
@@ -1340,20 +1354,20 @@ function _n(e, t, n, r, i) {
 	});
 	return {
 		source: e,
-		points: Lt(a.length > 0 ? nn(a, r, i) : on(n, e, r, i))
+		points: Rt(a.length > 0 ? rn(a, r, i) : sn(n, e, r, i))
 	};
 }
-var vn = 6e4, yn = 48;
-function bn(e) {
+var yn = 6e4, bn = 48;
+function xn(e) {
 	requestAnimationFrame(() => requestAnimationFrame(e));
 }
-function xn(e) {
+function Sn(e) {
 	return e instanceof Error ? e.message : String(e);
 }
-function Sn(e) {
+function Cn(e) {
 	return `${e.kind === "entity_attribute" ? "full" : "state"}:${e.entityId}`;
 }
-function Cn(e, t) {
+function wn(e, t) {
 	if (e.length !== t.length) return !1;
 	for (let n = 0; n < e.length; n++) {
 		let r = e[n], i = t[n];
@@ -1365,7 +1379,7 @@ function Cn(e, t) {
 	}
 	return !0;
 }
-function wn(e, t) {
+function Tn(e, t) {
 	let n = e.findIndex((e) => e.time === t.time);
 	if (n !== -1) {
 		if (e[n].value === t.value) return e;
@@ -1392,13 +1406,13 @@ function wn(e, t) {
 	}
 	return [...e, t].sort((e, t) => e.time - t.time);
 }
-function Tn(e, t) {
+function En(e, t) {
 	let n = e.findIndex((e) => e.time >= t);
 	if (n === -1) return e.length > 1 ? [e[e.length - 1]] : e;
 	let r = Math.max(0, n - 1);
 	return r === 0 ? e : e.slice(r);
 }
-var En = class {
+var Dn = class {
 	constructor(e) {
 		this.series = [], this.changedSourceIds = /* @__PURE__ */ new Set(), this.loading = !1, this.error = "", this.debugPerformance = !1, this._prevKey = "", this._nextSessionId = 0, this._progressUpdateScheduled = !1, this._lastProgressUpdateMs = 0, this.host = e, e.addController(this);
 	}
@@ -1415,7 +1429,7 @@ var En = class {
 			sources: [...e],
 			sourceStates: new Map(e.map((e) => [e.id, "queued"])),
 			activeEntityLoads: /* @__PURE__ */ new Map(),
-			accumulator: new sn()
+			accumulator: new cn()
 		};
 		return this._session = r, r;
 	}
@@ -1434,20 +1448,20 @@ var En = class {
 		for (let r of t) n.has(r.id) || (n.add(r.id), e.sources.push(r));
 	}
 	_hasActiveEntityLoad(e, t) {
-		return (e.activeEntityLoads.get(Sn(t)) ?? 0) > 0;
+		return (e.activeEntityLoads.get(Cn(t)) ?? 0) > 0;
 	}
 	_beginLoad(e, t) {
 		e.activeLoads += 1;
 		for (let n of t) {
 			e.sourceStates.set(n.id, "loading");
-			let t = Sn(n);
+			let t = Cn(n);
 			e.activeEntityLoads.set(t, (e.activeEntityLoads.get(t) ?? 0) + 1);
 		}
 	}
 	_completeLoad(e, t) {
 		e.activeLoads = Math.max(0, e.activeLoads - 1);
 		for (let n of t) {
-			let t = Sn(n), r = Math.max(0, (e.activeEntityLoads.get(t) ?? 0) - 1);
+			let t = Cn(n), r = Math.max(0, (e.activeEntityLoads.get(t) ?? 0) - 1);
 			r > 0 ? e.activeEntityLoads.set(t, r) : e.activeEntityLoads.delete(t);
 		}
 		this.loading = e.activeLoads > 0;
@@ -1466,7 +1480,7 @@ var En = class {
 	_requestProgressUpdate(e) {
 		if (this._progressUpdateScheduled) return;
 		this._progressUpdateScheduled = !0;
-		let t = k() - this._lastProgressUpdateMs, n = Math.max(0, yn - t);
+		let t = k() - this._lastProgressUpdateMs, n = Math.max(0, bn - t);
 		setTimeout(() => {
 			requestAnimationFrame(() => {
 				this._progressUpdateScheduled = !1, this._isCurrentSession(e) && (this._lastProgressUpdateMs = k(), this.host.requestUpdate());
@@ -1474,7 +1488,7 @@ var En = class {
 		}, n);
 	}
 	fetch(e, t, n, r) {
-		let i = `${Ct(t)}|${n.getTime()}|${r.getTime()}`;
+		let i = `${wt(t)}|${n.getTime()}|${r.getTime()}`;
 		if (i === this._prevKey && !this.error) return;
 		if (this._prevKey = i, t.length === 0) {
 			this.series = [], this.changedSourceIds = /* @__PURE__ */ new Set(), this.loading = !1, this.error = "", this.host.requestUpdate();
@@ -1489,7 +1503,7 @@ var En = class {
 			sessionId: a.id,
 			sourceCount: t.length,
 			rangeHours: Math.round((r.getTime() - n.getTime()) / 36e3) / 100
-		}), this.host.requestUpdate(), gn(e, a.sources, n, r, (t, i) => {
+		}), this.host.requestUpdate(), _n(e, a.sources, n, r, (t, i) => {
 			if (!this._isCurrentSession(a)) return;
 			let o = k(), s = this._availableSessionSeries(a, e, n, r, t);
 			this.series = this._mergeSeries(this.series.filter((e) => !a.sources.some((t) => t.id === e.source.id)), s), this.changedSourceIds = new Set(i);
@@ -1504,13 +1518,13 @@ var En = class {
 			A(this.debugPerformance, e.event, e.details);
 		} : void 0, {
 			isCancelled: () => !this._isCurrentSession(a),
-			chunkTimeoutMs: vn,
+			chunkTimeoutMs: yn,
 			accumulator: a.accumulator
 		}).then((i) => {
-			this._isCurrentSession(a) && bn(() => {
+			this._isCurrentSession(a) && xn(() => {
 				if (!this._isCurrentSession(a)) return;
 				let s = k(), c = this._availableSessionSeries(a, e, n, r, i), l = this._mergeSeries(this.series.filter((e) => !a.sources.some((t) => t.id === e.source.id)), c);
-				Cn(this.series, l) || (this.series = l), this.changedSourceIds = /* @__PURE__ */ new Set();
+				wn(this.series, l) || (this.series = l), this.changedSourceIds = /* @__PURE__ */ new Set();
 				for (let e of c) a.sourceStates.set(e.source.id, "ready");
 				this._completeLoad(a, t), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.fetch_complete", {
 					sessionId: a.id,
@@ -1523,7 +1537,7 @@ var En = class {
 		}).catch((e) => {
 			if (this._isCurrentSession(a)) {
 				for (let e of t) a.sourceStates.set(e.id, "error");
-				this.error = xn(e), this._completeLoad(a, t), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.fetch_error", {
+				this.error = Sn(e), this._completeLoad(a, t), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.fetch_error", {
 					sessionId: a.id,
 					totalDurationMs: Math.round(k() - o),
 					error: this.error
@@ -1532,7 +1546,7 @@ var En = class {
 		});
 	}
 	setImportedSeries(e, t, n) {
-		this._cancelSession(), this.series = e, this.changedSourceIds = new Set(e.map((e) => e.source.id)), this.loading = !1, this.error = "", this._prevKey = `${Ct(e.map((e) => e.source))}|${t.getTime()}|${n.getTime()}`, this.host.requestUpdate();
+		this._cancelSession(), this.series = e, this.changedSourceIds = new Set(e.map((e) => e.source.id)), this.loading = !1, this.error = "", this._prevKey = `${wt(e.map((e) => e.source))}|${t.getTime()}|${n.getTime()}`, this.host.requestUpdate();
 	}
 	setError(e) {
 		this._cancelSession(), this.changedSourceIds = /* @__PURE__ */ new Set(), this.loading = !1, this.error = e, this.host.requestUpdate();
@@ -1546,7 +1560,7 @@ var En = class {
 		if (o.length === 0) return;
 		let s = new Set(i.activeEntityLoads.keys());
 		this._addSessionSources(i, o);
-		let c = o.filter((e) => !this._hasActiveEntityLoad(i, e)), l = new Set(c.map((e) => e.id)), u = i.sources.filter((e) => l.has(e.id) || !s.has(Sn(e))), d = k();
+		let c = o.filter((e) => !this._hasActiveEntityLoad(i, e)), l = new Set(c.map((e) => e.id)), u = i.sources.filter((e) => l.has(e.id) || !s.has(Cn(e))), d = k();
 		for (let e of o) i.sourceStates.set(e.id, c.includes(e) ? "queued" : "loading");
 		if (c.length === 0) {
 			let t = this._availableSessionSeries(i, e, n, r, []);
@@ -1565,7 +1579,7 @@ var En = class {
 			joinedActiveSourceCount: o.length - c.length,
 			existingSourceCount: this.series.length,
 			rangeHours: Math.round((r.getTime() - n.getTime()) / 36e3) / 100
-		}), this.host.requestUpdate(), gn(e, u, n, r, (t, a) => {
+		}), this.host.requestUpdate(), _n(e, u, n, r, (t, a) => {
 			if (!this._isCurrentSession(i)) return;
 			let o = k(), s = this._availableSessionSeries(i, e, n, r, t);
 			this._mergePartial(s), this.changedSourceIds = new Set(a);
@@ -1580,13 +1594,13 @@ var En = class {
 			A(this.debugPerformance, e.event, e.details);
 		} : void 0, {
 			isCancelled: () => !this._isCurrentSession(i),
-			chunkTimeoutMs: vn,
+			chunkTimeoutMs: yn,
 			accumulator: i.accumulator
 		}).then((t) => {
-			this._isCurrentSession(i) && bn(() => {
+			this._isCurrentSession(i) && xn(() => {
 				if (!this._isCurrentSession(i)) return;
 				let a = k(), o = this._availableSessionSeries(i, e, n, r, t), s = this._mergeSeries(this.series, o);
-				Cn(this.series, s) || (this.series = s), this.changedSourceIds = /* @__PURE__ */ new Set();
+				wn(this.series, s) || (this.series = s), this.changedSourceIds = /* @__PURE__ */ new Set();
 				for (let e of o) i.sourceStates.set(e.source.id, "ready");
 				this._completeLoad(i, c), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.add_sources_complete", {
 					sessionId: i.id,
@@ -1599,7 +1613,7 @@ var En = class {
 		}).catch((e) => {
 			if (this._isCurrentSession(i)) {
 				for (let e of c) i.sourceStates.set(e.id, "error");
-				this.error = xn(e), this._completeLoad(i, c), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.add_sources_error", {
+				this.error = Sn(e), this._completeLoad(i, c), this.host.requestUpdate(), this.debugPerformance && A(this.debugPerformance, "controller.add_sources_error", {
 					sessionId: i.id,
 					totalDurationMs: Math.round(k() - d),
 					error: this.error
@@ -1612,12 +1626,12 @@ var En = class {
 		let i = n.getTime(), a = r.getTime(), o = !1, s = new Map(t.map((e) => [e.id, e])), c = this.series.map((t) => {
 			let n = s.get(t.source.id);
 			if (!n) return t;
-			let r = an(e, n, a);
+			let r = on(e, n, a);
 			if (!r) return t;
 			let c = {
 				...r,
 				time: Math.min(Math.max(r.time, i), a)
-			}, l = Tn(wn(t.points, c), i);
+			}, l = En(Tn(t.points, c), i);
 			return l === t.points ? t : (o = !0, {
 				...t,
 				points: l
@@ -1641,19 +1655,19 @@ var En = class {
 		let t = new Set(e);
 		this.series = this.series.filter((e) => !t.has(e.source.id)), this.changedSourceIds = /* @__PURE__ */ new Set();
 		for (let t of e) this._session?.sourceStates.delete(t);
-		this._prevKey = `${Ct(this.series.map((e) => e.source))}|`, this.host.requestUpdate();
+		this._prevKey = `${wt(this.series.map((e) => e.source))}|`, this.host.requestUpdate();
 	}
-}, Dn = [
+}, On = [
 	"#ff9800",
 	"#42a5f5",
 	"#66bb6a",
 	"#ec407a",
 	"#ab47bc",
 	"#26a69a"
-], On = {
+], kn = {
 	current_temperature: "#42a5f5",
 	temperature: "#ff9800"
-}, kn = new Set(Object.values(On)), An = Dn.filter((e) => !kn.has(e)), jn = /* @__PURE__ */ new Set([
+}, An = new Set(Object.values(kn)), jn = On.filter((e) => !An.has(e)), Mn = /* @__PURE__ */ new Set([
 	"primary",
 	"accent",
 	"red",
@@ -1676,43 +1690,43 @@ var En = class {
 	"grey",
 	"blue-grey"
 ]);
-function Mn(e) {
-	return An[e % An.length];
-}
 function Nn(e) {
-	return e.trim().toLowerCase();
+	return jn[e % jn.length];
 }
 function Pn(e) {
-	return typeof CSS > "u" || typeof CSS.supports != "function" || CSS.supports("color", e);
+	return e.trim().toLowerCase();
 }
 function Fn(e) {
+	return typeof CSS > "u" || typeof CSS.supports != "function" || CSS.supports("color", e);
+}
+function In(e) {
 	let t = e.trim();
 	if (!t) return;
 	let n = t.replace(/[\s_-]+/g, "").toLowerCase();
-	if (jn.has(t)) return `var(--${t}-color, ${n !== t && Pn(n) ? n : t})`;
-	if (Pn(t)) return t;
-	if (n !== t && Pn(n)) return n;
+	if (Mn.has(t)) return `var(--${t}-color, ${n !== t && Fn(n) ? n : t})`;
+	if (Fn(t)) return t;
+	if (n !== t && Fn(n)) return n;
 }
-function In(e) {
+function Ln(e) {
 	return `hsl(${(e * 137.508 % 360).toFixed(1)} 68% 52%)`;
 }
-function Ln(e, t, n) {
-	let r = Fn(e);
-	if (r && !t.has(Nn(r))) return r;
+function Rn(e, t, n) {
+	let r = In(e);
+	if (r && !t.has(Pn(r))) return r;
 	let i = [
-		...An.slice(n % An.length),
-		...An.slice(0, n % An.length),
-		...Dn
+		...jn.slice(n % jn.length),
+		...jn.slice(0, n % jn.length),
+		...On
 	];
-	for (let e of i) if (!t.has(Nn(e))) return e;
-	let a = n, o = In(a);
-	for (; t.has(Nn(o));) a += 1, o = In(a);
+	for (let e of i) if (!t.has(Pn(e))) return e;
+	let a = n, o = Ln(a);
+	for (; t.has(Pn(o));) a += 1, o = Ln(a);
 	return o;
 }
-function Rn(e) {
-	return Nn(e);
-}
 function zn(e) {
+	return Pn(e);
+}
+function Bn(e) {
 	let t = e?.trim().toLowerCase();
 	if (t) {
 		if (t === "°c" || t === "c" || t === "celsius") return "c";
@@ -1721,17 +1735,17 @@ function zn(e) {
 	}
 }
 function j(e) {
-	return zn(e) !== void 0;
+	return Bn(e) !== void 0;
 }
-function Bn(e, t) {
-	let n = zn(e), r = zn(t);
+function Vn(e, t) {
+	let n = Bn(e), r = Bn(t);
 	return n !== void 0 && n === r;
 }
-function Vn(e) {
-	let t = zn(e);
+function Hn(e) {
+	let t = Bn(e);
 	return t ? `temperature:${t}` : e && e.trim() !== "" ? e : "__unitless__";
 }
-function Hn(e) {
+function Un(e) {
 	if (!Number.isFinite(e) || Number.isInteger(e)) return 0;
 	let t = e.toString().toLowerCase();
 	if (t.includes("e-")) {
@@ -1740,28 +1754,28 @@ function Hn(e) {
 	}
 	return Math.min(t.split(".")[1]?.length ?? 0, 4);
 }
-function Un(e, t) {
+function Wn(e, t) {
 	let n = 10 ** t;
 	return Math.round(e * n) / n;
 }
-function Wn(e, t, n = 5) {
+function Gn(e, t, n = 5) {
 	if (!Number.isFinite(e) || !Number.isFinite(t)) return [e, t];
 	let r = Math.abs(t - e);
 	if (r < 1e-10) return [e];
-	let i = Gn(r / (Math.max(n, 2) - 1)), a = Math.floor(e / i) * i, o = Math.ceil(t / i) * i, s = i * 1e-8, c = [];
-	for (let e = a; e <= o + s; e += i) c.push(Kn(e, i));
+	let i = Kn(r / (Math.max(n, 2) - 1)), a = Math.floor(e / i) * i, o = Math.ceil(t / i) * i, s = i * 1e-8, c = [];
+	for (let e = a; e <= o + s; e += i) c.push(qn(e, i));
 	return c;
 }
-function Gn(e) {
+function Kn(e) {
 	if (e <= 0) return 1;
 	let t = Math.floor(Math.log10(Math.abs(e))), n = e / 10 ** t, r;
 	return r = n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10, r * 10 ** t;
 }
-function Kn(e, t) {
+function qn(e, t) {
 	let n = Math.max(0, -Math.floor(Math.log10(Math.abs(t) || 1)) + 1);
 	return parseFloat(e.toFixed(n));
 }
-function qn(e) {
+function Jn(e) {
 	let t = 0;
 	for (let n of e) {
 		let [e, r = "0"] = String(n).toLowerCase().split("e"), i = e.split(".")[1]?.length ?? 0;
@@ -1769,75 +1783,75 @@ function qn(e) {
 	}
 	return t;
 }
-function Jn(e, t, n) {
+function Yn(e, t, n) {
 	let r = t - e;
 	if (r < 1e-6) {
 		let r = Math.max(Math.abs(t) * .05, 1);
 		return {
-			min: Un(e - r, n),
-			max: Un(t + r, n)
+			min: Wn(e - r, n),
+			max: Wn(t + r, n)
 		};
 	}
 	let i = Math.max(r * .08, 10 ** -n), a = 10 ** n, o = Math.ceil(i * a) / a;
 	return {
-		min: Un(e - o, n),
-		max: Un(t + o, n)
+		min: Wn(e - o, n),
+		max: Wn(t + o, n)
 	};
 }
-function Yn(e) {
+function Xn(e) {
 	return 28 + (Math.max(e, 1) - 1) * 214 + 180 + 18;
 }
-var Xn = .1, Zn = 12, Qn = 2.5;
-function $n(e) {
+var Zn = .1, Qn = 12, $n = 2.5;
+function er(e) {
 	return Math.max(e.max - e.min, 1e-9);
 }
-function er(e) {
+function tr(e) {
 	return (e.min + e.max) / 2;
 }
-function tr(e) {
+function nr(e) {
 	return Math.log10(Math.max(Math.abs(e), 1e-9));
 }
-function nr(e, t) {
-	let n = Math.abs(tr($n(e)) - tr($n(t))), r = Math.abs(tr(er(e)) - tr(er(t))), i = rr(e.unit) === rr(t.unit) ? 0 : 2;
+function rr(e, t) {
+	let n = Math.abs(nr(er(e)) - nr(er(t))), r = Math.abs(nr(tr(e)) - nr(tr(t))), i = ir(e.unit) === ir(t.unit) ? 0 : 2;
 	return n + r * .6 + i;
 }
-function rr(e) {
-	return Vn(e);
-}
 function ir(e) {
-	return e.length > 0 && e.every((e) => j(e.unit));
+	return Hn(e);
 }
 function ar(e) {
+	return e.length > 0 && e.every((e) => j(e.unit));
+}
+function or(e) {
 	if (e.length < 2) return !1;
 	let t = Math.min(...e.map((e) => e.min)), n = Math.max(...e.map((e) => e.max)), r = Math.max(n - t, 1e-9), i = e.map((e) => e.max - e.min).filter((e) => e > 1e-6);
 	if (i.length < 2) return !1;
-	let a = Math.min(...i), o = Math.max(...i), s = i.find((e) => e / r <= Xn);
-	return s !== void 0 && r / s >= Qn && (o / Math.max(a, 1e-9) >= Zn || r / a >= Zn);
+	let a = Math.min(...i), o = Math.max(...i), s = i.find((e) => e / r <= Zn);
+	return s !== void 0 && r / s >= $n && (o / Math.max(a, 1e-9) >= Qn || r / a >= Qn);
 }
-function or(e) {
+function sr(e) {
 	let t = e[0], n = e[1], r = -Infinity;
 	for (let i = 0; i < e.length; i++) for (let a = i + 1; a < e.length; a++) {
-		let o = nr(e[i], e[a]);
+		let o = rr(e[i], e[a]);
 		o > r && (r = o, t = e[i], n = e[a]);
 	}
 	return t.order <= n.order ? [t, n] : [n, t];
 }
-function sr(e, t) {
+function cr(e, t) {
 	let n = e.filter((e) => e.scalePreference === "primary"), r = e.filter((e) => e.scalePreference === "secondary"), i = e.filter((e) => e.scalePreference === "auto");
 	if (r.length > 0 && r.length < e.length) return [[...n, ...i], r];
-	if (n.length > 0 || !t || !ar(e)) return [e, []];
-	let [a, o] = or(e), s = [], c = [];
-	for (let t of e) t.id === a.id ? s.push(t) : t.id === o.id ? c.push(t) : nr(t, a) <= nr(t, o) ? s.push(t) : c.push(t);
+	if (n.length > 0 || !t || !or(e)) return [e, []];
+	let [a, o] = sr(e), s = [], c = [];
+	for (let t of e) t.id === a.id ? s.push(t) : t.id === o.id ? c.push(t) : rr(t, a) <= rr(t, o) ? s.push(t) : c.push(t);
 	return [s, c];
 }
-function cr(e, t) {
-	let n = lr(e);
-	return n.length >= 2 ? [n[0].series, n[1].series] : sr(e, t);
+function lr(e, t) {
+	let n = ur(e);
+	return n.length >= 2 ? [n[0].series, n[1].series] : cr(e, t);
 }
-function lr(e) {
+function ur(e) {
 	let t = [];
 	for (let n of e) {
-		let e = rr(n.unit), r = t.find((t) => t.unit === e);
+		let e = ir(n.unit), r = t.find((t) => t.unit === e);
 		r ? r.series.push(n) : t.push({
 			unit: e,
 			series: [n]
@@ -1845,15 +1859,15 @@ function lr(e) {
 	}
 	return t;
 }
-function ur(e) {
-	let t = lr(e);
+function dr(e) {
+	let t = ur(e);
 	if (t.length <= 2) return [e];
 	let n = [];
 	for (let e = 0; e < t.length; e += 2) n.push(t.slice(e, e + 2).flatMap((e) => e.series));
 	return n;
 }
-function dr(e, t, n, r, i) {
-	let a = Math.min(...r.map((e) => e.min)), o = Math.max(...r.map((e) => e.max)), s = Math.max(...r.map((e) => e.precision)), c = Jn(a, o, s), l = Wn(c.min, c.max);
+function fr(e, t, n, r, i) {
+	let a = Math.min(...r.map((e) => e.min)), o = Math.max(...r.map((e) => e.max)), s = Math.max(...r.map((e) => e.precision)), c = Yn(a, o, s), l = Gn(c.min, c.max);
 	return {
 		ids: new Set(r.map((e) => e.id)),
 		graphKey: e,
@@ -1861,17 +1875,17 @@ function dr(e, t, n, r, i) {
 		axis: n,
 		min: c.min,
 		max: c.max,
-		precision: Math.max(s, qn(l)),
+		precision: Math.max(s, Jn(l)),
 		ticks: l,
 		top: i,
 		height: 180
 	};
 }
-function fr(e, t = {}) {
+function pr(e, t = {}) {
 	let n = t.autoScaleSplit ?? !0, r = [];
 	for (let [t, n] of e.entries()) {
 		if (n.valueType !== "number" && n.valueType !== "boolean") continue;
-		let e = n.points.map((e) => Number(e.value)).filter((e) => Number.isFinite(e)), i = n.scaleMode === "manual" && n.scaleMin !== void 0 ? n.scaleMin : 0, a = n.scaleMode === "manual" && n.scaleMax !== void 0 ? n.scaleMax : 1, o = n.valueType === "boolean" ? 0 : e.length > 0 ? Math.min(...e) : Math.min(i, a), s = n.valueType === "boolean" ? 1 : e.length > 0 ? Math.max(...e) : Math.max(i, a), c = n.valueType === "boolean" || e.length === 0 ? 0 : Math.max(...e.map((e) => Hn(e))), l = n.valueType === "boolean" ? "group:boolean" : n.scaleGroupKey, u = r.find((e) => e.key === l);
+		let e = n.points.map((e) => Number(e.value)).filter((e) => Number.isFinite(e)), i = n.scaleMode === "manual" && n.scaleMin !== void 0 ? n.scaleMin : 0, a = n.scaleMode === "manual" && n.scaleMax !== void 0 ? n.scaleMax : 1, o = n.valueType === "boolean" ? 0 : e.length > 0 ? Math.min(...e) : Math.min(i, a), s = n.valueType === "boolean" ? 1 : e.length > 0 ? Math.max(...e) : Math.max(i, a), c = n.valueType === "boolean" || e.length === 0 ? 0 : Math.max(...e.map((e) => Un(e))), l = n.valueType === "boolean" ? "group:boolean" : n.scaleGroupKey, u = r.find((e) => e.key === l);
 		u || (u = {
 			key: l,
 			series: []
@@ -1886,12 +1900,12 @@ function fr(e, t = {}) {
 		});
 	}
 	let i = 0;
-	return r.flatMap((e) => (e.key === "group:boolean" ? [e.series] : ur(e.series)).flatMap((t, r) => {
-		let a = r === 0 ? e.key : `${e.key}::unit-graph:${r + 1}`, o = n && e.key !== "group:temperature" && !ir(t), [s, c] = e.key === "group:boolean" ? [t, []] : cr(t, o), l = 28 + i++ * 214, u = dr(a, e.key, "left", s, l);
-		return c.length > 0 ? [u, dr(a, e.key, "right", c, l)] : [u];
+	return r.flatMap((e) => (e.key === "group:boolean" ? [e.series] : dr(e.series)).flatMap((t, r) => {
+		let a = r === 0 ? e.key : `${e.key}::unit-graph:${r + 1}`, o = n && e.key !== "group:temperature" && !ar(t), [s, c] = e.key === "group:boolean" ? [t, []] : lr(t, o), l = 28 + i++ * 214, u = fr(a, e.key, "left", s, l);
+		return c.length > 0 ? [u, fr(a, e.key, "right", c, l)] : [u];
 	}));
 }
-function pr(e, t, n, r) {
+function mr(e, t, n, r) {
 	let i = e.map((e) => ({
 		time: e.time,
 		value: Number(e.value)
@@ -1923,16 +1937,16 @@ function pr(e, t, n, r) {
 		value: t
 	}));
 }
-function mr(e, t) {
+function hr(e, t) {
 	return 40 + (e - t.start) / (t.end - t.start) * 640;
 }
-function hr(e, t) {
+function gr(e, t) {
 	let n = t.max - t.min;
 	if (n < 1e-6) return t.top + t.height / 2;
 	let r = t.height - 10;
 	return t.top + 5 + r - (e - t.min) / n * r;
 }
-function gr(e, t) {
+function _r(e, t) {
 	if (e.length === 0) return;
 	if (t <= e[0].time) return e[0].value;
 	let n = e[e.length - 1];
@@ -1945,7 +1959,7 @@ function gr(e, t) {
 		}
 	}
 }
-function _r(e) {
+function vr(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		if (!n.id.startsWith("attr:")) continue;
@@ -1961,8 +1975,8 @@ function _r(e) {
 		hvacId: e.hvac
 	};
 }
-function vr(e, t, n) {
-	let r = _r(e);
+function yr(e, t, n) {
+	let r = vr(e);
 	if (!r) return [];
 	let i = e.find((e) => e.id === r.tempId), a = e.find((e) => e.id === r.hvacId);
 	if (!i || !a) return [];
@@ -1972,7 +1986,7 @@ function vr(e, t, n) {
 		time: e.time,
 		value: Number(e.value)
 	})).filter((e) => Number.isFinite(e.value)).sort((e, t) => e.time - t.time);
-	return s.length === 0 ? [] : yr(a.points, n).filter((e) => e.value === "heating").reduce((e, t) => {
+	return s.length === 0 ? [] : br(a.points, n).filter((e) => e.value === "heating").reduce((e, t) => {
 		let n = e[e.length - 1];
 		return n && Math.abs(n.end - t.start) < 1 ? n.end = t.end : e.push({
 			start: t.start,
@@ -1982,19 +1996,19 @@ function vr(e, t, n) {
 		let i = [
 			{
 				time: e,
-				value: gr(s, e)
+				value: _r(s, e)
 			},
 			...s.filter((n) => n.time > e && n.time < t),
 			{
 				time: t,
-				value: gr(s, t)
+				value: _r(s, t)
 			}
 		].filter((e) => e.value !== void 0);
 		if (i.length === 0) return [];
 		let c = o.top + o.height, l = [
-			`${mr(e, n).toFixed(1)},${c.toFixed(1)}`,
-			...i.map((e) => `${mr(e.time, n).toFixed(1)},${hr(e.value, o).toFixed(1)}`),
-			`${mr(t, n).toFixed(1)},${c.toFixed(1)}`
+			`${hr(e, n).toFixed(1)},${c.toFixed(1)}`,
+			...i.map((e) => `${hr(e.time, n).toFixed(1)},${gr(e.value, o).toFixed(1)}`),
+			`${hr(t, n).toFixed(1)},${c.toFixed(1)}`
 		].join(" ");
 		return [{
 			id: `${a.id}:heat:${r}`,
@@ -2002,7 +2016,7 @@ function vr(e, t, n) {
 		}];
 	});
 }
-function yr(e, t) {
+function br(e, t) {
 	let n = Date.now(), r = [...e].sort((e, t) => e.time - t.time), i = r.findIndex((e) => e.time >= t.start), a = i === -1 ? r.length : i, o = a > 0 ? r.slice(a - 1) : r;
 	return o.flatMap((e, r) => {
 		let i = Math.max(e.time, t.start), a = Math.min(o[r + 1]?.time ?? t.end, t.end, n);
@@ -2013,23 +2027,23 @@ function yr(e, t) {
 		}] : [];
 	});
 }
-var br = 36;
+var xr = 36;
 function M(e, t) {
 	return 40 + (e - t.start) / (t.end - t.start) * 640;
 }
-function xr(e, t) {
+function Sr(e, t) {
 	let n = t.max - t.min;
 	if (n < 1e-6) return t.top + t.height / 2;
 	let r = t.height - 10;
 	return t.top + 5 + r - (e - t.min) / n * r;
 }
-function Sr(e, t) {
+function Cr(e, t) {
 	return t.find((t) => t.ids.has(e.id));
 }
-function Cr(e, t) {
-	return wr(e, t, !0);
+function wr(e, t) {
+	return Tr(e, t, !0);
 }
-function wr(e, t, n) {
+function Tr(e, t, n) {
 	let r = Date.now(), i = [...e.points].sort((e, t) => e.time - t.time), a = i.findIndex((e) => e.time >= t.start), o = a === -1 ? i.length : a, s = o > 0 ? i.slice(o - 1) : i;
 	return s.flatMap((e, i) => {
 		let a = Math.max(e.time, t.start), o = s[i + 1]?.time, c = n ? t.end : e.time, l = Math.min(o ?? c, t.end, r);
@@ -2040,26 +2054,26 @@ function wr(e, t, n) {
 		}] : [];
 	});
 }
-var Tr = /* @__PURE__ */ new Set([
+var Er = /* @__PURE__ */ new Set([
 	"off",
 	"idle",
 	"none",
 	"false"
 ]);
-function Er(e, t, n, r) {
+function Dr(e, t, n, r) {
 	if (typeof e == "boolean") return e ? t : "var(--better-history-muted-color, var(--secondary-text-color, #888))";
 	let i = String(e);
-	return Tr.has(i.toLowerCase()) ? "var(--better-history-muted-color, var(--secondary-text-color, #888))" : (n.has(i) || n.set(i, Dn[(r + n.size) % Dn.length]), n.get(i));
+	return Er.has(i.toLowerCase()) ? "var(--better-history-muted-color, var(--secondary-text-color, #888))" : (n.has(i) || n.set(i, On[(r + n.size) % On.length]), n.get(i));
 }
-function Dr(e, t) {
+function Or(e, t) {
 	return e + 34 + Math.max(t - 1, 0) * 14;
 }
-function Or(e, t, n, r) {
+function kr(e, t, n, r) {
 	return e.flatMap((e) => {
 		if (e.valueType !== "number" && e.valueType !== "boolean" || e.lineMode === "column") return [];
-		let i = Sr(e, t);
+		let i = Cr(e, t);
 		if (!i) return [];
-		let a = pr(kr(e.points, n, e.lineMode, r), n, 40, 640), { points: o, pathLength: s } = e.lineMode === "line" ? Lr(a, n, i) : Ir(a, n, i);
+		let a = mr(Ar(e.points, n, e.lineMode, r), n, 40, 640), { points: o, pathLength: s } = e.lineMode === "line" ? Rr(a, n, i) : Lr(a, n, i);
 		return [{
 			id: e.id,
 			color: e.color,
@@ -2069,12 +2083,12 @@ function Or(e, t, n, r) {
 		}];
 	});
 }
-function kr(e, t, n, r) {
+function Ar(e, t, n, r) {
 	let i = e.map((e) => ({
 		time: e.time,
 		value: Number(e.value)
 	})).filter((e) => Number.isFinite(e.value)).sort((e, t) => e.time - t.time), a = i.filter((e) => e.time >= t.start && e.time <= t.end);
-	if (n === "line") return jr(i, a, t);
+	if (n === "line") return Mr(i, a, t);
 	let o = [...i].reverse().find((e) => e.time < t.start), s = o && (a.length === 0 || a[0].time > t.start) ? [{
 		time: t.start,
 		value: o.value
@@ -2084,7 +2098,7 @@ function kr(e, t, n, r) {
 		value: c.value
 	}] : s;
 }
-function Ar(e, t, n) {
+function jr(e, t, n) {
 	if (!e || !t || e.time === t.time || e.time > n || t.time < n) return;
 	let r = (n - e.time) / (t.time - e.time);
 	return {
@@ -2092,27 +2106,27 @@ function Ar(e, t, n) {
 		value: e.value + (t.value - e.value) * r
 	};
 }
-function jr(e, t, n) {
-	let r = [...e].reverse().find((e) => e.time < n.start), i = e.find((e) => e.time > n.start), a = [...e].reverse().find((e) => e.time < n.end), o = e.find((e) => e.time > n.end), s = t[0]?.time === n.start ? void 0 : Ar(r, i, n.start), c = t[t.length - 1]?.time === n.end ? void 0 : Ar(a, o, n.end);
+function Mr(e, t, n) {
+	let r = [...e].reverse().find((e) => e.time < n.start), i = e.find((e) => e.time > n.start), a = [...e].reverse().find((e) => e.time < n.end), o = e.find((e) => e.time > n.end), s = t[0]?.time === n.start ? void 0 : jr(r, i, n.start), c = t[t.length - 1]?.time === n.end ? void 0 : jr(a, o, n.end);
 	return [
 		s,
 		...t,
 		c
 	].filter((e) => e !== void 0);
 }
-function Mr(e) {
+function Nr(e) {
 	return e.min <= 0 && e.max >= 0 ? 0 : e.min > 0 ? e.min : e.max;
 }
-function Nr(e, t, n, r) {
+function Pr(e, t, n, r) {
 	return e.flatMap((e) => {
 		if (e.valueType !== "number" && e.valueType !== "boolean" || e.lineMode !== "column") return [];
-		let i = Sr(e, t);
+		let i = Cr(e, t);
 		if (!i) return [];
-		let a = xr(Mr(i), i);
-		return wr(e, n, r.extendColumnToEnd).flatMap((t, r) => {
+		let a = Sr(Nr(i), i);
+		return Tr(e, n, r.extendColumnToEnd).flatMap((t, r) => {
 			let o = Number(t.value);
 			if (!Number.isFinite(o)) return [];
-			let s = M(t.start, n), c = M(t.end, n), l = xr(o, i), u = Math.max(c - s, 1);
+			let s = M(t.start, n), c = M(t.end, n), l = Sr(o, i), u = Math.max(c - s, 1);
 			return [{
 				id: `${e.id}:${r}`,
 				x: s,
@@ -2124,15 +2138,15 @@ function Nr(e, t, n, r) {
 		});
 	});
 }
-function Pr(e, t, n) {
+function Fr(e, t, n) {
 	let r = t + 10, i = 0;
 	return e.flatMap((e, t) => {
 		if (e.valueType === "number" || e.valueType === "boolean") return [];
 		let a = r + i * 14;
 		i += 1;
 		let o = /* @__PURE__ */ new Map();
-		return Cr(e, n).reduce((n, r) => {
-			let i = Er(r.value, e.color, o, t), a = n[n.length - 1];
+		return wr(e, n).reduce((n, r) => {
+			let i = Dr(r.value, e.color, o, t), a = n[n.length - 1];
 			return a && a.fill === i && Math.abs(a.end - r.start) < 1 ? a.end = r.end : n.push({
 				start: r.start,
 				end: r.end,
@@ -2150,27 +2164,27 @@ function Pr(e, t, n) {
 		});
 	});
 }
-function Fr(e) {
+function Ir(e) {
 	return e.flatMap((e) => {
 		let t = e.height - 10;
 		return e.ticks.map((n) => ({
 			y: e.top + 5 + t - (n - e.min) / (e.max - e.min) * t,
-			value: Rr(n, qn(e.ticks))
+			value: zr(n, Jn(e.ticks))
 		}));
 	});
 }
-function Ir(e, t, n) {
+function Lr(e, t, n) {
 	if (e.length === 0) return {
 		points: "",
 		pathLength: 0
 	};
 	if (e.length === 1) return {
-		points: `${M(e[0].time, t).toFixed(1)},${xr(e[0].value, n).toFixed(1)}`,
+		points: `${M(e[0].time, t).toFixed(1)},${Sr(e[0].value, n).toFixed(1)}`,
 		pathLength: 0
 	};
 	let r = [], i = 0;
 	for (let a = 0; a < e.length - 1; a++) {
-		let o = e[a], s = e[a + 1], c = M(o.time, t), l = xr(o.value, n), u = M(s.time, t), d = xr(s.value, n);
+		let o = e[a], s = e[a + 1], c = M(o.time, t), l = Sr(o.value, n), u = M(s.time, t), d = Sr(s.value, n);
 		a === 0 && r.push(`${c.toFixed(1)},${l.toFixed(1)}`), r.push(`${u.toFixed(1)},${l.toFixed(1)}`), r.push(`${u.toFixed(1)},${d.toFixed(1)}`), i += Math.abs(u - c) + Math.abs(d - l);
 	}
 	return {
@@ -2178,7 +2192,7 @@ function Ir(e, t, n) {
 		pathLength: i
 	};
 }
-function Lr(e, t, n) {
+function Rr(e, t, n) {
 	if (e.length === 0) return {
 		points: "",
 		pathLength: 0
@@ -2186,7 +2200,7 @@ function Lr(e, t, n) {
 	let r = 0, i;
 	return {
 		points: e.map((e) => {
-			let a = M(e.time, t), o = xr(e.value, n);
+			let a = M(e.time, t), o = Sr(e.value, n);
 			return i && (r += Math.hypot(a - i.x, o - i.y)), i = {
 				x: a,
 				y: o
@@ -2195,39 +2209,39 @@ function Lr(e, t, n) {
 		pathLength: r
 	};
 }
-function Rr(e, t) {
+function zr(e, t) {
 	let n = e.toFixed(Math.min(20, Math.max(0, t))), r = n.includes(".") ? n.replace(/\.?0+$/, "") : n;
 	return r === "-0" ? "0" : r;
 }
-var zr = 6e4, Br = 60 * zr, Vr = 24 * Br, Hr = [
-	10 * zr,
-	15 * zr,
-	20 * zr,
-	30 * zr,
-	Br,
-	2 * Br,
-	3 * Br,
-	4 * Br,
-	6 * Br,
-	8 * Br,
-	12 * Br,
+var Br = 6e4, Vr = 60 * Br, Hr = 24 * Vr, Ur = [
+	10 * Br,
+	15 * Br,
+	20 * Br,
+	30 * Br,
 	Vr,
 	2 * Vr,
 	3 * Vr,
-	7 * Vr,
-	14 * Vr,
-	30 * Vr,
-	60 * Vr,
-	90 * Vr
+	4 * Vr,
+	6 * Vr,
+	8 * Vr,
+	12 * Vr,
+	Hr,
+	2 * Hr,
+	3 * Hr,
+	7 * Hr,
+	14 * Hr,
+	30 * Hr,
+	60 * Hr,
+	90 * Hr
 ];
-function Ur(e, t) {
-	for (let n of Hr) if (e / n <= t) return n;
-	return Hr[Hr.length - 1];
+function Wr(e, t) {
+	for (let n of Ur) if (e / n <= t) return n;
+	return Ur[Ur.length - 1];
 }
-function Wr(e, t, n = 12) {
+function Gr(e, t, n = 12) {
 	let r = t - e;
 	if (r <= 0) return [];
-	let i = Ur(r, n), a = [], o = Math.ceil(e / i) * i;
+	let i = Wr(r, n), a = [], o = Math.ceil(e / i) * i;
 	for (let e = o; e < t; e += i) {
 		let t = new Date(e);
 		a.push({
@@ -2237,8 +2251,8 @@ function Wr(e, t, n = 12) {
 	}
 	return a;
 }
-function Gr(e, t) {
-	let n = new Date(e), r = t / Vr;
+function Kr(e, t) {
+	let n = new Date(e), r = t / Hr;
 	if (r > 88) {
 		let e = n.toLocaleString("default", { month: "short" }), t = n.getFullYear();
 		return n.getMonth() === 0 ? `${e} ${t}` : e;
@@ -2252,7 +2266,7 @@ function Gr(e, t) {
 	let i = String(n.getHours()).padStart(2, "0"), a = String(n.getMinutes()).padStart(2, "0");
 	return r > .5 ? `${i}:${a}` : `${i}:${a}:${String(n.getSeconds()).padStart(2, "0")}`;
 }
-function Kr(e, t) {
+function qr(e, t) {
 	let n = [], r;
 	for (let i of e) if (i.time < t.start) r = i;
 	else {
@@ -2261,45 +2275,45 @@ function Kr(e, t) {
 	}
 	return r ? [r, ...n] : n;
 }
-function qr(e, t) {
+function Jr(e, t) {
 	return e.map((e) => ({
 		...e,
-		points: Kr(e.points, t)
+		points: qr(e.points, t)
 	}));
 }
-function Jr(e) {
+function Yr(e) {
 	return e.valueType === "boolean" ? "group:boolean" : e.scaleGroupKey;
 }
-function Yr(e) {
-	return Vn(e);
+function Xr(e) {
+	return Hn(e);
 }
-function Xr(e, t) {
-	let n = Jr(e);
+function Zr(e, t) {
+	let n = Yr(e);
 	if (n === "group:boolean") return n;
 	let r = [];
 	for (let e of t) {
-		let t = Yr(e.unit);
+		let t = Xr(e.unit);
 		r.includes(t) || r.push(t);
 	}
-	let i = r.indexOf(Yr(e.unit));
+	let i = r.indexOf(Xr(e.unit));
 	return i < 0 || r.length <= 2 || i < 2 ? n : `${n}::unit-graph:${Math.floor(i / 2) + 1}`;
 }
-function Zr(e, t, n) {
+function Qr(e, t, n) {
 	let r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		if (t.valueType !== "number" && t.valueType !== "boolean") continue;
-		let e = Jr(t);
+		let e = Yr(t);
 		i.set(e, [...i.get(e) ?? [], t]);
 	}
 	for (let e of t) {
 		if (e.valueType !== "number" && e.valueType !== "boolean") continue;
-		let t = Jr(e);
+		let t = Yr(e);
 		r.set(t, [...r.get(t) ?? [], e]);
 	}
-	return [...i.entries()].flatMap(([e, t]) => qr(r.get(e) ?? t, n));
+	return [...i.entries()].flatMap(([e, t]) => Jr(r.get(e) ?? t, n));
 }
-function Qr(e, t, n, r = !1, i = 12, a = !0, o = !0) {
-	let s = { extendStairToEnd: a }, c = { extendColumnToEnd: a }, l = fr(Zr(e, t, n), { autoScaleSplit: o }), u = new Set(l.map((e) => e.graphKey)).size, d = Yn(u), f = e.filter((e) => e.valueType !== "number" && e.valueType !== "boolean").length, p = Wr(n.start, n.end, i), m = n.end - n.start;
+function $r(e, t, n, r = !1, i = 12, a = !0, o = !0) {
+	let s = { extendStairToEnd: a }, c = { extendColumnToEnd: a }, l = pr(Qr(e, t, n), { autoScaleSplit: o }), u = new Set(l.map((e) => e.graphKey)).size, d = Xn(u), f = e.filter((e) => e.valueType !== "number" && e.valueType !== "boolean").length, p = Gr(n.start, n.end, i), m = n.end - n.start;
 	return {
 		allSeries: e,
 		visibleSeries: t,
@@ -2307,36 +2321,36 @@ function Qr(e, t, n, r = !1, i = 12, a = !0, o = !0) {
 		extendStairToEnd: a,
 		numericScales: l,
 		plotBottom: d,
-		chartHeight: Dr(d, f),
-		numericLines: Or(t, l, n, s),
-		numericColumns: Nr(t, l, n, c),
-		segments: Pr(t, d, n),
-		heatingAreas: r ? [] : vr(t, l, n),
-		yAxisLabels: Fr(l),
+		chartHeight: Or(d, f),
+		numericLines: kr(t, l, n, s),
+		numericColumns: Pr(t, l, n, c),
+		segments: Fr(t, d, n),
+		heatingAreas: r ? [] : yr(t, l, n),
+		yAxisLabels: Ir(l),
 		xAxisLabels: p.map((e) => ({
 			x: M(e.time, n),
-			label: Gr(e.time, m),
+			label: Kr(e.time, m),
 			bold: e.bold
 		}))
 	};
 }
-function $r(e) {
+function ei(e) {
 	return `${e.time}\u0000${e.value}`;
 }
-function ei(e, t, n) {
-	return e.map((e) => `M${M(e.time, t).toFixed(2)},${xr(e.value, n).toFixed(2)}h0`).join("");
+function ti(e, t, n) {
+	return e.map((e) => `M${M(e.time, t).toFixed(2)},${Sr(e.value, n).toFixed(2)}h0`).join("");
 }
-function ti(e, t, n, r, i) {
+function ni(e, t, n, r, i) {
 	let a = [], o = [];
 	for (let s of e) {
 		if (s.valueType !== "number" && s.valueType !== "boolean" || s.lineMode === "column") continue;
-		let e = Sr(s, t);
+		let e = Cr(s, t);
 		if (!e) continue;
 		let c = {
 			...e,
 			top: 28,
 			height: i
-		}, l = pr(kr(s.points, n, s.lineMode, r), n, 40, 640), { points: u, pathLength: d } = s.lineMode === "line" ? Lr(l, n, c) : Ir(l, n, c);
+		}, l = mr(Ar(s.points, n, s.lineMode, r), n, 40, 640), { points: u, pathLength: d } = s.lineMode === "line" ? Rr(l, n, c) : Lr(l, n, c);
 		if (a.push({
 			id: s.id,
 			color: s.color,
@@ -2347,7 +2361,7 @@ function ti(e, t, n, r, i) {
 		let f = new Set(s.points.map((e) => ({
 			time: e.time,
 			value: Number(e.value)
-		})).filter((e) => Number.isFinite(e.value)).map($r)), p = ei(l.filter((e) => f.has($r(e))), n, c);
+		})).filter((e) => Number.isFinite(e.value)).map(ei)), p = ti(l.filter((e) => f.has(ei(e))), n, c);
 		p && o.push({
 			id: s.id,
 			color: s.color,
@@ -2360,19 +2374,19 @@ function ti(e, t, n, r, i) {
 		pointMarkers: o
 	};
 }
-function ni(e, t, n, r, i) {
+function ri(e, t, n, r, i) {
 	return e.filter((e) => (e.valueType === "number" || e.valueType === "boolean") && e.lineMode === "column").flatMap((e) => {
-		let a = Sr(e, t);
+		let a = Cr(e, t);
 		if (!a) return [];
 		let o = {
 			...a,
 			top: 28,
 			height: r
-		}, s = xr(Mr(o), o);
-		return wr(e, n, i.extendColumnToEnd).flatMap((t, r) => {
+		}, s = Sr(Nr(o), o);
+		return Tr(e, n, i.extendColumnToEnd).flatMap((t, r) => {
 			let i = Number(t.value);
 			if (!Number.isFinite(i)) return [];
-			let a = M(t.start, n), c = M(t.end, n), l = xr(i, o);
+			let a = M(t.start, n), c = M(t.end, n), l = Sr(i, o);
 			return [{
 				id: `${e.id}:${r}`,
 				x: a,
@@ -2384,11 +2398,11 @@ function ni(e, t, n, r, i) {
 		});
 	});
 }
-function ri(e, t, n) {
+function ii(e, t, n) {
 	return e.filter((e) => e.valueType !== "number" && e.valueType !== "boolean").flatMap((e, r) => {
 		let i = t + r * 14, a = /* @__PURE__ */ new Map();
-		return Cr(e, n).reduce((t, n) => {
-			let i = Er(n.value, e.color, a, r), o = t[t.length - 1];
+		return wr(e, n).reduce((t, n) => {
+			let i = Dr(n.value, e.color, a, r), o = t[t.length - 1];
 			return o && o.fill === i && Math.abs(o.end - n.start) < 1 ? o.end = n.end : t.push({
 				start: n.start,
 				end: n.end,
@@ -2406,22 +2420,22 @@ function ri(e, t, n) {
 		});
 	});
 }
-function ii(e) {
-	return Math.max(2, Math.min(5, Math.floor((e - 10) / br) + 1));
+function ai(e) {
+	return Math.max(2, Math.min(5, Math.floor((e - 10) / xr) + 1));
 }
-function ai(e, t) {
-	let n = t - 10, r = ii(t), i = Wn(e.min, e.max, r), a = Math.max(Math.abs(e.max - e.min), 1) * 1e-9, o = i.filter((t) => t >= e.min - a && t <= e.max + a), s = o.length > 0 ? o : [e.min, e.max], c = s.length > 1 ? Math.abs(s[1] - s[0]) / (e.max - e.min) * n : n, l = Math.max(1, Math.ceil(br / Math.max(c, 1e-9))), u = s.filter((e, t) => t % l === 0), d = qn(u);
+function oi(e, t) {
+	let n = t - 10, r = ai(t), i = Gn(e.min, e.max, r), a = Math.max(Math.abs(e.max - e.min), 1) * 1e-9, o = i.filter((t) => t >= e.min - a && t <= e.max + a), s = o.length > 0 ? o : [e.min, e.max], c = s.length > 1 ? Math.abs(s[1] - s[0]) / (e.max - e.min) * n : n, l = Math.max(1, Math.ceil(xr / Math.max(c, 1e-9))), u = s.filter((e, t) => t % l === 0), d = Jn(u);
 	return u.map((t) => ({
 		y: 33 + n - (t - e.min) / (e.max - e.min) * n,
-		value: Rr(t, d)
+		value: zr(t, d)
 	}));
 }
-function oi(e, t, n) {
+function si(e, t, n) {
 	let r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Map();
 	return {
 		allSeries: e.map((e, t) => {
-			let a = Ln(e.color, r, n * Dn.length + t);
-			return r.add(Rn(a)), i.set(e.id, a), a === e.color ? e : {
+			let a = Rn(e.color, r, n * On.length + t);
+			return r.add(zn(a)), i.set(e.id, a), a === e.color ? e : {
 				...e,
 				color: a
 			};
@@ -2435,20 +2449,20 @@ function oi(e, t, n) {
 		})
 	};
 }
-function si(e, t, n, r) {
+function ci(e, t, n, r) {
 	return e.filter((e) => {
-		let i = Jr(e), a = t.findIndex((e) => e.keys.includes(i)), o = a < 0 ? t.findIndex((t) => t.entityIds.has(e.entity)) : -1;
+		let i = Yr(e), a = t.findIndex((e) => e.keys.includes(i)), o = a < 0 ? t.findIndex((t) => t.entityIds.has(e.entity)) : -1;
 		return a === n || o === n || r && a < 0 && o < 0 && n === 0;
 	});
 }
-function ci(e, t = 12, n = 180) {
-	let r = [], i = e.timeBounds, a = e.allSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), o = e.visibleSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), s = i.end - i.start, c = Wr(i.start, i.end, t).map((e) => ({
+function li(e, t = 12, n = 180) {
+	let r = [], i = e.timeBounds, a = e.allSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), o = e.visibleSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), s = i.end - i.start, c = Gr(i.start, i.end, t).map((e) => ({
 		x: M(e.time, i),
-		label: Gr(e.time, s),
+		label: Kr(e.time, s),
 		bold: e.bold
 	}));
 	if (e.numericScales.length === 0 && a.length > 0) {
-		let e = o.length, t = 28 + n + 16 + 6, s = e > 0 ? 22 + e * 14 : 0, l = 28 + n + s + 18, u = l + (e > 0 ? 0 : 16), d = oi(a, o, 0);
+		let e = o.length, t = 28 + n + 16 + 6, s = e > 0 ? 22 + e * 14 : 0, l = 28 + n + s + 18, u = l + (e > 0 ? 0 : 16), d = si(a, o, 0);
 		r.push({
 			series: d.visibleSeries,
 			allSeries: d.allSeries,
@@ -2459,7 +2473,7 @@ function ci(e, t = 12, n = 180) {
 			lines: [],
 			pointMarkers: [],
 			columns: [],
-			segments: ri(d.visibleSeries, t, i),
+			segments: ii(d.visibleSeries, t, i),
 			yLabels: [],
 			rightYLabels: [],
 			xLabels: c,
@@ -2474,11 +2488,11 @@ function ci(e, t = 12, n = 180) {
 		};
 	});
 	for (let t = 0; t < l.length; t++) {
-		let s = l[t], d = e.numericScales.filter((e) => e.graphKey === s), f = d.find((e) => e.axis === "left") ?? d[0], p = d.find((e) => e.axis === "right"), m = new Set(d.flatMap((e) => [...e.ids])), h = d[0]?.sourceGraphKey ?? s, g = e.allSeries.filter((e) => (e.valueType === "number" || e.valueType === "boolean") && Jr(e) === h), _ = g.filter((e) => Xr(e, g) === s), v = e.visibleSeries.filter((e) => m.has(e.id)), y = si(o, u, t, !0), ee = si(a, u, t, !0), te = [...v, ...y], b = oi([..._, ...ee], te, t), x = b.visibleSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), ne = x.length, re = 28 + n + 16 + 6, ie = ne > 0 ? 22 + ne * 14 : 0, ae = 28 + n + ie + 18, oe = ae + (ne > 0 ? 0 : 16), S = ai(f, n), se = p ? ai(p, n) : [], ce = d.map((e) => ({
+		let s = l[t], d = e.numericScales.filter((e) => e.graphKey === s), f = d.find((e) => e.axis === "left") ?? d[0], p = d.find((e) => e.axis === "right"), m = new Set(d.flatMap((e) => [...e.ids])), h = d[0]?.sourceGraphKey ?? s, g = e.allSeries.filter((e) => (e.valueType === "number" || e.valueType === "boolean") && Yr(e) === h), _ = g.filter((e) => Zr(e, g) === s), v = e.visibleSeries.filter((e) => m.has(e.id)), y = ci(o, u, t, !0), ee = ci(a, u, t, !0), te = [...v, ...y], b = si([..._, ...ee], te, t), x = b.visibleSeries.filter((e) => e.valueType !== "number" && e.valueType !== "boolean"), ne = x.length, re = 28 + n + 16 + 6, ie = ne > 0 ? 22 + ne * 14 : 0, ae = 28 + n + ie + 18, oe = ae + (ne > 0 ? 0 : 16), S = oi(f, n), se = p ? oi(p, n) : [], ce = d.map((e) => ({
 			...e,
 			top: 28,
 			height: n
-		})), le = ce.find((e) => e.axis === "left") ?? ce[0], ue = ti(b.visibleSeries, ce, i, { extendStairToEnd: e.extendStairToEnd }, n);
+		})), le = ce.find((e) => e.axis === "left") ?? ce[0], ue = ni(b.visibleSeries, ce, i, { extendStairToEnd: e.extendStairToEnd }, n);
 		r.push({
 			series: b.visibleSeries,
 			allSeries: b.allSeries,
@@ -2489,27 +2503,27 @@ function ci(e, t = 12, n = 180) {
 			canvasHeight: oe,
 			lines: ue.lines,
 			pointMarkers: ue.pointMarkers,
-			columns: ni(b.visibleSeries, ce, i, n, { extendColumnToEnd: e.extendStairToEnd }),
-			segments: ri(x, re, i),
+			columns: ri(b.visibleSeries, ce, i, n, { extendColumnToEnd: e.extendStairToEnd }),
+			segments: ii(x, re, i),
 			yLabels: S,
 			rightYLabels: se,
 			xLabels: c,
-			heatingAreas: e.heatingAreas.length > 0 ? vr(e.visibleSeries, ce, i) : []
+			heatingAreas: e.heatingAreas.length > 0 ? yr(e.visibleSeries, ce, i) : []
 		});
 	}
 	return r;
 }
-function li(e) {
+function ui(e) {
 	return typeof e == "number" && Number.isInteger(e) && e >= 0 && e <= 20 ? e : void 0;
 }
-function ui(e) {
-	return e.trim() === "" ? void 0 : li(Number(e));
+function di(e) {
+	return e.trim() === "" ? void 0 : ui(Number(e));
 }
-function di(e, t, n, r) {
-	return li(r) ?? (!n && t.startsWith("sensor.") ? li(e?.entities?.[t]?.display_precision) : void 0);
+function fi(e, t, n, r) {
+	return ui(r) ?? (!n && t.startsWith("sensor.") ? ui(e?.entities?.[t]?.display_precision) : void 0);
 }
-var fi = /* @__PURE__ */ new Map();
-function pi(e, t) {
+var pi = /* @__PURE__ */ new Map();
+function mi(e, t) {
 	switch (e?.locale?.number_format) {
 		case "comma_decimal": return "en-US";
 		case "decimal_comma": return "de";
@@ -2520,10 +2534,10 @@ function pi(e, t) {
 		default: return t ?? e?.locale?.language ?? e?.language;
 	}
 }
-function mi(e, t, n) {
-	let r = li(t);
+function hi(e, t, n) {
+	let r = ui(t);
 	if (typeof e != "number" || !Number.isFinite(e) || r === void 0) return String(e);
-	let i = `${n ?? ""}:${r}`, a = fi.get(i);
+	let i = `${n ?? ""}:${r}`, a = pi.get(i);
 	if (!a) {
 		let e = {
 			minimumFractionDigits: r,
@@ -2535,27 +2549,27 @@ function mi(e, t, n) {
 		} catch {
 			a = new Intl.NumberFormat("en", e);
 		}
-		fi.set(i, a);
+		pi.set(i, a);
 	}
 	let o = a.format(e);
 	return /^-0(?:[.,]0+)?$/.test(o) ? o.slice(1) : o;
 }
-function hi(e) {
+function gi(e) {
 	let { spanLeft: t, spanRight: n, tooltipWidth: r, containerWidth: i, previous: a } = e, o = 14 + r + 8, s = (e) => n + o + e <= i, c = () => t - o >= 0;
 	return a === "left" ? s(32) ? "right" : c() ? "left" : s(0) ? "right" : void 0 : s(0) ? "right" : c() ? "left" : void 0;
 }
-function gi(e, t, n) {
+function _i(e, t, n) {
 	return e === "right" ? n + 14 : t - 14;
 }
-var _i = .5;
-function vi(e) {
-	return Math.max(170, Math.round(e * _i));
-}
+var vi = .5;
 function yi(e) {
+	return Math.max(170, Math.round(e * vi));
+}
+function bi(e) {
 	let { spanLeft: t, spanRight: n, graphLeft: r, graphWidth: i, tooltipWidth: a, previous: o } = e, s = 14 + a + 8, c = r + i - n >= s, l = t - r >= s, u = (t + n) / 2 - r < i / 2 ? "right" : "left";
 	return o === "right" && c ? "right" : o === "left" && l ? "left" : c && l ? u : c ? "right" : l ? "left" : u;
 }
-function bi(e, t, n) {
+function xi(e, t, n) {
 	return e === "right" ? {
 		anchorX: t + n - 8,
 		anchorEdge: "right"
@@ -2564,15 +2578,15 @@ function bi(e, t, n) {
 		anchorEdge: "left"
 	};
 }
-function xi(e, t, n, r) {
+function Si(e, t, n, r) {
 	let i = Math.max(n, r - t);
 	return Math.min(Math.max(e - t / 2, n), i);
 }
-var Si = 240, Ci = 8;
-function wi(e, t, n) {
+var Ci = 240, wi = 8;
+function Ti(e, t, n) {
 	return t + (e - 40) / 640 * n;
 }
-var Ti = class {
+var Ei = class {
 	constructor(e) {
 		this.tooltip = void 0, this._series = [], this._cacheKey = "", this._timeBounds = {
 			start: 0,
@@ -2644,7 +2658,7 @@ var Ti = class {
 			return t ? [{
 				label: e.label,
 				color: e.color,
-				value: mi(t.value, e.decimals, this._language),
+				value: hi(t.value, e.decimals, this._language),
 				unit: e.unit
 			}] : [];
 		}), o = a.length, s = this._tooltipHeight(o), c = M(i, this._timeBounds), { placement: l, anchorX: u, anchorEdge: d, y: f } = this._layout(e, c, s);
@@ -2673,9 +2687,9 @@ var Ti = class {
 		}, this._host.requestUpdate(), this._emit();
 	}
 	_layout(e, t, n) {
-		let r = wi(t, e.activeLeft, e.activeWidth), i = Math.min(e.left, r), a = Math.max(e.left, r), o = this.tooltip?.placement, s = o === "left" || o === "right" ? o : void 0;
+		let r = Ti(t, e.activeLeft, e.activeWidth), i = Math.min(e.left, r), a = Math.max(e.left, r), o = this.tooltip?.placement, s = o === "left" || o === "right" ? o : void 0;
 		if (e.touchLike) {
-			let t = yi({
+			let t = bi({
 				spanLeft: i,
 				spanRight: a,
 				graphLeft: e.activeLeft,
@@ -2685,11 +2699,11 @@ var Ti = class {
 			}), r = this._minTooltipTop(e), o = Math.max(r, this._maxTooltipBottom(e) - n);
 			return {
 				placement: t,
-				...bi(t, e.activeLeft, e.activeWidth),
-				y: Math.min(Math.max(e.activeTop + Ci, r), o)
+				...xi(t, e.activeLeft, e.activeWidth),
+				y: Math.min(Math.max(e.activeTop + wi, r), o)
 			};
 		}
-		let c = hi({
+		let c = gi({
 			spanLeft: i,
 			spanRight: a,
 			tooltipWidth: this._tooltipWidth(),
@@ -2698,9 +2712,9 @@ var Ti = class {
 		});
 		if (c) return {
 			placement: c,
-			anchorX: gi(c, i, a),
+			anchorX: _i(c, i, a),
 			anchorEdge: c === "right" ? "left" : "right",
-			y: xi(e.y, n, this._minTooltipTop(e), this._maxTooltipBottom(e))
+			y: Si(e.y, n, this._minTooltipTop(e), this._maxTooltipBottom(e))
 		};
 		let l = this._placement(e, n);
 		return {
@@ -2725,7 +2739,7 @@ var Ti = class {
 		return this._measuredTooltip?.rowCount === e ? this._measuredTooltip.height : 34 + e * 18;
 	}
 	_tooltipWidth() {
-		return this._measuredTooltip?.width ?? Si;
+		return this._measuredTooltip?.width ?? Ci;
 	}
 	_minTooltipTop(e) {
 		return Math.max(8, e.viewportTop + 8);
@@ -2803,7 +2817,7 @@ var Ti = class {
 	}
 	renderTooltip() {
 		if (!this.tooltip) return T;
-		let { placement: e, activeLeft: t, activeWidth: n } = this.tooltip, r = wi(this.tooltip.x, t, n), i = wi(this.tooltip.tooltipX, t, n), { anchorEdge: a, touch: o } = this.tooltip, s = o ? `max-width:min(${vi(n)}px,calc(100% - 16px));` : "", c = e === "left" || e === "right" ? `left:${this.tooltip.anchorX.toFixed(1)}px;top:${this.tooltip.y.toFixed(1)}px;transform:${a === "right" ? "translateX(-100%)" : "none"};${s}` : `left:clamp(150px,${i.toFixed(1)}px,calc(100% - 150px));top:${this.tooltip.y.toFixed(1)}px;transform:translateX(-50%);`;
+		let { placement: e, activeLeft: t, activeWidth: n } = this.tooltip, r = Ti(this.tooltip.x, t, n), i = Ti(this.tooltip.tooltipX, t, n), { anchorEdge: a, touch: o } = this.tooltip, s = o ? `max-width:min(${yi(n)}px,calc(100% - 16px));` : "", c = e === "left" || e === "right" ? `left:${this.tooltip.anchorX.toFixed(1)}px;top:${this.tooltip.y.toFixed(1)}px;transform:${a === "right" ? "translateX(-100%)" : "none"};${s}` : `left:clamp(150px,${i.toFixed(1)}px,calc(100% - 150px));top:${this.tooltip.y.toFixed(1)}px;transform:translateX(-50%);`;
 		return C`
       <div class="tooltip-axis-pointer" style=${`left:${r.toFixed(1)}px;top:${this.tooltip.activeTop.toFixed(1)}px;height:${this.tooltip.activeHeight.toFixed(1)}px;`}></div>
       <div
@@ -2823,19 +2837,19 @@ var Ti = class {
       </div>
     `;
 	}
-}, Ei = "temperature";
-function Di(e) {
+}, Di = "temperature";
+function Oi(e) {
 	return e.join(".");
 }
-function Oi(e) {
-	return e?.toLowerCase() === Ei;
+function ki(e) {
+	return e?.toLowerCase() === Di;
 }
-function ki(e, t) {
+function Ai(e, t) {
 	if (!e || !t) return;
-	let n = t[Di(e)];
+	let n = t[Oi(e)];
 	return typeof n == "string" && n !== "" ? n : void 0;
 }
-function Ai(e) {
+function ji(e) {
 	return {
 		id: e.id,
 		kind: e.attribute ? "entity_attribute" : "entity_state",
@@ -2845,99 +2859,101 @@ function Ai(e) {
 		valueType: e.valueType,
 		unit: e.unit,
 		decimals: e.decimals,
+		multiplier: e.multiplier,
 		scalePreference: e.scalePreference
 	};
 }
-var ji = 24, Mi = "2.5", Ni = 2.5, Pi = [
+var Mi = 24, Ni = "2.5", Pi = 2.5, Fi = [
 	"current_temperature",
 	"temperature",
 	"hvac_action"
 ];
-function Fi(e) {
+function Ii(e) {
 	return e.scaleMode === "manual" && (e.scaleMin !== void 0 || e.scaleMax !== void 0);
 }
-function Ii(e) {
+function Li(e) {
 	return /* @__PURE__ */ new Date(Math.floor(e.getTime() / 1e3) * 1e3);
 }
-function Li(e) {
+function Ri(e) {
 	if (e !== void 0) return Array.isArray(e) ? e : e.split(".");
 }
-function Ri(e) {
+function zi(e) {
 	return e === "line" || e === "column" ? e : "stair";
 }
-function zi(e) {
-	return typeof e == "number" ? Number.isFinite(e) && e >= 0 ? String(e) : Mi : typeof e == "string" && e.trim() !== "" ? e.trim() : Mi;
-}
 function Bi(e) {
-	return typeof e != "number" || !Number.isFinite(e) || e <= 0 ? Ni : Math.min(8, Math.max(1, e));
+	return typeof e == "number" ? Number.isFinite(e) && e >= 0 ? String(e) : Ni : typeof e == "string" && e.trim() !== "" ? e.trim() : Ni;
 }
 function Vi(e) {
+	return typeof e != "number" || !Number.isFinite(e) || e <= 0 ? Pi : Math.min(8, Math.max(1, e));
+}
+function Hi(e) {
 	return e === "primary" || e === "secondary" ? e : "auto";
 }
-function Hi(e, t) {
+function Ui(e, t) {
 	return t ? `attr:${e}:${t.join(".")}` : `state:${e}`;
 }
-function Ui(e) {
+function Wi(e) {
 	return e[e.length - 1] ?? "";
-}
-function Wi(e, t, n) {
-	let r = e?.states[t];
-	return r ? n ? Qt(r, n)?.valueType ?? "string" : Zt(r)?.valueType ?? "string" : "number";
 }
 function Gi(e, t, n) {
 	let r = e?.states[t];
+	return r ? n ? $t(r, n)?.valueType ?? "string" : Qt(r)?.valueType ?? "string" : "number";
+}
+function Ki(e, t, n) {
+	let r = e?.states[t];
 	return !r || yt(n ? n.reduce((e, t) => typeof e == "object" && e ? e[t] : void 0, r.attributes) : r.state);
 }
-function Ki(e) {
+function qi(e) {
 	let t = typeof e.unit == "string" && e.unit.trim() !== "", n = typeof e.scaleMin == "number" && Number.isFinite(e.scaleMin) || typeof e.scaleMax == "number" && Number.isFinite(e.scaleMax);
 	return t || n;
 }
-function qi(e, t, n, r) {
+function Ji(e, t, n, r) {
 	if (r) return r;
-	if (n) return Ui(n);
+	if (n) return Wi(n);
 	let i = e?.states[t]?.attributes.friendly_name;
 	return typeof i == "string" && i !== "" ? i : t;
 }
-function Ji(e, t, n, r, i) {
+function Yi(e, t, n, r, i) {
 	if (r !== void 0) return r || void 0;
-	if (n) return ki(n, i);
+	if (n) return Ai(n, i);
 	let a = e?.states[t]?.attributes.unit_of_measurement;
 	return typeof a == "string" && a !== "" ? a : void 0;
 }
-function Yi(e, t, n, r) {
+function Xi(e, t, n, r) {
 	return n ? `group:${n}` : r === "number" && t ? `unit:${t}` : `series:${e}`;
 }
-function Xi(e, t) {
+function Zi(e, t) {
 	let n = t?.length === 1 ? t[0] : void 0;
 	return e.startsWith("climate.") && (n === "current_temperature" || n === "temperature");
 }
-function Zi(e) {
-	return Xi(e.entity, e.attribute);
+function Qi(e) {
+	return Zi(e.entity, e.attribute);
 }
-function Qi(e, t, n, r, i, a) {
-	let o = Li(e.attribute), s = Hi(e.entity, o), c = Wi(n, e.entity, o), l = Gi(n, e.entity, o) && Ki(e) ? "number" : c, u = Ji(n, e.entity, o, e.unit, r), d = e.group ?? e.scaleGroup ?? (Xi(e.entity, o) ? "temperature" : void 0);
+function $i(e, t, n, r, i, a) {
+	let o = Ri(e.attribute), s = Ui(e.entity, o), c = Gi(n, e.entity, o), l = Ki(n, e.entity, o) && qi(e) ? "number" : c, u = Yi(n, e.entity, o, e.unit, r), d = e.group ?? e.scaleGroup ?? (Zi(e.entity, o) ? "temperature" : void 0);
 	return {
 		id: s,
 		entity: e.entity,
 		attribute: o,
 		forced: e.forced ?? !0,
-		label: qi(n, e.entity, o, e.label),
-		color: e.color ?? Mn(t),
+		label: Ji(n, e.entity, o, e.label),
+		color: e.color ?? Nn(t),
 		unit: u,
-		decimals: li(e.decimals),
-		scaleGroupKey: Yi(s, u, d, l),
+		decimals: ui(e.decimals),
+		multiplier: St(e.multiplier),
+		scaleGroupKey: Xi(s, u, d, l),
 		scaleMode: e.scaleMode ?? "auto",
 		scaleMin: e.scaleMin,
 		scaleMax: e.scaleMax,
-		scalePreference: Vi(e.scalePreference),
-		lineMode: Ri(e.lineMode ?? i),
-		lineWidth: zi(e.lineWidth ?? a),
+		scalePreference: Hi(e.scalePreference),
+		lineMode: zi(e.lineMode ?? i),
+		lineWidth: Bi(e.lineWidth ?? a),
 		showPoints: e.showPoints === !0,
-		pointRadius: Bi(e.pointRadius),
+		pointRadius: Vi(e.pointRadius),
 		valueType: l
 	};
 }
-function $i(e, t, n, r, i) {
+function ea(e, t, n, r, i) {
 	let a = n?.states[e];
 	if (!a) {
 		let n = `state:${e}`;
@@ -2946,36 +2962,36 @@ function $i(e, t, n, r, i) {
 			entity: e,
 			forced: !0,
 			label: e,
-			color: Mn(t),
+			color: Nn(t),
 			scaleGroupKey: `series:${n}`,
 			scaleMode: "auto",
 			scalePreference: "auto",
-			lineMode: Ri(r),
-			lineWidth: zi(i),
+			lineMode: zi(r),
+			lineWidth: Bi(i),
 			showPoints: !1,
-			pointRadius: Ni,
+			pointRadius: Pi,
 			valueType: "number"
 		};
 	}
-	let o = Zt(a);
+	let o = Qt(a);
 	if (o) return {
 		id: o.id,
 		entity: e,
 		forced: !0,
 		label: o.label,
-		color: Mn(t),
+		color: Nn(t),
 		unit: o.unit,
-		scaleGroupKey: Yi(o.id, o.unit, void 0, o.valueType),
+		scaleGroupKey: Xi(o.id, o.unit, void 0, o.valueType),
 		scaleMode: "auto",
 		scalePreference: "auto",
-		lineMode: Ri(r),
-		lineWidth: zi(i),
+		lineMode: zi(r),
+		lineWidth: Bi(i),
 		showPoints: !1,
-		pointRadius: Ni,
+		pointRadius: Pi,
 		valueType: o.valueType
 	};
 }
-function ea(e, t) {
+function ta(e, t) {
 	let n = t?.states[e]?.attributes, r = n?.temperature_unit;
 	if (typeof r == "string" && r !== "") return r;
 	let i = n?.unit_of_measurement;
@@ -2983,11 +2999,11 @@ function ea(e, t) {
 	let a = t?.config?.unit_system?.temperature;
 	return typeof a == "string" && a !== "" ? a : void 0;
 }
-function ta(e, t, n) {
+function na(e, t, n) {
 	if (e.attribute || !e.entity.startsWith("climate.") || !n?.states[e.entity]) return [e];
-	let r = ea(e.entity, n), i = e.scaleGroupKey.startsWith("group:") ? e.scaleGroupKey.slice(6) : void 0;
-	return [e, ...Pi.map((a) => {
-		let o = [a], s = Hi(e.entity, o), c = Wi(n, e.entity, o), l = On[a] ?? Mn(t()), u = a === "current_temperature" || a === "temperature" ? r : void 0, d = a === "hvac_action" ? void 0 : i ?? "temperature";
+	let r = ta(e.entity, n), i = e.scaleGroupKey.startsWith("group:") ? e.scaleGroupKey.slice(6) : void 0;
+	return [e, ...Fi.map((a) => {
+		let o = [a], s = Ui(e.entity, o), c = Gi(n, e.entity, o), l = kn[a] ?? Nn(t()), u = a === "current_temperature" || a === "temperature" ? r : void 0, d = a === "hvac_action" ? void 0 : i ?? "temperature";
 		return {
 			id: s,
 			entity: e.entity,
@@ -2996,7 +3012,7 @@ function ta(e, t, n) {
 			label: a,
 			color: l,
 			unit: u,
-			scaleGroupKey: Yi(s, u, d, c),
+			scaleGroupKey: Xi(s, u, d, c),
 			scaleMode: "auto",
 			scalePreference: e.scalePreference,
 			lineMode: e.lineMode,
@@ -3007,31 +3023,31 @@ function ta(e, t, n) {
 		};
 	})];
 }
-function na(e) {
+function ra(e) {
 	return e.find((e) => e.scaleGroupKey === "group:temperature" && e.unit && j(e.unit))?.unit ?? e.find((e) => e.unit && j(e.unit))?.unit;
 }
-function ra(e) {
-	let t = na(e), n = e.some((e) => e.scaleGroupKey === "group:temperature");
+function ia(e) {
+	let t = ra(e), n = e.some((e) => e.scaleGroupKey === "group:temperature");
 	return e.map((e) => {
-		let r = Oi(e.unit), i = Zi(e), a = t && (r || Bn(e.unit, t) || e.unit === void 0 && i) ? t : e.unit, o = e.scaleGroupKey;
+		let r = ki(e.unit), i = Qi(e), a = t && (r || Vn(e.unit, t) || e.unit === void 0 && i) ? t : e.unit, o = e.scaleGroupKey;
 		if (a && o.startsWith("unit:")) {
 			let e = o.slice(5);
-			(r && e === "temperature" || Bn(e, a)) && (o = `unit:${a}`);
+			(r && e === "temperature" || Vn(e, a)) && (o = `unit:${a}`);
 		}
-		return n && e.valueType === "number" && a && j(a) && o.startsWith("unit:") && !Fi(e) && (o = "group:temperature"), a !== e.unit || o !== e.scaleGroupKey ? {
+		return n && e.valueType === "number" && a && j(a) && o.startsWith("unit:") && !Ii(e) && (o = "group:temperature"), a !== e.unit || o !== e.scaleGroupKey ? {
 			...e,
 			unit: a,
 			scaleGroupKey: o
 		} : e;
 	});
 }
-function ia(e) {
-	let { config: t, hass: n } = e, r = e.attributeUnits ?? t?.attributeUnits, i = t?.endDate ?? e.endDate ?? /* @__PURE__ */ new Date(), a = t?.hours ?? e.hours ?? ji, o = t?.startDate ?? e.startDate ?? /* @__PURE__ */ new Date(i.getTime() - a * 36e5), s = t?.lineMode ?? e.lineMode, c = t?.lineWidth ?? e.lineWidth, l;
-	l = t?.series && t.series.length > 0 ? t.series.map((e, t) => Qi(e, t, n, r, s, c)) : (t?.defaultEntities ?? e.entities ?? []).map((e, t) => $i(e, t, n, s, c)).filter((e) => e !== void 0);
+function aa(e) {
+	let { config: t, hass: n } = e, r = e.attributeUnits ?? t?.attributeUnits, i = t?.endDate ?? e.endDate ?? /* @__PURE__ */ new Date(), a = t?.hours ?? e.hours ?? Mi, o = t?.startDate ?? e.startDate ?? /* @__PURE__ */ new Date(i.getTime() - a * 36e5), s = t?.lineMode ?? e.lineMode, c = t?.lineWidth ?? e.lineWidth, l;
+	l = t?.series && t.series.length > 0 ? t.series.map((e, t) => $i(e, t, n, r, s, c)) : (t?.defaultEntities ?? e.entities ?? []).map((e, t) => ea(e, t, n, s, c)).filter((e) => e !== void 0);
 	let u = l.length;
-	return l = l.flatMap((e) => ta(e, () => u++, n)), l = ra(l), {
-		startDate: Ii(o),
-		endDate: Ii(i),
+	return l = l.flatMap((e) => na(e, () => u++, n)), l = ia(l), {
+		startDate: Li(o),
+		endDate: Li(i),
 		showDatePicker: t?.showDatePicker ?? e.showDatePicker ?? !1,
 		showEntityPicker: t?.showEntityPicker ?? e.showEntityPicker ?? !1,
 		showLegend: t?.showLegend ?? e.showLegend ?? !0,
@@ -3051,7 +3067,7 @@ function ia(e) {
 		disableClimateOverlay: t?.disableClimateOverlay ?? !1
 	};
 }
-var aa = {
+var oa = {
 	loading: "ui.common.loading",
 	empty: "ui.components.history_charts.no_history_found",
 	error: "ui.components.history_charts.error",
@@ -3060,7 +3076,7 @@ var aa = {
 	back: "ui.common.back",
 	done: "ui.common.done",
 	search_entity: "ui.components.entity.entity-picker.search"
-}, oa = {
+}, sa = {
 	en: {
 		decimals: "Decimals",
 		select_attributes: "Select attributes",
@@ -3282,14 +3298,14 @@ var aa = {
 	}
 };
 function N(e, t) {
-	let n = aa[t];
+	let n = oa[t];
 	if (n && e?.localize) {
 		let t = e.localize(n);
 		if (t) return t;
 	}
-	return oa[e?.locale?.language?.split("-")[0] ?? e?.language?.split("-")[0] ?? "en"]?.[t] ?? oa.en?.[t] ?? t;
+	return sa[e?.locale?.language?.split("-")[0] ?? e?.language?.split("-")[0] ?? "en"]?.[t] ?? sa.en?.[t] ?? t;
 }
-var sa = o`
+var ca = o`
   :host {
     display: flex;
     flex-direction: column;
@@ -4891,7 +4907,7 @@ var sa = o`
     font-size: 13px;
     text-align: center;
   }
-`, ca = [
+`, la = [
 	"ha-icon",
 	"ha-button",
 	"ha-icon-button",
@@ -4900,36 +4916,36 @@ var sa = o`
 	"ha-input-chip",
 	"ha-assist-chip",
 	"ha-generic-picker"
-], la;
-function ua() {
-	return ca.every((e) => customElements.get(e)) ? Promise.resolve() : (la ??= ya(ca, "Home Assistant UI components").catch((e) => {
-		throw la = void 0, e;
-	}), la);
+], ua;
+function da() {
+	return la.every((e) => customElements.get(e)) ? Promise.resolve() : (ua ??= ba(la, "Home Assistant UI components").catch((e) => {
+		throw ua = void 0, e;
+	}), ua);
 }
-var da;
-function fa() {
-	return customElements.get("ha-date-range-picker") ? Promise.resolve() : (da ??= ya(["ha-date-range-picker"], "ha-date-range-picker").catch((e) => {
-		throw da = void 0, e;
-	}), da);
+var fa;
+function pa() {
+	return customElements.get("ha-date-range-picker") ? Promise.resolve() : (fa ??= ba(["ha-date-range-picker"], "ha-date-range-picker").catch((e) => {
+		throw fa = void 0, e;
+	}), fa);
 }
-var pa, ma = !1, ha = !1;
-function ga() {
-	return ma || customElements.get("ha-target-picker") ? (ma = !0, Promise.resolve(!0)) : (pa ??= _a().finally(() => {
-		ma || (pa = void 0);
-	}), pa);
+var ma, ha = !1, ga = !1;
+function _a() {
+	return ha || customElements.get("ha-target-picker") ? (ha = !0, Promise.resolve(!0)) : (ma ??= va().finally(() => {
+		ha || (ma = void 0);
+	}), ma);
 }
-async function _a() {
+async function va() {
 	try {
-		await _t(["ha-target-picker"]), ma = customElements.get("ha-target-picker") !== void 0, ma || va();
+		await _t(["ha-target-picker"]), ha = customElements.get("ha-target-picker") !== void 0, ha || ya();
 	} catch (e) {
-		va(e);
+		ya(e);
 	}
-	return ma;
+	return ha;
 }
-function va(e) {
-	ha || (ha = !0, e instanceof We ? console.warn(`[ha-better-history] Failed to load ha-target-picker. Missing: ${e.result.missing.join(", ") || "unknown"}. Falling back to entity-only selection.`, e.cause ?? e) : console.warn("[ha-better-history] Failed to load ha-target-picker. Falling back to entity-only selection.", e));
+function ya(e) {
+	ga || (ga = !0, e instanceof We ? console.warn(`[ha-better-history] Failed to load ha-target-picker. Missing: ${e.result.missing.join(", ") || "unknown"}. Falling back to entity-only selection.`, e.cause ?? e) : console.warn("[ha-better-history] Failed to load ha-target-picker. Falling back to entity-only selection.", e));
 }
-async function ya(e, t) {
+async function ba(e, t) {
 	try {
 		await _t(e);
 		let t = e.filter((e) => !customElements.get(e));
@@ -4938,23 +4954,23 @@ async function ya(e, t) {
 		throw e instanceof We ? console.warn(`[ha-better-history] Failed to load ${t}. Missing: ${e.result.missing.join(", ") || "unknown"}.`, e.cause ?? e) : console.warn(`[ha-better-history] Failed to load ${t}.`, e), e;
 	}
 }
-function ba() {
+function xa() {
 	return customElements.get("ha-date-range-picker") !== void 0;
 }
-async function xa() {
+async function Sa() {
 	try {
-		await fa();
+		await pa();
 	} catch {}
 }
-function Sa(e) {
+function Ca(e) {
 	return e.composedPath().some((e) => {
 		let t = e.localName;
 		return t === "ha-icon-button-prev" || t === "ha-icon-button-next";
 	});
 }
-function Ca(e) {
+function wa(e) {
 	let t = (t) => {
-		Sa(t) || e.onOpen?.();
+		Ca(t) || e.onOpen?.();
 	};
 	return C`
     <div
@@ -4977,65 +4993,65 @@ function Ca(e) {
     </div>
   `;
 }
-function wa(e = window.history.state) {
+function Ta(e = window.history.state) {
 	return typeof e == "object" && !!e && ("dialog" in e || "dialogData" in e || "opensDialog" in e);
 }
-var Ta = [
+var Ea = [
 	"entity_id",
 	"label_id",
 	"floor_id",
 	"area_id",
 	"device_id"
-], Ea = [
+], Da = [
 	"label_id",
 	"floor_id",
 	"area_id",
 	"device_id"
-], Da;
-function Oa(e) {
+], Oa;
+function ka(e) {
 	let t = (Array.isArray(e) ? e : e === void 0 ? [] : [e]).filter((e) => typeof e == "string").map((e) => e.trim()).filter(Boolean), n = [...new Set(t)];
 	return n.length > 0 ? n : void 0;
 }
 function P(e) {
 	let t = {};
-	for (let n of Ta) {
-		let r = Oa(e?.[n]);
+	for (let n of Ea) {
+		let r = ka(e?.[n]);
 		r && (t[n] = r);
 	}
 	return t;
 }
-function ka(e) {
-	return Ta.every((t) => Oa(e?.[t]) === void 0);
+function Aa(e) {
+	return Ea.every((t) => ka(e?.[t]) === void 0);
 }
-function Aa(e, t) {
+function ja(e, t) {
 	let n = P(e), r = P(t), i = {};
-	for (let e of Ta) i[e] = [...n[e] ?? [], ...r[e] ?? []];
+	for (let e of Ea) i[e] = [...n[e] ?? [], ...r[e] ?? []];
 	return P(i);
 }
-function ja(e, t, n) {
+function Ma(e, t, n) {
 	let r = P(e);
 	return P({
 		...r,
 		[t]: (r[t] ?? []).filter((e) => e !== n)
 	});
 }
-function Ma(e, t) {
+function Na(e, t) {
 	let n = P(e), r = P(t);
-	return Ta.every((e) => (n[e] ?? []).join("\n") === (r[e] ?? []).join("\n"));
+	return Ea.every((e) => (n[e] ?? []).join("\n") === (r[e] ?? []).join("\n"));
 }
 function F(e) {
 	return P(e).entity_id ?? [];
 }
-function Na(e, t) {
+function Pa(e, t) {
 	let n = P(e), r = P(t);
-	return Ea.some((e) => {
+	return Da.some((e) => {
 		let t = new Set(r[e] ?? []);
 		return (n[e] ?? []).some((e) => !t.has(e));
 	});
 }
-function Pa(e, t) {
-	let n = Ta.map((e) => `${e}:${(t[e] ?? []).join(",")}`).join("|");
-	if (Da?.selectionKey === n && Da.entities === e.entities && Da.devices === e.devices && Da.areas === e.areas) return Da;
+function Fa(e, t) {
+	let n = Ea.map((e) => `${e}:${(t[e] ?? []).join(",")}`).join("|");
+	if (Oa?.selectionKey === n && Oa.entities === e.entities && Oa.devices === e.devices && Oa.areas === e.areas) return Oa;
 	let r = new Set(t.entity_id ?? []), i = new Set(t.label_id ?? []), a = new Set(t.floor_id ?? []), o = new Set(t.area_id ?? []), s = new Set(t.device_id ?? []), c = r.size, l = Object.values(e.areas ?? {}).filter((e) => e !== void 0), u = Object.values(e.devices ?? {}).filter((e) => e !== void 0), d = Object.values(e.entities ?? {}).filter((e) => e !== void 0);
 	for (let e of i) {
 		for (let t of l) (t.labels ?? []).includes(e) && o.add(t.area_id);
@@ -5056,16 +5072,16 @@ function Pa(e, t) {
 		candidates: [...r],
 		explicitCount: c
 	};
-	return Da = f, f;
-}
-function Fa(e, t) {
-	let { candidates: n, explicitCount: r } = Pa(e, P(t));
-	return n.filter((t, n) => n < r || e.states[t] !== void 0);
+	return Oa = f, f;
 }
 function Ia(e, t) {
-	return Fa(e, t).map((t) => e.states[t]).filter((e) => e !== void 0).map(Zt).filter((e) => e !== void 0);
+	let { candidates: n, explicitCount: r } = Fa(e, P(t));
+	return n.filter((t, n) => n < r || e.states[t] !== void 0);
 }
-var La = 8, Ra = 50, za = 20, Ba = [
+function La(e, t) {
+	return Ia(e, t).map((t) => e.states[t]).filter((e) => e !== void 0).map(Qt).filter((e) => e !== void 0);
+}
+var Ra = 8, za = 50, Ba = 20, Va = [
 	{
 		name: "search_labels.entityName",
 		weight: 10
@@ -5091,7 +5107,7 @@ var La = 8, Ra = 50, za = 20, Ba = [
 		weight: 3
 	}
 ];
-function Va(e) {
+function Ha(e) {
 	for (let t of e.composedPath()) {
 		if (!t || typeof t != "object") continue;
 		let e = t.dataset;
@@ -5101,26 +5117,26 @@ function Va(e) {
 		};
 	}
 }
-function Ha(e) {
+function Ua(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function Ua(e) {
+function Wa(e) {
 	return typeof e.attributes.friendly_name == "string" ? e.attributes.friendly_name : e.entity_id;
 }
-function Wa(e) {
+function Ga(e) {
 	return typeof e == "string" && e.trim() !== "" ? e : void 0;
 }
-function Ga(...e) {
-	return e.find((e) => Wa(e) !== void 0);
-}
-function Ka(e) {
-	return e.split(".")[0] ?? e;
+function Ka(...e) {
+	return e.find((e) => Ga(e) !== void 0);
 }
 function qa(e) {
+	return e.split(".")[0] ?? e;
+}
+function Ja(e) {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
-function Ja(e, t) {
-	let n = Ua(t), r = e.entities?.[t.entity_id], i = r?.device_id ? e.devices?.[r.device_id] : void 0, a = r?.area_id ?? i?.area_id, o = a ? e.areas?.[a] : void 0, s = Ga(r?.name_by_user, r?.name, r?.original_name, n) ?? t.entity_id, c = Ga(i?.name_by_user, i?.name), l = Ga(o?.name), u = Ka(t.entity_id);
+function Ya(e, t) {
+	let n = Wa(t), r = e.entities?.[t.entity_id], i = r?.device_id ? e.devices?.[r.device_id] : void 0, a = r?.area_id ?? i?.area_id, o = a ? e.areas?.[a] : void 0, s = Ka(r?.name_by_user, r?.name, r?.original_name, n) ?? t.entity_id, c = Ka(i?.name_by_user, i?.name), l = Ka(o?.name), u = qa(t.entity_id);
 	return {
 		id: t.entity_id,
 		primary: n,
@@ -5136,10 +5152,10 @@ function Ja(e, t) {
 		}
 	};
 }
-function Ya(e, t) {
-	return e ? (t ?? Object.values(e.states).filter((e) => e !== void 0)).map((t) => Ja(e, t)) : [];
-}
 function Xa(e, t) {
+	return e ? (t ?? Object.values(e.states).filter((e) => e !== void 0)).map((t) => Ya(e, t)) : [];
+}
+function Za(e, t) {
 	if (e === t) return 0;
 	if (Math.abs(e.length - t.length) > 2) return 3;
 	let n = Array.from({ length: t.length + 1 }, (e, t) => t), r = Array(t.length + 1);
@@ -5153,15 +5169,15 @@ function Xa(e, t) {
 	}
 	return n[t.length] ?? 3;
 }
-function Za(e) {
+function Qa(e) {
 	return [
 		e.primary,
 		e.secondary,
 		e.id,
 		...Object.values(e.search_labels).filter((e) => typeof e == "string")
-	].filter((e) => typeof e == "string").map(qa);
+	].filter((e) => typeof e == "string").map(Ja);
 }
-function Qa(e, t) {
+function $a(e, t) {
 	let n;
 	for (let r of t) {
 		if (r === e) {
@@ -5169,16 +5185,16 @@ function Qa(e, t) {
 			continue;
 		}
 		let t = r.split(/[\s_.-]+/).filter(Boolean);
-		t.some((t) => t === e) ? n = Math.max(n ?? 0, 110) : t.some((t) => t.startsWith(e)) ? n = Math.max(n ?? 0, 95) : r.includes(e) ? n = Math.max(n ?? 0, 80) : e.length >= 4 && t.some((t) => Xa(e, t) <= 1) && (n = Math.max(n ?? 0, 65));
+		t.some((t) => t === e) ? n = Math.max(n ?? 0, 110) : t.some((t) => t.startsWith(e)) ? n = Math.max(n ?? 0, 95) : r.includes(e) ? n = Math.max(n ?? 0, 80) : e.length >= 4 && t.some((t) => Za(e, t) <= 1) && (n = Math.max(n ?? 0, 65));
 	}
 	return n;
 }
-function $a(e, t, n = za) {
-	let r = qa(t).split(/\s+/).filter(Boolean);
+function eo(e, t, n = Ba) {
+	let r = Ja(t).split(/\s+/).filter(Boolean);
 	return r.length === 0 ? [] : e.map((e) => {
-		let t = Za(e), n = 0;
+		let t = Qa(e), n = 0;
 		for (let e of r) {
-			let r = Qa(e, t);
+			let r = $a(e, t);
 			if (r === void 0) return;
 			n += r;
 		}
@@ -5188,20 +5204,20 @@ function $a(e, t, n = za) {
 		};
 	}).filter((e) => e !== void 0).sort((e, t) => t.score - e.score || e.item.primary.localeCompare(t.item.primary)).slice(0, n).map((e) => e.item);
 }
-var eo = !1;
-async function to() {
-	if (!eo) {
+var to = !1;
+async function no() {
+	if (!to) {
 		try {
-			await ua();
+			await da();
 		} catch {}
-		eo = no();
+		to = ro();
 	}
 }
-function no() {
+function ro() {
 	return customElements.get("ha-generic-picker") !== void 0;
 }
-function ro(e) {
-	let t = e.selectedEntityId && e.hass ? e.hass.states[e.selectedEntityId] : void 0, n = Po(e);
+function io(e) {
+	let t = e.selectedEntityId && e.hass ? e.hass.states[e.selectedEntityId] : void 0, n = Fo(e);
 	return C`
     <div class="entity-picker"
       @picker-opened=${e.onEntityPickerOpened}
@@ -5209,10 +5225,10 @@ function ro(e) {
     >
       <div class="entity-menu" ?open=${e.menuOpen} @click=${(e) => e.stopPropagation()}>
         <div class="entity-menu-top">
-          <span class="entity-menu-title">${t ? Ua(t) : ""}</span>
+          <span class="entity-menu-title">${t ? Wa(t) : ""}</span>
           <button class="entity-menu-close" @click=${e.onCloseMenu}>&#x2715;</button>
         </div>
-        ${Eo(e)}
+        ${Do(e)}
       </div>
       <div
         class="entity-picker-row ${e.targetPickerReady ? "entity-picker-row--native" : ""}"
@@ -5220,51 +5236,51 @@ function ro(e) {
         @drop=${(t) => e.onSourceDrop(void 0, t)}
       >
         ${e.targetPickerReady ? C`
-              ${mo(e)}
-              ${po(e, n)}
+              ${ho(e)}
+              ${mo(e, n)}
             ` : C`
-              ${e.hideEmptyPickerState ? go(e) : ho(e)}
-              ${n.map((t) => bo(t, e))}
+              ${e.hideEmptyPickerState ? _o(e) : go(e)}
+              ${n.map((t) => xo(t, e))}
             `}
       </div>
-      ${e.hideEmptyPickerState && !e.targetPickerReady ? _o(e) : T}
+      ${e.hideEmptyPickerState && !e.targetPickerReady ? vo(e) : T}
       ${e.loading ? C`
             <div class="history-loading-indicator" role="status" aria-label=${N(e.hass, "loading")}>
               <span class="history-loading-spinner"></span>
               <span class="history-loading-text">${N(e.hass, "loading")}</span>
             </div>
           ` : T}
-      ${xo(e)}
-      ${wo(e)}
+      ${So(e)}
+      ${To(e)}
     </div>
   `;
 }
-var io = /* @__PURE__ */ new WeakMap(), ao = Object.freeze({}), oo = [
+var ao = /* @__PURE__ */ new WeakMap(), oo = Object.freeze({}), so = [
 	"entity_id",
 	"device_id",
 	"area_id",
 	"floor_id",
 	"label_id"
-], so = {
+], co = {
 	entity_id: "entity",
 	device_id: "device",
 	area_id: "area",
 	floor_id: "floor",
 	label_id: "label"
 };
-function co(e) {
+function lo(e) {
 	return e.replace(/_/g, " ");
 }
-function lo(e, t, n) {
+function uo(e, t, n) {
 	switch (t) {
 		case "entity_id": {
 			let r = e?.states[n];
 			return {
 				key: t,
 				id: n,
-				label: r ? Ua(r) : n,
+				label: r ? Wa(r) : n,
 				secondary: r ? n : void 0,
-				icon: r ? yo(r) : "mdi:shape-outline"
+				icon: r ? bo(r) : "mdi:shape-outline"
 			};
 		}
 		case "device_id": {
@@ -5272,7 +5288,7 @@ function lo(e, t, n) {
 			return {
 				key: t,
 				id: n,
-				label: Ga(r?.name_by_user, r?.name) ?? n,
+				label: Ka(r?.name_by_user, r?.name) ?? n,
 				icon: "mdi:devices"
 			};
 		}
@@ -5281,7 +5297,7 @@ function lo(e, t, n) {
 			return {
 				key: t,
 				id: n,
-				label: Ga(r?.name) ?? co(n),
+				label: Ka(r?.name) ?? lo(n),
 				icon: "mdi:texture-box"
 			};
 		}
@@ -5290,28 +5306,28 @@ function lo(e, t, n) {
 			return {
 				key: t,
 				id: n,
-				label: Ga(r?.name) ?? co(n),
+				label: Ka(r?.name) ?? lo(n),
 				icon: "mdi:home-floor-1"
 			};
 		}
 		case "label_id": return {
 			key: t,
 			id: n,
-			label: co(n),
+			label: lo(n),
 			icon: "mdi:label-outline"
 		};
 	}
 }
-function uo(e) {
+function fo(e) {
 	let t = P(e.targetSelection);
-	return oo.flatMap((n) => (t[n] ?? []).map((t) => lo(e.hass, n, t)));
+	return so.flatMap((n) => (t[n] ?? []).map((t) => uo(e.hass, n, t)));
 }
-function fo(e, t) {
+function po(e, t) {
 	let n = !!(t.disableTargetPickerWhileLoading && t.loading);
 	return C`
     <div
       class="source-chip target-chip ${e.key === "entity_id" ? "entity-source-chip" : "group-target-chip"}"
-      data-target-type=${so[e.key]}
+      data-target-type=${co[e.key]}
       data-target-id=${e.id}
       title=${e.secondary ?? e.label}
     >
@@ -5321,20 +5337,20 @@ function fo(e, t) {
         class="source-chip-remove"
         ?disabled=${n}
         @click=${(n) => {
-		n.preventDefault(), n.stopPropagation(), t.onTargetSelectionChanged?.(ja(t.targetSelection, e.key, e.id));
+		n.preventDefault(), n.stopPropagation(), t.onTargetSelectionChanged?.(Ma(t.targetSelection, e.key, e.id));
 	}}
       >&#x2715;</button>
     </div>
   `;
 }
-function po(e, t) {
-	let n = uo(e);
+function mo(e, t) {
+	let n = fo(e);
 	if (n.length === 0 && t.length === 0) return T;
 	let r = (t) => {
-		let n = Va(t);
+		let n = Ha(t);
 		n && e.explicitTargetEntityIds?.includes(n.entityId) && e.onEntityActionsOpen?.(n.entityId, n.host, t) && (t.preventDefault(), t.stopPropagation());
 	}, i = (e) => {
-		let t = e.currentTarget && io.get(e.currentTarget);
+		let t = e.currentTarget && ao.get(e.currentTarget);
 		t?.timer !== void 0 && clearTimeout(t.timer);
 	};
 	return C`
@@ -5343,7 +5359,7 @@ function po(e, t) {
       @contextmenu=${r}
       @pointerdown=${(t) => {
 		if (i(t), t.button !== 0 || t.pointerType === "mouse") return;
-		let n = Va(t), r = t.currentTarget;
+		let n = Ha(t), r = t.currentTarget;
 		if (!r || !n || !e.explicitTargetEntityIds?.includes(n.entityId)) return;
 		let a = {
 			x: t.clientX,
@@ -5355,10 +5371,10 @@ function po(e, t) {
 			a.timer = void 0, n.host.isConnected && (a.suppressClick = e.onEntityActionsOpen?.(n.entityId, n.host, t) === !0, setTimeout(() => {
 				a.suppressClick = !1;
 			}, 1e3));
-		}, 560), io.set(r, a);
+		}, 560), ao.set(r, a);
 	}}
       @pointermove=${(e) => {
-		let t = e.currentTarget && io.get(e.currentTarget);
+		let t = e.currentTarget && ao.get(e.currentTarget);
 		t && (Math.abs(e.clientX - t.x) > 8 || Math.abs(e.clientY - t.y) > 8) && i(e);
 	}}
       @pointerup=${i}
@@ -5367,31 +5383,31 @@ function po(e, t) {
       @click=${{
 		capture: !0,
 		handleEvent(e) {
-			let t = e.currentTarget && io.get(e.currentTarget);
+			let t = e.currentTarget && ao.get(e.currentTarget);
 			t?.suppressClick && (t.suppressClick = !1, e.preventDefault(), e.stopPropagation());
 		}
 	}}
     >
-      ${n.map((t) => fo(t, e))}
-      ${t.map((t) => bo(t, e))}
+      ${n.map((t) => po(t, e))}
+      ${t.map((t) => xo(t, e))}
     </div>
   `;
 }
-function mo(e) {
+function ho(e) {
 	return C`
     <ha-target-picker
       class="target-picker"
       .hass=${e.hass}
-      .value=${ao}
+      .value=${oo}
       .disabled=${!!(e.disableTargetPickerWhileLoading && e.loading)}
       @value-changed=${(t) => {
-		let n = t.detail?.value, r = Aa(e.targetSelection, n);
-		Ma(r, e.targetSelection) || e.onTargetSelectionChanged?.(r);
+		let n = t.detail?.value, r = ja(e.targetSelection, n);
+		Na(r, e.targetSelection) || e.onTargetSelectionChanged?.(r);
 	}}
     ></ha-target-picker>
   `;
 }
-function ho(e) {
+function go(e) {
 	return C`
     <ha-generic-picker
       class="entity-trigger"
@@ -5401,7 +5417,7 @@ function ho(e) {
       .getItems=${e.getItems}
       .emptyLabel=${""}
       .searchLabel=${N(e.hass, "search_entity")}
-      .searchKeys=${Ba}
+      .searchKeys=${Va}
       @value-changed=${(t) => {
 		let n = t.detail.value;
 		n && e.onEntitySelected(n);
@@ -5409,7 +5425,7 @@ function ho(e) {
     ></ha-generic-picker>
   `;
 }
-function go(e) {
+function _o(e) {
 	let t = N(e.hass, "add_target");
 	return C`
     <ha-button
@@ -5423,8 +5439,8 @@ function go(e) {
     </ha-button>
   `;
 }
-function _o(e) {
-	let t = N(e.hass, "search_entity"), n = e.entitySearch ?? "", r = n.trim() ? e.getAdditionalItems(n).filter(vo) : [];
+function vo(e) {
+	let t = N(e.hass, "search_entity"), n = e.entitySearch ?? "", r = n.trim() ? e.getAdditionalItems(n).filter(yo) : [];
 	return C`
     <div class="entity-select-menu" ?open=${e.entityPickerOpen} @click=${(e) => e.stopPropagation()}>
       <input
@@ -5455,10 +5471,10 @@ function _o(e) {
     </div>
   `;
 }
-function vo(e) {
-	return Ha(e) && typeof e.id == "string" && typeof e.primary == "string";
-}
 function yo(e) {
+	return Ua(e) && typeof e.id == "string" && typeof e.primary == "string";
+}
+function bo(e) {
 	let t = e.attributes.icon;
 	return typeof t == "string" && t ? t : {
 		climate: "mdi:thermostat",
@@ -5484,8 +5500,8 @@ function yo(e) {
 		timer: "mdi:timer"
 	}[e.entity_id.split(".")[0]] ?? "mdi:bookmark";
 }
-function bo(e, t) {
-	let n = Mo(e.id, t), r = Ao(e.id, t), i = e.kind === "entity_state", a = t.hass?.states[e.entityId], o = i ? "entity-source-chip" : "attr-source-chip", s = t.draggingSourceId === e.id, c = (e.kind === "entity_attribute" || e.kind === "entity_state") && r && !n, l, u, d = () => {
+function xo(e, t) {
+	let n = No(e.id, t), r = jo(e.id, t), i = e.kind === "entity_state", a = t.hass?.states[e.entityId], o = i ? "entity-source-chip" : "attr-source-chip", s = t.draggingSourceId === e.id, c = (e.kind === "entity_attribute" || e.kind === "entity_state") && r && !n, l, u, d = () => {
 		l !== void 0 && (clearTimeout(l), l = void 0), u = void 0;
 	}, f = (n) => {
 		c && (n.preventDefault(), n.stopPropagation(), t.onSourceSettingsOpen(e, n));
@@ -5523,7 +5539,7 @@ function bo(e, t) {
       @drop=${(n) => t.onSourceDrop(e.id, n)}
     >
       <span class="source-chip-icon">
-        ${i && a ? C`<ha-icon .icon=${yo(a)}></ha-icon>` : C`<ha-icon .icon=${To(e.valueType)}></ha-icon>`}
+        ${i && a ? C`<ha-icon .icon=${bo(a)}></ha-icon>` : C`<ha-icon .icon=${Eo(e.valueType)}></ha-icon>`}
       </span>
       <span class="source-chip-label">${e.label}</span>
       ${n ? T : C`<button
@@ -5535,7 +5551,7 @@ function bo(e, t) {
     </div>
   `;
 }
-function xo(e) {
+function So(e) {
 	return e.sourceSettingsSourceId ? C`
     <div
       class="source-settings-popover"
@@ -5546,7 +5562,7 @@ function xo(e) {
 		t.stopPropagation(), t.key === "Escape" && e.onSourceSettingsClose();
 	}}
     >
-      ${e.sourceSettingsNumeric ? So(e, e.sourceSettingsDecimals, (t) => e.onSourceSettingsDecimalsChanged?.(t)) : T}
+      ${e.sourceSettingsNumeric ? Co(e, e.sourceSettingsDecimals, (t) => e.onSourceSettingsDecimalsChanged?.(t)) : T}
       <label class="source-settings-field">
         <span>${N(e.hass, "attribute_unit")}</span>
         <input
@@ -5571,7 +5587,7 @@ function xo(e) {
     </div>
   ` : T;
 }
-function So(e, t, n) {
+function Co(e, t, n) {
 	return C`
     <label class="source-settings-field">
       <span>${N(e.hass, "decimals")}</span>
@@ -5591,7 +5607,7 @@ function So(e, t, n) {
     </label>
   `;
 }
-function Co(e, t, n, r, i) {
+function wo(e, t, n, r, i) {
 	return C`
     <label class="source-settings-field">
       <span>${N(e.hass, t)}</span>
@@ -5604,7 +5620,7 @@ function Co(e, t, n, r, i) {
     </label>
   `;
 }
-function wo(e) {
+function To(e) {
 	let t = e.entityActionsEntityId;
 	return t ? C`
     <div
@@ -5617,10 +5633,10 @@ function wo(e) {
 		t.stopPropagation(), t.key === "Escape" && e.onEntityActionsClose?.();
 	}}
     >
-      ${e.hass?.states[t] && Zt(e.hass.states[t])?.valueType === "number" && e.onEntityDecimalsChanged ? C`
-            ${So(e, e.entityActionsDecimals, (n) => e.onEntityDecimalsChanged?.(t, n))}
-            ${Co(e, "attribute_unit", e.entityActionsUnit, "attribute_unit_placeholder", (n) => e.onEntityUnitChanged?.(t, n))}
-            ${Co(e, "group", e.entityActionsGroup, "group_placeholder", (n) => e.onEntityGroupChanged?.(t, n))}
+      ${e.hass?.states[t] && Qt(e.hass.states[t])?.valueType === "number" && e.onEntityDecimalsChanged ? C`
+            ${Co(e, e.entityActionsDecimals, (n) => e.onEntityDecimalsChanged?.(t, n))}
+            ${wo(e, "attribute_unit", e.entityActionsUnit, "attribute_unit_placeholder", (n) => e.onEntityUnitChanged?.(t, n))}
+            ${wo(e, "group", e.entityActionsGroup, "group_placeholder", (n) => e.onEntityGroupChanged?.(t, n))}
           ` : T}
       <button
         class="entity-actions-item"
@@ -5633,7 +5649,7 @@ function wo(e) {
     </div>
   ` : T;
 }
-function To(e) {
+function Eo(e) {
 	switch (e) {
 		case "number": return "mdi:chart-line";
 		case "string": return "mdi:text";
@@ -5641,26 +5657,26 @@ function To(e) {
 		default: return "mdi:code-tags";
 	}
 }
-function Eo(e) {
+function Do(e) {
 	let t = e.selectedEntityId && e.hass ? e.hass.states[e.selectedEntityId] : void 0, n = e.path, r = t ? (() => {
 		if (n.length === 0) return t.attributes;
 		let e = t.attributes;
 		for (let t of n) {
-			if (!Ha(e)) return;
+			if (!Ua(e)) return;
 			e = e[t];
 		}
 		return e;
 	})() : void 0;
 	return C`
     <div class="entity-browser">
-      ${Do(t, e)}
+      ${Oo(t, e)}
       <div class="entity-browser-list">
-        ${t ? Oo(t, n, Ha(r) ? r : {}, e) : C`<div class="entity-browser-empty">${N(e.hass, "no_entity_selected")}</div>`}
+        ${t ? ko(t, n, Ua(r) ? r : {}, e) : C`<div class="entity-browser-empty">${N(e.hass, "no_entity_selected")}</div>`}
       </div>
     </div>
   `;
 }
-function Do(e, t) {
+function Oo(e, t) {
 	return !e || t.path.length === 0 ? C`` : C`
     <div class="entity-breadcrumb">
       ${t.path.map((e, n) => C`
@@ -5670,8 +5686,8 @@ function Do(e, t) {
     </div>
   `;
 }
-function Oo(e, t, n, r) {
-	let i = Object.entries(n).sort(([e], [t]) => e.localeCompare(t)), a = i.some(([n, r]) => Ha(r) ? !0 : Xt(r) !== void 0 && !!Qt(e, [...t, n]));
+function ko(e, t, n, r) {
+	let i = Object.entries(n).sort(([e], [t]) => e.localeCompare(t)), a = i.some(([n, r]) => Ua(r) ? !0 : Zt(r) !== void 0 && !!$t(e, [...t, n]));
 	return C`
     <div class="entity-browser-entries">
       ${t.length > 0 ? C`
@@ -5679,17 +5695,17 @@ function Oo(e, t, n, r) {
               &#x2190; ${N(r.hass, "back")}
             </div>
           ` : C`
-            ${Lo(e, r)}
+            ${Ro(e, r)}
             ${a ? C`
                   <div class="entity-browser-section-title">${N(r.hass, "attributes")}</div>
-                  ${ko(r)}
+                  ${Ao(r)}
                 ` : T}
           `}
-      ${t.length === 0 && r.attributeSearch.trim() ? Bo(e, r) : i.map(([n, i]) => Ro(e, n, i, t, r))}
+      ${t.length === 0 && r.attributeSearch.trim() ? Vo(e, r) : i.map(([n, i]) => zo(e, n, i, t, r))}
     </div>
   `;
 }
-function ko(e) {
+function Ao(e) {
 	let t = N(e.hass, "search_attributes");
 	return C`
     <div class="entity-browser-search">
@@ -5706,16 +5722,16 @@ function ko(e) {
     </div>
   `;
 }
-function Ao(e, t) {
+function jo(e, t) {
 	return t.selectedSources.some((t) => t.id === e);
 }
-function jo(e, t) {
+function Mo(e, t) {
 	return (t.resolved?.series ?? []).some((t) => t.id === e);
 }
-function Mo(e, t) {
+function No(e, t) {
 	return (t.resolved?.series ?? []).some((t) => t.id === e && t.forced !== !1);
 }
-function No(e) {
+function Po(e) {
 	return {
 		id: e.id,
 		kind: e.attribute ? "entity_attribute" : "entity_state",
@@ -5727,23 +5743,23 @@ function No(e) {
 		scalePreference: e.scalePreference
 	};
 }
-function Po(e) {
-	let t = [...(e.resolved?.series ?? []).filter((e) => e.forced === !1).map(No), ...e.selectedSources.filter((e) => e.kind === "entity_attribute")], n = /* @__PURE__ */ new Set();
+function Fo(e) {
+	let t = [...(e.resolved?.series ?? []).filter((e) => e.forced === !1).map(Po), ...e.selectedSources.filter((e) => e.kind === "entity_attribute")], n = /* @__PURE__ */ new Set();
 	return t.filter((e) => !n.has(e.id) && (n.add(e.id), !0));
 }
-function Fo(e, t) {
+function Io(e, t) {
 	if (t.targetEntityIds?.includes(e)) return !0;
 	let n = t.selectedSources.some((t) => t.entityId === e), r = (t.resolved?.series ?? []).some((t) => t.entity === e);
 	return n || r;
 }
-function Io(e, t) {
+function Lo(e, t) {
 	if (!e.entity_id.startsWith("climate.")) return !1;
 	let n = t.selectedSources.some((t) => t.entityId.startsWith("climate.") && t.entityId !== e.entity_id), r = (t.resolved?.series ?? []).some((t) => t.entity.startsWith("climate.") && t.entity !== e.entity_id);
 	return n || r;
 }
-function Lo(e, t) {
-	let n = Zt(e);
-	return n ? Io(e, t) ? C`
+function Ro(e, t) {
+	let n = Qt(e);
+	return n ? Lo(e, t) ? C`
       <div class="entity-browser-entity entity-browser-entity--disabled">
         <span class="entity-browser-entry-label">${e.entity_id}</span>
       </div>
@@ -5755,11 +5771,11 @@ function Lo(e, t) {
       <div class="entity-browser-entity entity-browser-entity--present entity-browser-entity--forced">
         <span class="entity-browser-entry-label">${e.entity_id}</span>
       </div>
-    ` : Ao(n.id, t) ? C`
+    ` : jo(n.id, t) ? C`
       <div class="entity-browser-entity entity-browser-entity--present entity-browser-entity--removable" @click=${() => t.onSourceRemoved(n.id)}>
         <span class="entity-browser-entry-label">${e.entity_id}</span>
       </div>
-    ` : jo(n.id, t) ? Mo(n.id, t) ? C`
+    ` : Mo(n.id, t) ? No(n.id, t) ? C`
       <div class="entity-browser-entity entity-browser-entity--present entity-browser-entity--forced">
         <span class="entity-browser-entry-label">${e.entity_id}</span>
       </div>
@@ -5767,7 +5783,7 @@ function Lo(e, t) {
         <div class="entity-browser-entity entity-browser-entity--present entity-browser-entity--removable" @click=${() => t.onSourceRemoved(n.id)}>
           <span class="entity-browser-entry-label">${e.entity_id}</span>
         </div>
-      ` : Fo(e.entity_id, t) ? C`
+      ` : Io(e.entity_id, t) ? C`
       <div class="entity-browser-entity entity-browser-entity--disabled">
         <span class="entity-browser-entry-label">${e.entity_id}</span>
       </div>
@@ -5777,24 +5793,24 @@ function Lo(e, t) {
     </div>
   ` : T;
 }
-function Ro(e, t, n, r, i) {
-	if (Ha(n)) return C`
+function zo(e, t, n, r, i) {
+	if (Ua(n)) return C`
       <div class="entity-browser-entry" @click=${() => i.onBreadcrumbClick([...r, t])}>
         <span class="entity-browser-entry-label">${t}</span>
         <span class="entity-browser-entry-arrow">&#x203A;</span>
       </div>
     `;
-	let a = Xt(n), o = [...r, t];
+	let a = Zt(n), o = [...r, t];
 	if (!a) return T;
-	let s = Qt(e, o);
-	return s ? zo({
+	let s = $t(e, o);
+	return s ? Bo({
 		label: t,
 		source: s,
 		type: a,
 		opts: i
 	}) : T;
 }
-function zo(e) {
+function Bo(e) {
 	let { label: t, source: n, type: r, opts: i, secondary: a } = e, o = C`
     <span class="entity-browser-entry-text">
       <span class="entity-browser-entry-label">${t}</span>
@@ -5802,11 +5818,11 @@ function zo(e) {
     </span>
     <span class="entity-browser-entry-type">${r}</span>
   `;
-	return Ao(n.id, i) ? C`
+	return jo(n.id, i) ? C`
       <div class="entity-browser-entry entity-browser-entry--present entity-browser-entry--removable" @click=${() => i.onSourceRemoved(n.id)}>
         ${o}
       </div>
-    ` : jo(n.id, i) ? Mo(n.id, i) ? C`
+    ` : Mo(n.id, i) ? No(n.id, i) ? C`
       <div class="entity-browser-entry entity-browser-entry--present entity-browser-entry--forced">
         ${o}
       </div>
@@ -5820,11 +5836,11 @@ function zo(e) {
     </div>
   `;
 }
-function Bo(e, t) {
-	let n = Vo(e, e.attributes, t.attributeSearch), r = n.slice(0, Ra);
+function Vo(e, t) {
+	let n = Ho(e, e.attributes, t.attributeSearch), r = n.slice(0, za);
 	return r.length === 0 ? C`<div class="entity-browser-search-empty">${N(t.hass, "no_matching_attributes")}</div>` : C`
     <div class="entity-browser-search-results">
-      ${r.map((e) => zo({
+      ${r.map((e) => Bo({
 		label: e.key,
 		source: e.source,
 		type: e.valueType,
@@ -5835,18 +5851,18 @@ function Bo(e, t) {
     </div>
   `;
 }
-function Vo(e, t, n) {
+function Ho(e, t, n) {
 	let r = n.trim().toLocaleLowerCase();
 	if (!r) return [];
 	let i = [], a = (t, n, o) => {
-		if (!(o > La)) for (let [s, c] of Object.entries(t)) {
+		if (!(o > Ra)) for (let [s, c] of Object.entries(t)) {
 			let t = [...n, s];
-			if (Ha(c)) {
+			if (Ua(c)) {
 				a(c, t, o + 1);
 				continue;
 			}
-			let l = Xt(c), u = l ? Qt(e, t) : void 0;
-			l && u && Ho(t, c).includes(r) && i.push({
+			let l = Zt(c), u = l ? $t(e, t) : void 0;
+			l && u && Uo(t, c).includes(r) && i.push({
 				key: s,
 				dottedPath: t.join("."),
 				valueType: l,
@@ -5855,11 +5871,11 @@ function Vo(e, t, n) {
 		}
 	};
 	return a(t, [], 0), i.sort((e, t) => {
-		let n = Uo(e, r), i = Uo(t, r);
+		let n = Wo(e, r), i = Wo(t, r);
 		return n === i ? e.dottedPath.length === t.dottedPath.length ? e.dottedPath.localeCompare(t.dottedPath) : e.dottedPath.length - t.dottedPath.length : n - i;
 	});
 }
-function Ho(e, t) {
+function Uo(e, t) {
 	let n = typeof t == "string" || typeof t == "number" || typeof t == "boolean" ? String(t) : "";
 	return [
 		...e,
@@ -5867,24 +5883,24 @@ function Ho(e, t) {
 		n
 	].join(" ").toLocaleLowerCase();
 }
-function Uo(e, t) {
+function Wo(e, t) {
 	let n = e.key.toLocaleLowerCase(), r = e.dottedPath.toLocaleLowerCase();
 	return n.startsWith(t) ? 0 : r.startsWith(t) ? 1 : n.includes(t) ? 2 : r.includes(t) ? 3 : 4;
 }
-function Wo(e) {
+function Go(e) {
 	return Array.isArray(e) ? e.join(".") : e;
 }
-function Go(e) {
-	let t = Wo(e.attribute);
+function Ko(e) {
+	let t = Go(e.attribute);
 	return t ? `attr:${e.entity}:${t}` : `state:${e.entity}`;
 }
-function Ko(e) {
+function qo(e) {
 	return {
 		...e,
 		...Array.isArray(e.attribute) ? { attribute: [...e.attribute] } : {}
 	};
 }
-function qo(e) {
+function Jo(e) {
 	let t = e.scalePreference === "primary" || e.scalePreference === "secondary" ? e.scalePreference : void 0, n = e.group ?? e.scaleGroup;
 	return {
 		entity: e.entityId,
@@ -5892,44 +5908,45 @@ function qo(e) {
 		forced: !0,
 		label: e.label,
 		...e.unit === void 0 ? {} : { unit: e.unit },
-		...li(e.decimals) === void 0 ? {} : { decimals: e.decimals },
+		...ui(e.decimals) === void 0 ? {} : { decimals: e.decimals },
+		...St(e.multiplier) === void 0 ? {} : { multiplier: e.multiplier },
 		...n === void 0 ? {} : { group: n },
 		...t ? { scalePreference: t } : {}
 	};
 }
-function Jo(e) {
-	let t = e.config?.series?.length ? e.config.series.map(Ko) : (e.config?.defaultEntities?.length ? e.config.defaultEntities : e.entities ?? []).map((e) => ({
+function Yo(e) {
+	let t = e.config?.series?.length ? e.config.series.map(qo) : (e.config?.defaultEntities?.length ? e.config.defaultEntities : e.entities ?? []).map((e) => ({
 		entity: e,
 		forced: !0
 	})), n = new Set(e.removedConfigSourceIds), r = [
-		...t.filter((e) => !n.has(Go(e))),
-		...e.targetSources.map(qo),
-		...e.selectedSources.map(qo),
-		...e.pendingSources.map(qo)
+		...t.filter((e) => !n.has(Ko(e))),
+		...e.targetSources.map(Jo),
+		...e.selectedSources.map(Jo),
+		...e.pendingSources.map(Jo)
 	], i = /* @__PURE__ */ new Set(), a = [];
 	for (let t of r) {
-		let n = Go(t);
+		let n = Ko(t);
 		if (i.has(n)) continue;
 		i.add(n);
-		let r = Ko(t), o = e.scalePreferences[n], s = o === "primary" || o === "secondary" ? o : r.scalePreference;
+		let r = qo(t), o = e.scalePreferences[n], s = o === "primary" || o === "secondary" ? o : r.scalePreference;
 		s === "primary" || s === "secondary" ? r.scalePreference = s : delete r.scalePreference, a.push(r);
 	}
 	return a;
 }
-function Yo(e, t) {
+function Xo(e, t) {
 	let n = e.start.getTime(), r = Math.min(e.end.getTime(), t);
 	return Number.isFinite(n) && Number.isFinite(r) && r > n ? {
 		start: new Date(n),
 		end: new Date(r)
 	} : void 0;
 }
-function Xo(e) {
+function Zo(e) {
 	let t = typeof e.hours == "number" && Number.isFinite(e.hours) && e.hours > 0 ? e.hours : 24;
 	if (e.rollingRelativeRange && !e.viewRangeZoomed) return {
 		mode: "relative",
 		hours: t
 	};
-	let n = e.now ?? Date.now(), r = Yo(e.viewRange, n) ?? Yo(e.loadedRange, n) ?? {
+	let n = e.now ?? Date.now(), r = Xo(e.viewRange, n) ?? Xo(e.loadedRange, n) ?? {
 		start: /* @__PURE__ */ new Date(n - 864e5),
 		end: new Date(n)
 	};
@@ -5939,14 +5956,14 @@ function Xo(e) {
 		endDate: r.end
 	};
 }
-function Zo(e) {
+function Qo(e) {
 	return e === "stair" || e === "line" || e === "column" ? e : void 0;
 }
-function Qo(e) {
+function $o(e) {
 	return {
-		series: Jo(e),
-		range: Xo(e),
-		lineMode: Zo(e.runtimeLineMode) ?? Zo(e.config?.lineMode) ?? Zo(e.lineMode) ?? "stair",
+		series: Yo(e),
+		range: Zo(e),
+		lineMode: Qo(e.runtimeLineMode) ?? Qo(e.config?.lineMode) ?? Qo(e.lineMode) ?? "stair",
 		importedData: e.importedData
 	};
 }
@@ -5956,42 +5973,42 @@ function I(e, t, n, r) {
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
-var $o = 60, es = 1e3, ts = 24, ns = 28, rs = 720, is = 1e3, as = 18, os = 44, ss = 12, cs = 14, ls = .0025, us = .012, ds = 48, fs = .5, ps = 2, ms = 6, hs = 10, gs = 24, _s = 5, vs = .1, ys = 10, bs = 1.15, xs = 48, Ss = .34, Cs = .72, ws = 720, Ts = 2, Es = 46, Ds = 22, Os = [
+var es = 60, ts = 1e3, ns = 24, rs = 28, is = 720, as = 1e3, os = 18, ss = 44, cs = 12, ls = 14, us = .0025, ds = .012, fs = 48, ps = .5, ms = 2, hs = 6, gs = 10, _s = 24, vs = 5, ys = .1, bs = 10, xs = 1.15, Ss = 48, Cs = .34, ws = .72, Ts = 720, Es = 2, Ds = 46, Os = 22, ks = [
 	"current_temperature",
 	"temperature",
 	"hvac_action"
-], ks = /* @__PURE__ */ new Set(["current_temperature", "temperature"]), As = 5, js = "haBetterHistory", Ms = 50;
-function Ns(e) {
+], As = /* @__PURE__ */ new Set(["current_temperature", "temperature"]), js = 5, Ms = "haBetterHistory", Ns = 50;
+function Ps(e) {
 	let t = 0;
 	for (let n of e) t += n >= "0" && n <= "9" ? 6.2 : n === "." || n === "," ? 3.2 : n === "-" ? 4 : 6.2;
 	return Math.ceil(t);
 }
-function Ps(e, t = 0) {
-	let n = Math.max(0, ...e.map((e) => Ns(e.value))), r = t > 0 ? t * 10 : 0, i = Math.max(n, r);
-	return i > 0 ? i + As : 0;
-}
-function Fs(e) {
-	return Vn(e);
+function Fs(e, t = 0) {
+	let n = Math.max(0, ...e.map((e) => Ps(e.value))), r = t > 0 ? t * 10 : 0, i = Math.max(n, r);
+	return i > 0 ? i + js : 0;
 }
 function Is(e) {
+	return Hn(e);
+}
+function Ls(e) {
 	let t = e?.trim();
 	if (!t || !/^\d+$/.test(t)) return;
 	let n = Number(t);
 	return Number.isSafeInteger(n) && n > 0 ? n : void 0;
 }
-function Ls(e) {
+function Rs(e) {
 	return e.group ?? e.scaleGroup;
 }
-function Rs(e) {
+function zs(e) {
 	return e.id.startsWith("attr:climate.") && (e.id.endsWith(":current_temperature") || e.id.endsWith(":temperature"));
 }
-function zs(e) {
+function Bs(e) {
 	return e.find((e) => e.scaleGroupKey === "group:temperature" && e.unit && j(e.unit))?.unit ?? e.find((e) => e.unit && j(e.unit))?.unit;
 }
-function Bs(e) {
-	let t = zs(e);
+function Vs(e) {
+	let t = Bs(e);
 	return t ? e.map((e) => {
-		let n = Bn(e.unit, t) || e.unit === void 0 && Rs(e) ? t : e.unit;
+		let n = Vn(e.unit, t) || e.unit === void 0 && zs(e) ? t : e.unit;
 		return n === e.unit ? e : {
 			...e,
 			unit: n
@@ -6000,7 +6017,7 @@ function Bs(e) {
 }
 var L = class extends E {
 	constructor(...e) {
-		super(...e), this._targetSettings = {}, this.hours = 24, this.showDatePicker = !1, this.showEntityPicker = !1, this.showImportButton = !1, this.showExportButton = !0, this.showTimeRangeSelector = !0, this.showLineModeButtons = !0, this.showLegend = !0, this.showTooltip = !0, this.showGrid = !0, this.showScale = !0, this.autoScaleSplit = !0, this.showControls = !0, this.debugPerformance = !1, this.toolsOpen = !1, this._hiddenSeriesIds = [], this._liveNow = Date.now(), this._datePickerReady = !1, this._entityComponentsReady = !1, this._targetPickerReady = !1, this._targetPickerLoadComplete = !1, this._attributeMenuOpen = !1, this._attributeSearch = "", this._path = [], this._selectedSources = [], this._selectedTargets = {}, this._removedConfigSourceIds = [], this._scalePreferences = {}, this._customEntityIds = [], this._entityPickerOpen = !1, this._datePickerOpen = !1, this._pendingAddedSources = [], this._data = new En(this), this._tooltip = new Ti(this), this._browserHistoryInstanceId = `hbh-${Math.random().toString(36).slice(2)}`, this._prevClipX = /* @__PURE__ */ new Map(), this._prevStartTime = 0, this._prevEndTime = 0, this._prevContainerWidth = 0, this._wasLoading = !1, this._suppressLineAnimation = !1, this._suppressLiveRangeAnimation = !1, this._dragDropCommitted = !1, this._lastPickerOverlayOpen = !1, this._lastPointerDownInside = !1, this._syncingBrowserHistory = !1, this._datePickerHistoryClosing = !1, this._selectingEntityForAttributeMenu = !1, this._importedSeriesMeta = /* @__PURE__ */ new Map(), this._importedSources = [], this._importedDataActive = !1, this._containerWidth = 0, this._chartSurfaceHeight = 0, this._chartSurfaceConstrained = !1, this._surfaceHeaderContentHeight = 0, this._lastContentHeight = 0, this._graphTouchPointers = /* @__PURE__ */ new Map(), this._handleBrowserPopState = (e) => {
+		super(...e), this._targetSettings = {}, this.hours = 24, this.showDatePicker = !1, this.showEntityPicker = !1, this.showImportButton = !1, this.showExportButton = !0, this.showTimeRangeSelector = !0, this.showLineModeButtons = !0, this.showLegend = !0, this.showTooltip = !0, this.showGrid = !0, this.showScale = !0, this.autoScaleSplit = !0, this.showControls = !0, this.debugPerformance = !1, this.toolsOpen = !1, this._hiddenSeriesIds = [], this._liveNow = Date.now(), this._datePickerReady = !1, this._entityComponentsReady = !1, this._targetPickerReady = !1, this._targetPickerLoadComplete = !1, this._attributeMenuOpen = !1, this._attributeSearch = "", this._path = [], this._selectedSources = [], this._selectedTargets = {}, this._removedConfigSourceIds = [], this._scalePreferences = {}, this._customEntityIds = [], this._entityPickerOpen = !1, this._datePickerOpen = !1, this._pendingAddedSources = [], this._data = new Dn(this), this._tooltip = new Ei(this), this._browserHistoryInstanceId = `hbh-${Math.random().toString(36).slice(2)}`, this._prevClipX = /* @__PURE__ */ new Map(), this._prevStartTime = 0, this._prevEndTime = 0, this._prevContainerWidth = 0, this._wasLoading = !1, this._suppressLineAnimation = !1, this._suppressLiveRangeAnimation = !1, this._dragDropCommitted = !1, this._lastPickerOverlayOpen = !1, this._lastPointerDownInside = !1, this._syncingBrowserHistory = !1, this._datePickerHistoryClosing = !1, this._selectingEntityForAttributeMenu = !1, this._importedSeriesMeta = /* @__PURE__ */ new Map(), this._importedSources = [], this._importedDataActive = !1, this._containerWidth = 0, this._chartSurfaceHeight = 0, this._chartSurfaceConstrained = !1, this._surfaceHeaderContentHeight = 0, this._lastContentHeight = 0, this._graphTouchPointers = /* @__PURE__ */ new Map(), this._handleBrowserPopState = (e) => {
 			let t = this._browserHistoryEntry(e.state);
 			this._datePickerHistoryClosing = !1, this._syncingBrowserHistory = !0;
 			try {
@@ -6012,10 +6029,10 @@ var L = class extends E {
 			} finally {
 				this._syncingBrowserHistory = !1;
 			}
-		}, this._lastFetchKey = "", this._lastFetchSources = [], this._lastHassResolveTime = 0, this._getEntityPickerItems = () => Ya(this.hass), this._getAdditionalEntityPickerItems = (e) => {
+		}, this._lastFetchKey = "", this._lastFetchSources = [], this._lastHassResolveTime = 0, this._getEntityPickerItems = () => Xa(this.hass), this._getAdditionalEntityPickerItems = (e) => {
 			if (!this.hass || !e?.trim()) return [];
 			let t = new Set(this._pickerEntities().map((e) => e.entity_id));
-			return $a(Ya(this.hass, Object.values(this.hass.states).filter((e) => e !== void 0).filter((e) => !t.has(e.entity_id))), e);
+			return eo(Xa(this.hass, Object.values(this.hass.states).filter((e) => e !== void 0).filter((e) => !t.has(e.entity_id))), e);
 		}, this._handleDocumentPointerDown = (e) => {
 			this._lastPointerDownInside = this._isEventInsideAttributeOverlay(e), (this._attributeMenuOpen || this._sourceSettingsSourceId || this._entityActionsEntityId) && (this._lastPointerDownInside || (e.stopPropagation(), e.stopImmediatePropagation()));
 		}, this._handleDocumentClick = (e) => {
@@ -6028,10 +6045,10 @@ var L = class extends E {
 		};
 	}
 	static {
-		this.styles = sa;
+		this.styles = ca;
 	}
 	getRuntimeConfigSnapshot() {
-		return Qo({
+		return $o({
 			config: this.config,
 			entities: this.entities,
 			targetSources: this._targetSources(),
@@ -6050,7 +6067,7 @@ var L = class extends E {
 		});
 	}
 	connectedCallback() {
-		super.connectedCallback(), ua().catch(() => void 0), document.addEventListener("pointerdown", this._handleDocumentPointerDown, !0), document.addEventListener("click", this._handleDocumentClick, !0), window.addEventListener("popstate", this._handleBrowserPopState), this._resizeObserver = new ResizeObserver((e) => {
+		super.connectedCallback(), da().catch(() => void 0), document.addEventListener("pointerdown", this._handleDocumentPointerDown, !0), document.addEventListener("click", this._handleDocumentClick, !0), window.addEventListener("popstate", this._handleBrowserPopState), this._resizeObserver = new ResizeObserver((e) => {
 			for (let t of e) if (t.target === this) {
 				let e = Math.round(t.contentRect.width);
 				e !== this._containerWidth && (this._containerWidth = e);
@@ -6071,9 +6088,9 @@ var L = class extends E {
 	}
 	_syncChartSurfaceSize(e) {
 		let t = Math.round(e), n = this._observedChartSurface?.querySelector(".chart-graphs"), r = n ? Math.round(n.offsetHeight) : 0;
-		if (this._measureGraphLayout(n ?? void 0, r), this._lastContentHeight > 0 && r > 0 && r === this._lastContentHeight && Math.abs(t - this._chartSurfaceHeight) > Ts) return;
+		if (this._measureGraphLayout(n ?? void 0, r), this._lastContentHeight > 0 && r > 0 && r === this._lastContentHeight && Math.abs(t - this._chartSurfaceHeight) > Es) return;
 		this._lastContentHeight = r;
-		let i = r < t - Ts || t < r - Ts, a = t < this._chartSurfaceHeight - Ts, o = this._graphGroupRenderCache?.graphHeight ?? 180, s = this._chartSurfaceConstrained && o !== 180;
+		let i = r < t - Es || t < r - Es, a = t < this._chartSurfaceHeight - Es, o = this._graphGroupRenderCache?.graphHeight ?? 180, s = this._chartSurfaceConstrained && o !== 180;
 		i || a || s ? (this._chartSurfaceHeight !== t && (this._chartSurfaceHeight = t), this._chartSurfaceConstrained ||= !0, this._syncSurfaceHeaderOffset(this._surfaceHeaderContentHeight)) : (this._chartSurfaceHeight !== 0 && (this._chartSurfaceHeight = 0), this._chartSurfaceConstrained &&= !1);
 	}
 	_observeSurfaceHeader() {
@@ -6100,7 +6117,7 @@ var L = class extends E {
 			t.style.getPropertyValue("--better-history-surface-header-offset") && t.style.removeProperty("--better-history-surface-header-offset");
 			return;
 		}
-		let n = t.querySelector(".chart-graphs"), r = Math.round(t.getBoundingClientRect().height), i = n ? Math.round(n.offsetHeight) : 0, a = i > r - Ts, o = Math.max(0, (r - i) / 2), s = e + 10 - o, c = t.style.getPropertyValue("--better-history-surface-header-offset"), l = c !== "";
+		let n = t.querySelector(".chart-graphs"), r = Math.round(t.getBoundingClientRect().height), i = n ? Math.round(n.offsetHeight) : 0, a = i > r - Es, o = Math.max(0, (r - i) / 2), s = e + 10 - o, c = t.style.getPropertyValue("--better-history-surface-header-offset"), l = c !== "";
 		if (this._chartSurfaceConstrained || a) {
 			let r = Math.ceil(e + 10);
 			if (c === `${r}px`) return;
@@ -6160,15 +6177,15 @@ var L = class extends E {
 				this._stopLiveClock();
 				return;
 			}
-			let e = this._effectiveEndDate().getTime(), t = !this._viewEnd || Math.abs(this._viewEnd.getTime() - e) <= es * 2, n = Date.now();
+			let e = this._effectiveEndDate().getTime(), t = !this._viewEnd || Math.abs(this._viewEnd.getTime() - e) <= ts * 2, n = Date.now();
 			this._liveNow = n, t && (this._viewEnd = new Date(n));
-		}, es);
+		}, ts);
 	}
 	_stopLiveClock() {
 		this._liveNowTimer !== void 0 && (clearInterval(this._liveNowTimer), this._liveNowTimer = void 0);
 	}
 	_browserHistoryEntry(e = window.history.state) {
-		let t = typeof e == "object" && e ? e[js] : void 0;
+		let t = typeof e == "object" && e ? e[Ms] : void 0;
 		if (typeof t != "object" || !t) return;
 		let n = t;
 		if (n.instanceId === this._browserHistoryInstanceId && (n.layer === "date-picker" || n.layer === "target-picker" || n.layer === "attribute-picker")) return {
@@ -6179,17 +6196,17 @@ var L = class extends E {
 	_browserHistoryState(e) {
 		return {
 			...typeof window.history.state == "object" && window.history.state !== null ? window.history.state : {},
-			[js]: {
+			[Ms]: {
 				instanceId: this._browserHistoryInstanceId,
 				layer: e
 			}
 		};
 	}
 	_pushBrowserHistoryLayer(e) {
-		this._syncingBrowserHistory || this._browserHistoryEntry()?.layer !== e && (wa() || window.history.pushState(this._browserHistoryState(e), "", window.location.href));
+		this._syncingBrowserHistory || this._browserHistoryEntry()?.layer !== e && (Ta() || window.history.pushState(this._browserHistoryState(e), "", window.location.href));
 	}
 	_replaceBrowserHistoryLayer(e) {
-		this._syncingBrowserHistory || wa() || window.history.replaceState(this._browserHistoryState(e), "", window.location.href);
+		this._syncingBrowserHistory || Ta() || window.history.replaceState(this._browserHistoryState(e), "", window.location.href);
 	}
 	_closeBrowserHistoryLayer(e, t) {
 		!this._syncingBrowserHistory && this._browserHistoryEntry()?.layer === e ? window.history.back() : t();
@@ -6234,7 +6251,7 @@ var L = class extends E {
 	}
 	_fetchSources() {
 		let e = [], t = /* @__PURE__ */ new Set();
-		if (this._resolved && !this._importedDataActive) for (let n of this._activeResolvedSeries()) t.has(n.id) || (t.add(n.id), e.push(Ai(n)));
+		if (this._resolved && !this._importedDataActive) for (let n of this._activeResolvedSeries()) t.has(n.id) || (t.add(n.id), e.push(ji(n)));
 		let n = this._importedDataActive ? this._importedSources : [...this._targetSources(), ...this._selectedSources];
 		for (let r of n) for (let n of this._expandedSelectedSources(r)) t.has(n.id) || (t.add(n.id), e.push(n));
 		return e;
@@ -6249,10 +6266,10 @@ var L = class extends E {
 		return t;
 	}
 	_targetEntityIds() {
-		return this.hass ? Fa(this.hass, this._selectedTargets) : [];
+		return this.hass ? Ia(this.hass, this._selectedTargets) : [];
 	}
 	_targetSources() {
-		return this.hass ? Ia(this.hass, this._selectedTargets).map((e) => {
+		return this.hass ? La(this.hass, this._selectedTargets).map((e) => {
 			let t = this._targetSettings[e.entityId];
 			return {
 				...e,
@@ -6289,7 +6306,7 @@ var L = class extends E {
 			if (!e.has(t.id) || t.valueType !== "string") return !1;
 			let n = this.hass?.states[t.entityId];
 			if (!n) return !1;
-			let r = t.kind === "entity_attribute" ? Qt(n, t.path ?? []) : Zt(n);
+			let r = t.kind === "entity_attribute" ? $t(n, t.path ?? []) : Qt(n);
 			return r !== void 0 && r.valueType !== "string";
 		});
 	}
@@ -6307,7 +6324,7 @@ var L = class extends E {
 				if ((a || t) && this._lastFetchKey && (this._lastHassResolveTime = e, !t && !n) || !t && e === this._lastHassResolveTime && this._lastFetchKey && !n) return;
 				this._lastHassResolveTime = e;
 			}
-			let i = ia({
+			let i = aa({
 				config: this.config,
 				entities: this.entities,
 				hours: this.hours,
@@ -6334,19 +6351,19 @@ var L = class extends E {
 				attributeUnits: this.attributeUnits
 			});
 			this._reconcileRemovedConfigSourceIds(i), this._resolved = i, this._rangeStart || this._rangeEnd || t || (this._rangeStart = i.startDate, this._rangeEnd = i.endDate), this._viewStart || this._viewEnd || t || (this._viewStart = i.startDate, this._viewEnd = i.endDate);
-			let o = this._fetchSources(), s = Ct(o), c = t ? `${s}|rolling|${this._relativeRangeMs()}` : `${s}|${i.startDate.getTime()}|${i.endDate.getTime()}`;
+			let o = this._fetchSources(), s = wt(o), c = t ? `${s}|rolling|${this._relativeRangeMs()}` : `${s}|${i.startDate.getTime()}|${i.endDate.getTime()}`;
 			if (c !== this._lastFetchKey) {
-				let e = s === Ct(this._lastFetchSources) && this._lastFetchKey !== "";
+				let e = s === wt(this._lastFetchSources) && this._lastFetchKey !== "";
 				if (this._lastFetchSources.length > 0 && !e) {
 					let e = new Set(this._lastFetchSources.map((e) => e.id)), t = new Set(o.map((e) => e.id)), n = o.filter((t) => !e.has(t.id)), r = this._lastFetchSources.filter((e) => !t.has(e.id)).map((e) => e.id);
 					n.length > 0 && r.length === 0 ? (this._lastFetchKey = c, this._lastFetchSources = o, this._data.addSources(this.hass, n, i.startDate, i.endDate)) : r.length > 0 && n.length === 0 ? (this._lastFetchKey = c, this._lastFetchSources = o, this._data.removeSources(r)) : (this._lastFetchKey = c, this._lastFetchSources = o, this._data.fetch(this.hass, o, i.startDate, i.endDate));
 				} else this._lastFetchKey = c, this._lastFetchSources = o, this._data.fetch(this.hass, o, i.startDate, i.endDate);
 			}
-			i.showDatePicker && !this._datePickerReady && xa().then(() => {
-				this._datePickerReady = ba();
-			}), i.showEntityPicker && !this._entityComponentsReady && to().then(() => {
-				this._entityComponentsReady = no();
-			}), i.showEntityPicker && !this._targetPickerReady && ga().then((e) => {
+			i.showDatePicker && !this._datePickerReady && Sa().then(() => {
+				this._datePickerReady = xa();
+			}), i.showEntityPicker && !this._entityComponentsReady && no().then(() => {
+				this._entityComponentsReady = ro();
+			}), i.showEntityPicker && !this._targetPickerReady && _a().then((e) => {
 				this._targetPickerReady = e && customElements.get("ha-target-picker") !== void 0, this._targetPickerLoadComplete = !0;
 			});
 		}
@@ -6380,20 +6397,20 @@ var L = class extends E {
 	}
 	_pickScaleGroup(e, t, n) {
 		if (e.valueType !== "number") return `series:${e.id}`;
-		let r = Ls(e);
+		let r = Rs(e);
 		if (r) {
-			let e = Is(r);
+			let e = Ls(r);
 			if (e !== void 0) {
 				let r = (n ?? this._scaleGraphKeys(t))[e - 1];
 				if (r) return r;
 			}
 			return `group:${r}`;
 		}
-		let i = e.entityId.startsWith("climate.") && e.path?.length === 1 && ks.has(e.path[0]);
+		let i = e.entityId.startsWith("climate.") && e.path?.length === 1 && As.has(e.path[0]);
 		if (e.unit) {
-			let n = t.find((t) => t.valueType === "number" && (t.unit === e.unit || Bn(t.unit, e.unit)));
+			let n = t.find((t) => t.valueType === "number" && (t.unit === e.unit || Vn(t.unit, e.unit)));
 			if (n) return n.scaleGroupKey;
-			let r = this._resolved?.series.find((t) => t.valueType === "number" && (t.unit === e.unit || Bn(t.unit, e.unit)));
+			let r = this._resolved?.series.find((t) => t.valueType === "number" && (t.unit === e.unit || Vn(t.unit, e.unit)));
 			if (r) return r.scaleGroupKey;
 			let i = this._resolved?.series.find((e) => e.scaleGroupKey === "group:temperature");
 			if (i && j(e.unit)) return i.scaleGroupKey;
@@ -6410,7 +6427,7 @@ var L = class extends E {
 		return [...new Set(e.filter((e) => e.valueType === "number" || e.valueType === "boolean").map((e) => e.valueType === "boolean" ? "group:boolean" : e.scaleGroupKey))];
 	}
 	_usesScaleGraphAlias(e) {
-		return e.valueType === "number" && Is(Ls(e)) !== void 0;
+		return e.valueType === "number" && Ls(Rs(e)) !== void 0;
 	}
 	_renderSeriesFromSource(e, t, n, r, i = e.unit) {
 		let a = e.entityId.startsWith("climate.") && e.path?.length === 1 ? e.path[0] : void 0, o = this._importedSeriesMeta.get(e.id);
@@ -6418,7 +6435,7 @@ var L = class extends E {
 			id: e.id,
 			entity: e.entityId,
 			label: e.label,
-			color: o?.color ?? (a ? On[a] : void 0) ?? Mn(r),
+			color: o?.color ?? (a ? kn[a] : void 0) ?? Nn(r),
 			unit: i,
 			decimals: e.decimals,
 			scaleGroupKey: n,
@@ -6434,8 +6451,8 @@ var L = class extends E {
 	}
 	_unitForScaleGroup(e, t, n) {
 		if (!e.unit || !j(e.unit)) return e.unit;
-		let r = n.find((n) => n.scaleGroupKey === t && Bn(n.unit, e.unit));
-		return r?.unit ? r.unit : this._activeResolvedSeries().find((n) => n.scaleGroupKey === t && Bn(n.unit, e.unit))?.unit ?? e.unit;
+		let r = n.find((n) => n.scaleGroupKey === t && Vn(n.unit, e.unit));
+		return r?.unit ? r.unit : this._activeResolvedSeries().find((n) => n.scaleGroupKey === t && Vn(n.unit, e.unit))?.unit ?? e.unit;
 	}
 	_defaultLineMode() {
 		let e = this._effectiveLineMode();
@@ -6515,7 +6532,7 @@ var L = class extends E {
 			let t = i.get(n.id), s = t?.scaleGroupKey ?? this._pickScaleGroup(n, e, a);
 			e.push(this._renderSeriesFromSource(n, o, s, e.length, t?.unit ?? this._unitForScaleGroup(n, s, r)));
 		}
-		return Bs(e);
+		return Vs(e);
 	}
 	_chartSourceKey() {
 		return [...(this._importedDataActive ? [] : this._activeResolvedSeries()).map((e) => [
@@ -6540,13 +6557,13 @@ var L = class extends E {
 			e.kind,
 			e.unit ?? "",
 			e.decimals ?? "",
-			Ls(e) ?? "",
+			Rs(e) ?? "",
 			this._effectiveScalePreference(e.id, e.scalePreference),
 			e.valueType,
 			this._defaultLineMode(),
 			this._defaultLineWidth(),
 			!1,
-			Ni
+			Pi
 		].join("~"))].join("|");
 	}
 	_chartData() {
@@ -6555,7 +6572,7 @@ var L = class extends E {
 		let l = this._maxXTicks(), u = this._buildRenderSeries(), d = u.filter((e) => !this._hiddenSeriesIds.includes(e.id)), f = {
 			start: i,
 			end: Math.max(a, i + 1)
-		}, p = this._data.debugPerformance, m = p ? k() : 0, h = Qr(u, d, f, this._resolved?.disableClimateOverlay ?? !1, l, s, c), g = p ? k() - m : 0;
+		}, p = this._data.debugPerformance, m = p ? k() : 0, h = $r(u, d, f, this._resolved?.disableClimateOverlay ?? !1, l, s, c), g = p ? k() - m : 0;
 		return p && A(p, "chart.build_data", {
 			allSeriesCount: u.length,
 			visibleSeriesCount: d.length,
@@ -6579,7 +6596,7 @@ var L = class extends E {
 	_graphGroups(e) {
 		let t = this._maxXTicks(), n = this._graphHeightFor(e), r = this._graphGroupRenderCache;
 		if (r && r.dataRef === e && r.maxXTicks === t && r.graphHeight === n) return r.groups;
-		let i = ci(e, t, n);
+		let i = li(e, t, n);
 		return this._graphGroupRenderCache = {
 			dataRef: e,
 			maxXTicks: t,
@@ -6603,8 +6620,8 @@ var L = class extends E {
 	}
 	_graphHeightFor(e) {
 		if (!this._chartSurfaceConstrained || this._chartSurfaceHeight <= 0) return 180;
-		let t = this._graphCountFor(e), n = this._measuredGraphLayout?.graphCount === t ? this._measuredGraphLayout.overheadHeight : void 0, r = this._estimatedGraphOverhead(e, t), i = n ?? r, a = this._chartSurfaceHeight - i, o = this._containerWidth > 0 ? this._containerWidth * 640 / 720 : 640, s = Math.max(180, Math.min(Math.floor(o * Ss), Math.floor(this._chartSurfaceHeight / t * Cs), ws)), c = Math.floor(Math.max(0, a) / t);
-		return Math.max(xs, Math.min(c, s));
+		let t = this._graphCountFor(e), n = this._measuredGraphLayout?.graphCount === t ? this._measuredGraphLayout.overheadHeight : void 0, r = this._estimatedGraphOverhead(e, t), i = n ?? r, a = this._chartSurfaceHeight - i, o = this._containerWidth > 0 ? this._containerWidth * 640 / 720 : 640, s = Math.max(180, Math.min(Math.floor(o * Cs), Math.floor(this._chartSurfaceHeight / t * ws), Ts)), c = Math.floor(Math.max(0, a) / t);
+		return Math.max(Ss, Math.min(c, s));
 	}
 	_graphCountFor(e) {
 		return Math.max(new Set(e.numericScales.map((e) => e.graphKey)).size, +!!e.allSeries.some((e) => e.valueType !== "number" && e.valueType !== "boolean"), 1);
@@ -6621,7 +6638,7 @@ var L = class extends E {
 		let t = 0, n = 0;
 		for (let r of e) {
 			let e = this._axisSeriesDots(r, "left"), i = this._axisSeriesDots(r, "right"), a = e.length || +!!this._draggingAxisSeriesId, o = i.length || +!!this._draggingAxisSeriesId;
-			t = Math.max(t, Ps(r.yLabels, a)), n = Math.max(n, Ps(r.rightYLabels, o));
+			t = Math.max(t, Fs(r.yLabels, a)), n = Math.max(n, Fs(r.rightYLabels, o));
 		}
 		return {
 			left: `${t}px`,
@@ -6632,7 +6649,7 @@ var L = class extends E {
 		let r = this._resolved?.showLegend ?? !0, i = this._resolved?.showGrid ?? !0, a = this._resolved?.showScale ?? !0, o = e.series.map((e) => e.id).join("|"), s = a ? this._axisSeriesDots(e, "left") : [], c = a ? this._axisSeriesDots(e, "right") : [], l = 28 + e.graphHeight, u = l + 3, d = l + 16 + 6;
 		return C`
       <div class="graph-section">
-        <div class="graph-row" style=${`--axis-label-gap:${As}px;--axis-left-gutter:${n.left};--axis-right-gutter:${n.right};`}>
+        <div class="graph-row" style=${`--axis-label-gap:${js}px;--axis-left-gutter:${n.left};--axis-right-gutter:${n.right};`}>
           <div
             class="axis-labels axis-labels--left"
             style="height:${e.canvasHeight}px"
@@ -6775,7 +6792,7 @@ var L = class extends E {
     `;
 	}
 	_axisDraggableSeries(e) {
-		let t = e.series.filter((e) => e.valueType === "number" || e.valueType === "boolean"), n = new Set(t.map((e) => Fs(e.unit)));
+		let t = e.series.filter((e) => e.valueType === "number" || e.valueType === "boolean"), n = new Set(t.map((e) => Is(e.unit)));
 		return t.length >= 2 && n.size === 1 ? t : [];
 	}
 	_canDragAxisSeries(e, t, n) {
@@ -6785,7 +6802,7 @@ var L = class extends E {
 		let r = this._axisDraggableSeries(e).find((e) => e.id === t);
 		if (!r) return !1;
 		let i = e.scales.find((e) => e.axis === n);
-		return i ? e.series.filter((e) => i.ids.has(e.id)).every((e) => Fs(e.unit) === Fs(r.unit)) : n === "right";
+		return i ? e.series.filter((e) => i.ids.has(e.id)).every((e) => Is(e.unit) === Is(r.unit)) : n === "right";
 	}
 	_onAxisDotDragStart(e, t, n, r) {
 		this._canDragAxisSeries(e, t, n) ? (this._draggingAxisSeriesId = t, r.dataTransfer?.setData("text/plain", t), r.dataTransfer && (r.dataTransfer.effectAllowed = "move")) : r.preventDefault();
@@ -6853,7 +6870,7 @@ var L = class extends E {
 		document.addEventListener("touchmove", s, { passive: !1 }), document.addEventListener("touchend", c), document.addEventListener("touchcancel", c);
 	}
 	_positionAxisTouchPreview(e, t) {
-		e.style.left = `${t.clientX}px`, e.style.top = `${t.clientY - Es}px`;
+		e.style.left = `${t.clientX}px`, e.style.top = `${t.clientY - Ds}px`;
 	}
 	_touchDropTarget(e, t, n) {
 		let r = e.querySelector(".axis-labels--left"), i = e.querySelector(".axis-labels--right");
@@ -6862,7 +6879,7 @@ var L = class extends E {
 	}
 	_isTouchInsideAxisDropZone(e, t, n) {
 		let r = e.getBoundingClientRect();
-		return t >= r.left - Ds && t <= r.right + Ds && n >= r.top && n <= r.bottom;
+		return t >= r.left - Os && t <= r.right + Os && n >= r.top && n <= r.bottom;
 	}
 	_animateClipPaths() {
 		let e = this.renderRoot;
@@ -6895,10 +6912,10 @@ var L = class extends E {
 				id: e.id,
 				label: e.label,
 				color: e.color,
-				decimals: di(this.hass, e.entity, e.id.startsWith("attr:"), e.decimals),
+				decimals: fi(this.hass, e.entity, e.id.startsWith("attr:"), e.decimals),
 				unit: e.unit
 			})));
-			this._tooltip.sync(t, this._data.series, this._hiddenSeriesIds, s, e.timeBounds, pi(this.hass, this.language));
+			this._tooltip.sync(t, this._data.series, this._hiddenSeriesIds, s, e.timeBounds, mi(this.hass, this.language));
 		}
 		return C`
       <div class="chart-surface">
@@ -6917,7 +6934,7 @@ var L = class extends E {
 	_renderEntityPickerUI() {
 		if (!this._resolved?.showEntityPicker || !this._entityComponentsReady || !this._targetPickerLoadComplete) return T;
 		let e = this._entityActionsEntityId ? this._targetSources().find((e) => e.entityId === this._entityActionsEntityId) : void 0;
-		return ro({
+		return io({
 			hass: this.hass,
 			menuOpen: this._attributeMenuOpen,
 			entityPickerOpen: this._entityPickerOpen,
@@ -6953,7 +6970,7 @@ var L = class extends E {
 			onSourceDrop: (e, t) => this._onSourceDrop(e, t),
 			sourceSettingsSourceId: this._sourceSettingsSourceId,
 			sourceSettingsUnit: this._sourceSettingsSource()?.unit,
-			sourceSettingsGroup: this._sourceSettingsSource() ? Ls(this._sourceSettingsSource()) : void 0,
+			sourceSettingsGroup: this._sourceSettingsSource() ? Rs(this._sourceSettingsSource()) : void 0,
 			sourceSettingsNumeric: this._sourceSettingsSource()?.valueType === "number",
 			sourceSettingsDecimals: this._sourceSettingsSource()?.decimals,
 			entityActionsEntityId: this._entityActionsEntityId,
@@ -6961,9 +6978,9 @@ var L = class extends E {
 			onEntityAttributesSelect: () => this._selectAttributesFromEntityActions(),
 			entityActionsDecimals: this._entityActionsEntityId ? this._targetSettings[this._entityActionsEntityId]?.decimals : void 0,
 			entityActionsUnit: e?.unit,
-			entityActionsGroup: e ? Ls(e) : void 0,
+			entityActionsGroup: e ? Rs(e) : void 0,
 			...this._activeResolvedSeries().some((e) => e.id === `state:${this._entityActionsEntityId}`) ? {} : {
-				onEntityDecimalsChanged: (e, t) => this._updateTargetSettings(e, { decimals: ui(t) }),
+				onEntityDecimalsChanged: (e, t) => this._updateTargetSettings(e, { decimals: di(t) }),
 				onEntityUnitChanged: (e, t) => this._updateTargetSettings(e, { unit: t.trim() || void 0 }),
 				onEntityGroupChanged: (e, t) => this._updateTargetSettings(e, { group: t.trim() || void 0 })
 			},
@@ -6971,7 +6988,7 @@ var L = class extends E {
 			onSourceSettingsClose: () => {
 				this._sourceSettingsSourceId = void 0;
 			},
-			onSourceSettingsDecimalsChanged: (e) => this._updateSourceSettings({ decimals: ui(e) }),
+			onSourceSettingsDecimalsChanged: (e) => this._updateSourceSettings({ decimals: di(e) }),
 			onSourceSettingsUnitChanged: (e) => {
 				let t = e.trim();
 				this._updateSourceSettings({ unit: t || void 0 });
@@ -7018,7 +7035,7 @@ var L = class extends E {
 		return e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
 	}
 	_isTrackpadPinchWheel(e) {
-		return e.deltaMode === 0 && Math.abs(e.deltaY) < ds;
+		return e.deltaMode === 0 && Math.abs(e.deltaY) < fs;
 	}
 	_onGraphWheel(e) {
 		if (!(e.ctrlKey || e.metaKey)) return;
@@ -7027,8 +7044,8 @@ var L = class extends E {
 		let n = t.getBoundingClientRect();
 		if (n.width <= 0) return;
 		e.preventDefault(), e.stopPropagation();
-		let r = (e.clientX - n.left) / n.width, i = this._isTrackpadPinchWheel(e), a = i ? us : ls, o = Math.exp(this._wheelDeltaPx(e) * a);
-		this._zoomGraphViewAt(r, o, n.width, void 0, void 0, i ? fs : void 0, i ? ps : void 0);
+		let r = (e.clientX - n.left) / n.width, i = this._isTrackpadPinchWheel(e), a = i ? ds : us, o = Math.exp(this._wheelDeltaPx(e) * a);
+		this._zoomGraphViewAt(r, o, n.width, void 0, void 0, i ? ps : void 0, i ? ms : void 0);
 	}
 	_onGraphPointerDown(e) {
 		let t = e.currentTarget;
@@ -7071,7 +7088,7 @@ var L = class extends E {
 		if (!t) return;
 		let n = e.clientX - t.startX, r = e.clientY - t.startY;
 		if (!t.active) {
-			if (Math.max(Math.abs(n), Math.abs(r)) < ms) return;
+			if (Math.max(Math.abs(n), Math.abs(r)) < hs) return;
 			if (Math.abs(r) > Math.abs(n)) {
 				this._endGraphMouseDrag(e.pointerId);
 				return;
@@ -7108,13 +7125,13 @@ var L = class extends E {
 		if (!t || !n) return;
 		let [r, i] = n, a = (r.x + i.x) / 2, o = (r.y + i.y) / 2, s = Math.abs(r.x - i.x), c = Math.abs(r.y - i.y), l = Math.abs(s - t.startDistanceX), u = Math.abs(a - t.startCenterX), d = Math.max(Math.abs(o - t.startCenterY), Math.abs(c - t.startDistanceY));
 		if (t.mode === "pending") {
-			let e = Math.max(l, u), n = Math.max(e, d), r = Math.max(s, t.startDistanceX) >= gs;
-			if (n < hs) return;
-			if (d > e * bs) {
+			let e = Math.max(l, u), n = Math.max(e, d), r = Math.max(s, t.startDistanceX) >= _s;
+			if (n < gs) return;
+			if (d > e * xs) {
 				t.mode = "scroll";
 				return;
 			}
-			if (r && l >= hs && l >= u * 1.35) t.mode = "pinch";
+			if (r && l >= gs && l >= u * 1.35) t.mode = "pinch";
 			else {
 				t.mode = "scroll";
 				return;
@@ -7123,7 +7140,7 @@ var L = class extends E {
 		}
 		if (t.mode !== "scroll" && (e.preventDefault(), e.stopPropagation(), t.mode === "pinch")) {
 			let e = (Math.max(1, s) - t.startDistanceX) / t.width;
-			this._zoomGraphViewAt(t.anchorPercent, Math.exp(-e * _s), t.width, t.startViewStart, t.startViewEnd, vs, ys);
+			this._zoomGraphViewAt(t.anchorPercent, Math.exp(-e * vs), t.width, t.startViewStart, t.startViewEnd, ys, bs);
 		}
 	}
 	_graphTouchPair() {
@@ -7141,24 +7158,24 @@ var L = class extends E {
 		return t > 0 ? t : void 0;
 	}
 	_minViewRangeGapPx() {
-		return window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? ns : ts;
+		return window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? rs : ns;
 	}
 	_rangeThumbHalfWidthPx() {
-		return (window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? cs : ss) / 2;
+		return (window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? ls : cs) / 2;
 	}
 	_rangeThumbHitWidthPx() {
-		return window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? os : as;
+		return window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ? ss : os;
 	}
 	_minViewSpanMs(e = this._rangeSliderTrackWidthPx()) {
-		let { span: t } = this._loadedRangeMs(), n = this._minViewRangeGapPx(), r = Math.max(e ?? rs, n), i = Math.ceil(t * n / r), a = Math.min(6e4, Math.max(1, Math.floor(t / 1e3)));
+		let { span: t } = this._loadedRangeMs(), n = this._minViewRangeGapPx(), r = Math.max(e ?? is, n), i = Math.ceil(t * n / r), a = Math.min(6e4, Math.max(1, Math.floor(t / 1e3)));
 		return Math.min(t, Math.max(1, i, a));
 	}
 	_minViewRangeStep(e) {
 		let t = this._loadedRangeMs();
-		return Math.max(1, Math.ceil(this._minViewSpanMs(e) / t.span * is));
+		return Math.max(1, Math.ceil(this._minViewSpanMs(e) / t.span * as));
 	}
 	_percentFromRangePointer(e, t) {
-		return Math.round(Math.max(0, Math.min(t.width, e.clientX - t.left)) / t.width * is);
+		return Math.round(Math.max(0, Math.min(t.width, e.clientX - t.left)) / t.width * as);
 	}
 	_setViewRangeMs(e, t, n) {
 		let r = this._loadedRangeMs(), i = this._minViewSpanMs(n), a = Math.max(t - e, i), o = Math.min(a, r.span), s = Math.min(Math.max(e, r.start), r.end - o), c = s + o;
@@ -7173,7 +7190,7 @@ var L = class extends E {
 	}
 	_dateFromRangePercent(e) {
 		let t = this._resolved?.startDate.getTime() ?? this._effectiveStartDate().getTime(), n = this._rangeExtendsFuture() ? this._effectiveEndDate().getTime() : this._resolved?.endDate.getTime() ?? this._effectiveEndDate().getTime();
-		return new Date(t + Math.max(0, Math.min(is, e)) / is * (n - t));
+		return new Date(t + Math.max(0, Math.min(as, e)) / as * (n - t));
 	}
 	_formatRangeDate(e) {
 		return e.toLocaleString(this._resolved?.language ?? void 0, {
@@ -7185,7 +7202,7 @@ var L = class extends E {
 	}
 	_setViewRangePartPercent(e, t, n, r) {
 		let i = this._effectiveViewRange(), a = this._rangePercent(i.start, i.start), o = this._rangePercent(i.end, i.end), s = this._minViewRangeStep(n), c;
-		e === "start" ? (c = Math.min(Math.max(t, 0), o - s), r && (r.value = String(c)), this._setViewRangeMs(this._dateFromRangePercent(c).getTime(), i.end.getTime(), n)) : (c = Math.max(Math.min(t, is), a + s), r && (r.value = String(c)), this._setViewRangeMs(i.start.getTime(), this._dateFromRangePercent(c).getTime(), n));
+		e === "start" ? (c = Math.min(Math.max(t, 0), o - s), r && (r.value = String(c)), this._setViewRangeMs(this._dateFromRangePercent(c).getTime(), i.end.getTime(), n)) : (c = Math.max(Math.min(t, as), a + s), r && (r.value = String(c)), this._setViewRangeMs(i.start.getTime(), this._dateFromRangePercent(c).getTime(), n));
 	}
 	_setViewRangePart(e, t) {
 		let n = t.currentTarget;
@@ -7226,7 +7243,7 @@ var L = class extends E {
 		if (!(n instanceof HTMLElement)) return;
 		let r = t.getBoundingClientRect();
 		if (r.width <= 0) return;
-		let i = this._effectiveViewRange(), a = this._rangePercent(i.start, i.start), o = this._rangePercent(i.end, i.end), s = a / is * r.width, c = o / is * r.width, l = Math.max(0, Math.min(r.width, e.clientX - r.left)), u = this._percentFromRangePointer(e, r), d = this._rangeThumbHalfWidthPx(), f = this._rangeThumbHitWidthPx(), p = s <= f, m = c >= r.width - f, h = Math.max(0, s - f), g = Math.min(r.width, s + (p ? f : d)), _ = Math.max(0, c - (m ? f : d)), v = Math.min(r.width, c + f);
+		let i = this._effectiveViewRange(), a = this._rangePercent(i.start, i.start), o = this._rangePercent(i.end, i.end), s = a / as * r.width, c = o / as * r.width, l = Math.max(0, Math.min(r.width, e.clientX - r.left)), u = this._percentFromRangePointer(e, r), d = this._rangeThumbHalfWidthPx(), f = this._rangeThumbHitWidthPx(), p = s <= f, m = c >= r.width - f, h = Math.max(0, s - f), g = Math.min(r.width, s + (p ? f : d)), _ = Math.max(0, c - (m ? f : d)), v = Math.min(r.width, c + f);
 		if (l > g && l < _ || g >= _ && l >= s && l <= c) {
 			this._startRangeSelectionDrag(e, t, n);
 			return;
@@ -7254,7 +7271,7 @@ var L = class extends E {
 			attribute: t.id.startsWith("attr:") ? t.id.slice(5).split(":").slice(1).join(":") : void 0,
 			label: t.label,
 			unit: t.unit,
-			decimals: di(this.hass, t.entity, t.id.startsWith("attr:"), t.decimals),
+			decimals: fi(this.hass, t.entity, t.id.startsWith("attr:"), t.decimals),
 			valueType: t.valueType,
 			lineMode: t.lineMode,
 			showPoints: t.showPoints,
@@ -7303,7 +7320,7 @@ var L = class extends E {
 			return;
 		}
 		this._importedSeriesMeta = t.meta, this._importedDataActive = !0, this._importedSources = t.series.map((e) => e.source), this._targetSettings = {}, this._selectedSources = [], this._selectedTargets = {}, this._removedConfigSourceIds = [], this._rangeStart = i, this._rangeEnd = a, this._viewStart = n, this._viewEnd = r, this._hiddenSeriesIds = [], this._prevClipX.clear(), this._chartRenderCache = void 0, this._graphGroupRenderCache = void 0;
-		let o = Ct(this._importedSources);
+		let o = wt(this._importedSources);
 		this._lastFetchKey = `${o}|${i.getTime()}|${a.getTime()}`, this._lastFetchSources = [...this._importedSources], this._data.setImportedSeries(t.series, i, a), this.dispatchEvent(new CustomEvent("data-imported", {
 			detail: {
 				start: i,
@@ -7331,7 +7348,7 @@ var L = class extends E {
 				path: l?.split("."),
 				valueType: s,
 				unit: typeof e.unit == "string" ? e.unit : void 0,
-				decimals: li(e.decimals),
+				decimals: ui(e.decimals),
 				scalePreference: e.scalePreference === "primary" || e.scalePreference === "secondary" ? e.scalePreference : "auto"
 			}, d = c.map((e) => this._parseImportedPoint(e, s)).filter((e) => e !== void 0).sort((e, t) => e.time - t.time);
 			t.push({
@@ -7342,7 +7359,7 @@ var L = class extends E {
 				lineMode: e.lineMode === "line" || e.lineMode === "column" || e.lineMode === "stair" ? e.lineMode : void 0,
 				scalePreference: e.scalePreference === "primary" || e.scalePreference === "secondary" ? e.scalePreference : void 0,
 				showPoints: e.showPoints === !0,
-				pointRadius: Bi(e.pointRadius)
+				pointRadius: Vi(e.pointRadius)
 			});
 		}
 		return {
@@ -7510,7 +7527,7 @@ var L = class extends E {
 		return this.showControls && (this._resolved?.showDatePicker === !0 && this._datePickerReady || this._resolved?.showEntityPicker === !0 && this._entityComponentsReady);
 	}
 	_renderDatePicker() {
-		return !this._resolved?.showDatePicker || !this._datePickerReady ? T : Ca({
+		return !this._resolved?.showDatePicker || !this._datePickerReady ? T : wa({
 			hass: this.hass,
 			startDate: this._resolved.startDate,
 			endDate: this._resolved.endDate,
@@ -7576,7 +7593,7 @@ var L = class extends E {
 		});
 	}
 	_onEntityPickerOpened() {
-		(!this._entityPickerOpen || this._attributeMenuOpen) && (this._entityPickerOpen = !0, this._attributeMenuOpen = !1, this._pushBrowserHistoryLayer("target-picker"), this._targetPickerReady || ga().then((e) => {
+		(!this._entityPickerOpen || this._attributeMenuOpen) && (this._entityPickerOpen = !0, this._attributeMenuOpen = !1, this._pushBrowserHistoryLayer("target-picker"), this._targetPickerReady || _a().then((e) => {
 			this._targetPickerReady = e && customElements.get("ha-target-picker") !== void 0, this._targetPickerLoadComplete = !0;
 		}));
 	}
@@ -7595,19 +7612,19 @@ var L = class extends E {
 	_schedulePendingAttributeMenu() {
 		this._pendingAttributeEntityId && (this._pendingAttributeOpenTimer !== void 0 && clearTimeout(this._pendingAttributeOpenTimer), this._pendingAttributeOpenTimer = setTimeout(() => {
 			this._pendingAttributeOpenTimer = void 0, this._openPendingAttributeMenu();
-		}, Ms));
+		}, Ns));
 	}
 	_onTargetSelectionChanged(e, t = !0) {
-		let n = this._selectedTargets, r = P(e), i = new Set(F(n)), a = F(r), o = a.filter((e) => !i.has(e)), s = t && o.length === 1 && !Na(n, r) ? o[0] : void 0, c = s ? P({
+		let n = this._selectedTargets, r = P(e), i = new Set(F(n)), a = F(r), o = a.filter((e) => !i.has(e)), s = t && o.length === 1 && !Pa(n, r) ? o[0] : void 0, c = s ? P({
 			...r,
 			entity_id: a.filter((e) => e !== s)
-		}) : r, l = F(c), u = new Set(this.hass ? Fa(this.hass, n) : []);
+		}) : r, l = F(c), u = new Set(this.hass ? Ia(this.hass, n) : []);
 		this._selectedTargets = c, this._entityActionsEntityId && !l.includes(this._entityActionsEntityId) && this._closeEntityActions();
-		let d = this.hass ? Fa(this.hass, c) : [], f = new Set(d);
+		let d = this.hass ? Ia(this.hass, c) : [], f = new Set(d);
 		this._targetSettings = Object.fromEntries(Object.entries(this._targetSettings).filter(([e]) => f.has(e))), s && (this._pendingAttributeEntityId = s, this._schedulePendingAttributeMenu());
 		for (let e of l.filter((e) => !i.has(e))) {
 			if (t) continue;
-			let n = this.hass?.states[e] ? Zt(this.hass.states[e]) : void 0;
+			let n = this.hass?.states[e] ? Qt(this.hass.states[e]) : void 0;
 			n && this._emitSeriesEvent("series-added", { source: n });
 		}
 		for (let e of F(n)) !l.includes(e) && u.has(e) && !f.has(e) && this._emitSeriesEvent("series-removed", { sourceId: `state:${e}` });
@@ -7660,14 +7677,14 @@ var L = class extends E {
 	}
 	_sourceWithAttributeUnit(e) {
 		if (e.kind !== "entity_attribute" || !e.path || e.unit) return e;
-		if (e.entityId.startsWith("climate.") && e.path.length === 1 && ks.has(e.path[0])) {
+		if (e.entityId.startsWith("climate.") && e.path.length === 1 && As.has(e.path[0])) {
 			let t = this._climateTemperatureUnit(e.entityId);
 			if (t) return {
 				...e,
 				unit: t
 			};
 		}
-		let t = ki(e.path, this.attributeUnits ?? this.config?.attributeUnits), n = Oi(t) ? this._resolvedTemperatureUnit() ?? t : t;
+		let t = Ai(e.path, this.attributeUnits ?? this.config?.attributeUnits), n = ki(t) ? this._resolvedTemperatureUnit() ?? t : t;
 		return !n || e.unit === n ? e : {
 			...e,
 			unit: n
@@ -7685,23 +7702,23 @@ var L = class extends E {
 		if (e.kind !== "entity_state" || !e.entityId.startsWith("climate.")) return [this._sourceWithAttributeUnit(e)];
 		let t = this.hass?.states[e.entityId];
 		if (!t) return [this._sourceWithAttributeUnit(e)];
-		let n = this._climateTemperatureUnit(e.entityId), r = Os.map((r) => {
-			let i = Qt(t, [r]), a = {
+		let n = this._climateTemperatureUnit(e.entityId), r = ks.map((r) => {
+			let i = $t(t, [r]), a = {
 				id: `attr:${e.entityId}:${r}`,
 				kind: "entity_attribute",
 				entityId: e.entityId,
 				label: r,
 				path: [r],
 				valueType: r === "hvac_action" ? "string" : "number",
-				unit: ks.has(r) ? n : void 0,
+				unit: As.has(r) ? n : void 0,
 				scalePreference: e.scalePreference
-			}, o = i ?? a, s = Ls(e);
-			return ks.has(r) && n ? {
+			}, o = i ?? a, s = Rs(e);
+			return As.has(r) && n ? {
 				...o,
 				unit: n,
 				group: s,
 				scalePreference: e.scalePreference
-			} : ks.has(r) ? {
+			} : As.has(r) ? {
 				...o,
 				group: s,
 				scalePreference: e.scalePreference
@@ -7727,7 +7744,7 @@ var L = class extends E {
 			detail: { source: t },
 			bubbles: !0,
 			composed: !0
-		})), this._sourceAddBatchTimer !== void 0 && clearTimeout(this._sourceAddBatchTimer), this._sourceAddBatchTimer = setTimeout(() => this._flushPendingAddedSources(), $o);
+		})), this._sourceAddBatchTimer !== void 0 && clearTimeout(this._sourceAddBatchTimer), this._sourceAddBatchTimer = setTimeout(() => this._flushPendingAddedSources(), es);
 	}
 	_flushPendingAddedSources() {
 		if (this._sourceAddBatchTimer = void 0, this._pendingAddedSources.length === 0) return;
@@ -7853,8 +7870,8 @@ I([D({ attribute: !1 })], L.prototype, "hass", void 0), I([O()], L.prototype, "_
 	type: Boolean,
 	attribute: "tools-open"
 })], L.prototype, "toolsOpen", void 0), I([O()], L.prototype, "_resolved", void 0), I([O()], L.prototype, "_hiddenSeriesIds", void 0), I([O()], L.prototype, "_rangeStart", void 0), I([O()], L.prototype, "_rangeEnd", void 0), I([O()], L.prototype, "_viewStart", void 0), I([O()], L.prototype, "_viewEnd", void 0), I([O()], L.prototype, "_liveNow", void 0), I([O()], L.prototype, "_datePickerReady", void 0), I([O()], L.prototype, "_entityComponentsReady", void 0), I([O()], L.prototype, "_targetPickerReady", void 0), I([O()], L.prototype, "_targetPickerLoadComplete", void 0), I([O()], L.prototype, "_runtimeLineMode", void 0), I([O()], L.prototype, "_attributeMenuOpen", void 0), I([O()], L.prototype, "_attributeSearch", void 0), I([O()], L.prototype, "_selectedEntityId", void 0), I([O()], L.prototype, "_path", void 0), I([O()], L.prototype, "_selectedSources", void 0), I([O()], L.prototype, "_selectedTargets", void 0), I([O()], L.prototype, "_removedConfigSourceIds", void 0), I([O()], L.prototype, "_scalePreferences", void 0), I([O()], L.prototype, "_customEntityIds", void 0), I([O()], L.prototype, "_entityPickerOpen", void 0), I([O()], L.prototype, "_datePickerOpen", void 0), I([O()], L.prototype, "_draggingSourceId", void 0), I([O()], L.prototype, "_draggingAxisSeriesId", void 0), I([O()], L.prototype, "_axisDropTarget", void 0), I([O()], L.prototype, "_sourceSettingsSourceId", void 0), I([O()], L.prototype, "_entityActionsEntityId", void 0), I([O()], L.prototype, "_pendingAddedSources", void 0), I([O()], L.prototype, "_importedDataActive", void 0), I([O()], L.prototype, "_containerWidth", void 0), I([O()], L.prototype, "_chartSurfaceHeight", void 0), I([O()], L.prototype, "_chartSurfaceConstrained", void 0);
-var Vs = "haBetterHistory", Hs = 50;
-function Us(e) {
+var Hs = "haBetterHistory", Us = 50;
+function Ws(e) {
 	return e?.group ?? e?.scaleGroup;
 }
 var R = class extends E {
@@ -7882,23 +7899,23 @@ var R = class extends E {
 			} finally {
 				this._syncingBrowserHistory = !1;
 			}
-		}, this._getItems = () => Ya(this.hass), this._getAdditionalItems = (e) => {
+		}, this._getItems = () => Xa(this.hass), this._getAdditionalItems = (e) => {
 			if (!this.hass || !e?.trim()) return [];
 			let t = new Set(this._pickerEntities().map((e) => e.entity_id));
-			return $a(Ya(this.hass, Object.values(this.hass.states).filter((e) => e !== void 0).filter((e) => !t.has(e.entity_id))), e);
+			return eo(Xa(this.hass, Object.values(this.hass.states).filter((e) => e !== void 0).filter((e) => !t.has(e.entity_id))), e);
 		};
 	}
 	static {
-		this.styles = [sa, o`
+		this.styles = [ca, o`
       :host {
         display: block;
       }
     `];
 	}
 	connectedCallback() {
-		super.connectedCallback(), document.addEventListener("pointerdown", this._handleDocumentPointerDown, !0), document.addEventListener("click", this._handleDocumentClick, !0), window.addEventListener("popstate", this._handleBrowserPopState), to().then(() => {
-			this._componentsReady = no();
-		}), ga().then((e) => {
+		super.connectedCallback(), document.addEventListener("pointerdown", this._handleDocumentPointerDown, !0), document.addEventListener("click", this._handleDocumentClick, !0), window.addEventListener("popstate", this._handleBrowserPopState), no().then(() => {
+			this._componentsReady = ro();
+		}), _a().then((e) => {
 			this._targetPickerReady = e && customElements.get("ha-target-picker") !== void 0, this._targetPickerLoadComplete = !0;
 		});
 	}
@@ -7953,7 +7970,7 @@ var R = class extends E {
 		t.style.left = `${l - r.left}px`, t.style.top = `${f - r.top}px`;
 	}
 	_browserHistoryEntry(e = window.history.state) {
-		let t = typeof e == "object" && e ? e[Vs] : void 0;
+		let t = typeof e == "object" && e ? e[Hs] : void 0;
 		if (typeof t != "object" || !t) return;
 		let n = t;
 		if (n.instanceId === this._browserHistoryInstanceId && (n.layer === "target-picker" || n.layer === "attribute-picker")) return {
@@ -7964,17 +7981,17 @@ var R = class extends E {
 	_browserHistoryState(e) {
 		return {
 			...typeof window.history.state == "object" && window.history.state !== null ? window.history.state : {},
-			[Vs]: {
+			[Hs]: {
 				instanceId: this._browserHistoryInstanceId,
 				layer: e
 			}
 		};
 	}
 	_pushBrowserHistoryLayer(e) {
-		this.browserHistory && (this._syncingBrowserHistory || this._browserHistoryEntry()?.layer !== e && (wa() || window.history.pushState(this._browserHistoryState(e), "", window.location.href)));
+		this.browserHistory && (this._syncingBrowserHistory || this._browserHistoryEntry()?.layer !== e && (Ta() || window.history.pushState(this._browserHistoryState(e), "", window.location.href)));
 	}
 	_replaceBrowserHistoryLayer(e) {
-		this.browserHistory && (this._syncingBrowserHistory || wa() || window.history.replaceState(this._browserHistoryState(e), "", window.location.href));
+		this.browserHistory && (this._syncingBrowserHistory || Ta() || window.history.replaceState(this._browserHistoryState(e), "", window.location.href));
 	}
 	_closeBrowserHistoryLayer(e, t) {
 		this.browserHistory && !this._syncingBrowserHistory && this._browserHistoryEntry()?.layer === e ? window.history.back() : t();
@@ -8013,7 +8030,7 @@ var R = class extends E {
 		} : n));
 	}
 	_confirm() {
-		let e = this.hass ? [...Ia(this.hass, this._selectedTargets), ...this._selectedSources] : [...this._selectedSources], t = /* @__PURE__ */ new Set(), n = e.filter((e) => !t.has(e.id) && (t.add(e.id), !0));
+		let e = this.hass ? [...La(this.hass, this._selectedTargets), ...this._selectedSources] : [...this._selectedSources], t = /* @__PURE__ */ new Set(), n = e.filter((e) => !t.has(e.id) && (t.add(e.id), !0));
 		this.dispatchEvent(new CustomEvent("sources-confirmed", {
 			detail: { sources: n },
 			bubbles: !0,
@@ -8022,7 +8039,7 @@ var R = class extends E {
 	}
 	render() {
 		return !this._componentsReady || !this._targetPickerLoadComplete ? C`` : C`
-      ${ro({
+      ${io({
 			hass: this.hass,
 			menuOpen: this._attributeMenuOpen,
 			entityPickerOpen: this._entityPickerOpen,
@@ -8032,7 +8049,7 @@ var R = class extends E {
 			selectedSources: this._selectedSources,
 			targetSelection: this._selectedTargets,
 			targetPickerReady: this._targetPickerReady,
-			targetEntityIds: this.hass ? Fa(this.hass, this._selectedTargets) : [],
+			targetEntityIds: this.hass ? Ia(this.hass, this._selectedTargets) : [],
 			explicitTargetEntityIds: F(this._selectedTargets),
 			draggingSourceId: void 0,
 			resolved: void 0,
@@ -8041,7 +8058,7 @@ var R = class extends E {
 			getItems: this._getItems,
 			getAdditionalItems: this._getAdditionalItems,
 			onEntityPickerOpened: () => {
-				(!this._entityPickerOpen || this._attributeMenuOpen) && (this._entityPickerOpen = !0, this._attributeMenuOpen = !1, this._pushBrowserHistoryLayer("target-picker"), this._targetPickerReady || ga().then((e) => {
+				(!this._entityPickerOpen || this._attributeMenuOpen) && (this._entityPickerOpen = !0, this._attributeMenuOpen = !1, this._pushBrowserHistoryLayer("target-picker"), this._targetPickerReady || _a().then((e) => {
 					this._targetPickerReady = e && customElements.get("ha-target-picker") !== void 0, this._targetPickerLoadComplete = !0;
 				}));
 			},
@@ -8068,10 +8085,10 @@ var R = class extends E {
 			onSourceDrop: () => {},
 			sourceSettingsSourceId: this._sourceSettingsSourceId,
 			sourceSettingsUnit: this._sourceSettingsSource()?.unit,
-			sourceSettingsGroup: Us(this._sourceSettingsSource()),
+			sourceSettingsGroup: Ws(this._sourceSettingsSource()),
 			sourceSettingsNumeric: this._sourceSettingsSource()?.valueType === "number",
 			sourceSettingsDecimals: this._sourceSettingsSource()?.decimals,
-			onSourceSettingsDecimalsChanged: (e) => this._updateSourceSettings({ decimals: ui(e) }),
+			onSourceSettingsDecimalsChanged: (e) => this._updateSourceSettings({ decimals: di(e) }),
 			onSourceSettingsOpen: (e) => this._openSourceSettings(e),
 			onSourceSettingsClose: () => {
 				this._sourceSettingsSourceId = void 0;
@@ -8093,11 +8110,11 @@ var R = class extends E {
 			onCloseMenu: () => this._closeAttributeMenu(),
 			hideEmptyPickerState: this._pickerEntities().length === 0
 		})}
-      ${this._targetPickerReady && (!ka(this._selectedTargets) || this._selectedSources.length > 0) ? C`<button class="target-picker-done" @click=${() => this._confirm()}>${N(this.hass, "done")}</button>` : C``}
+      ${this._targetPickerReady && (!Aa(this._selectedTargets) || this._selectedSources.length > 0) ? C`<button class="target-picker-done" @click=${() => this._confirm()}>${N(this.hass, "done")}</button>` : C``}
     `;
 	}
 	_onTargetSelectionChanged(e) {
-		let t = new Set(F(this._selectedTargets)), n = P(e), r = F(n).filter((e) => !t.has(e)), i = r.length === 1 && !Na(this._selectedTargets, n) ? r[0] : void 0, a = i ? P({
+		let t = new Set(F(this._selectedTargets)), n = P(e), r = F(n).filter((e) => !t.has(e)), i = r.length === 1 && !Pa(this._selectedTargets, n) ? r[0] : void 0, a = i ? P({
 			...n,
 			entity_id: F(n).filter((e) => e !== i)
 		}) : n;
@@ -8110,7 +8127,7 @@ var R = class extends E {
 	_schedulePendingAttributeMenu() {
 		this._pendingAttributeEntityId && (this._pendingAttributeOpenTimer !== void 0 && clearTimeout(this._pendingAttributeOpenTimer), this._pendingAttributeOpenTimer = setTimeout(() => {
 			this._pendingAttributeOpenTimer = void 0, this._openPendingAttributeMenu();
-		}, Hs));
+		}, Us));
 	}
 	_setExplicitTargetEntity(e, t, n = !0) {
 		let r = F(this._selectedTargets), i = t ? [.../* @__PURE__ */ new Set([...r, e])] : r.filter((t) => t !== e);
@@ -8124,11 +8141,11 @@ I([D({ attribute: !1 })], R.prototype, "hass", void 0), I([D({ attribute: !1 })]
 	type: Boolean,
 	attribute: "browser-history"
 })], R.prototype, "browserHistory", void 0), I([O()], R.prototype, "_selectedSources", void 0), I([O()], R.prototype, "_selectedTargets", void 0), I([O()], R.prototype, "_attributeMenuOpen", void 0), I([O()], R.prototype, "_entityPickerOpen", void 0), I([O()], R.prototype, "_selectedEntityId", void 0), I([O()], R.prototype, "_entitySearch", void 0), I([O()], R.prototype, "_path", void 0), I([O()], R.prototype, "_attributeSearch", void 0), I([O()], R.prototype, "_componentsReady", void 0), I([O()], R.prototype, "_targetPickerReady", void 0), I([O()], R.prototype, "_targetPickerLoadComplete", void 0), I([O()], R.prototype, "_customEntityIds", void 0), I([O()], R.prototype, "_sourceSettingsSourceId", void 0), customElements.get("abh-series-picker") || customElements.define("abh-series-picker", R);
-function Ws(e = "ha-better-history") {
+function Gs(e = "ha-better-history") {
 	customElements.get(e) || customElements.define(e, L);
 }
 // src/const.ts
-var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equinox-better-history", Ys = "equinox-card-editor", Xs = "liquid_glow", Zs = "classic", Qs = "setpoint", $s = "auto", ec = [
+var Ks = "Equinox", qs = "custom:equinox-card", Js = "equinox-card", Ys = "equinox-better-history", Xs = "equinox-card-editor", Zs = "liquid_glow", Qs = "classic", $s = "setpoint", ec = "auto", tc = [
 	"heat",
 	"cool",
 	"heat_cool",
@@ -8136,7 +8153,7 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	"dry",
 	"fan_only",
 	"off"
-], tc = {
+], nc = {
 	heat: "mdi:fire",
 	cool: "mdi:snowflake",
 	heat_cool: "mdi:sun-snowflake-variant",
@@ -8144,7 +8161,7 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	dry: "mdi:water-percent",
 	fan_only: "mdi:fan",
 	off: "mdi:power"
-}, nc = {
+}, rc = {
 	heat: "heat",
 	cool: "cool",
 	heat_cool: "heat-cool",
@@ -8152,7 +8169,7 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	dry: "dry",
 	fan_only: "fan-only",
 	off: "off"
-}, rc = [
+}, ic = [
 	"frost",
 	"eco",
 	"away",
@@ -8161,7 +8178,7 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	"sleep",
 	"activity",
 	"boost"
-], ic = {
+], ac = {
 	frost: "mdi:snowflake-alert",
 	eco: "mdi:leaf",
 	away: "mdi:account-arrow-right",
@@ -8170,13 +8187,13 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	sleep: "mdi:bed",
 	activity: "mdi:motion-sensor",
 	boost: "mdi:rocket-launch-outline"
-}, ac = [
+}, oc = [
 	"off",
 	"on",
 	"vertical",
 	"horizontal",
 	"both"
-], oc = {
+], sc = {
 	off: "mdi:arrow-oscillating-off",
 	Off: "mdi:arrow-oscillating-off",
 	SWING_OFF: "mdi:arrow-oscillating-off",
@@ -8192,12 +8209,12 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	both: "mdi:arrow-all",
 	Both: "mdi:arrow-all",
 	SWING_BOTH: "mdi:arrow-all"
-}, sc = {
+}, cc = {
 	off: "mdi:arrow-oscillating-off",
 	Off: "mdi:arrow-oscillating-off",
 	on: "mdi:arrow-expand-horizontal",
 	On: "mdi:arrow-expand-horizontal"
-}, cc = {
+}, lc = {
 	on: "mdi:fan",
 	On: "mdi:fan",
 	FAN_ON: "mdi:fan",
@@ -8235,13 +8252,13 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	FAN_DIFFUSE: "mdi:fan-chevron-down",
 	auto_fan_turbo: "mdi:fan-speed-2",
 	Turbo: "mdi:fan-speed-2"
-}, lc = [
+}, uc = [
 	"auto_fan_none",
 	"auto_fan_low",
 	"auto_fan_medium",
 	"auto_fan_high",
 	"auto_fan_turbo"
-], uc = [
+], dc = [
 	"off",
 	"auto",
 	"on",
@@ -8252,24 +8269,24 @@ var Gs = "Equinox", Ks = "custom:equinox-card", qs = "equinox-card", Js = "equin
 	"top",
 	"focus",
 	"diffuse"
-], dc = "chauffage", fc = "chauffage-programme-card";
-function pc(e) {
-	return e?.config?.components?.includes(dc) === !0;
+], fc = "chauffage", pc = "chauffage-programme-card";
+function mc(e) {
+	return e?.config?.components?.includes(fc) === !0;
 }
-function mc() {
+function hc() {
 	return typeof customElements < "u" && customElements.get("chauffage-programme-card") !== void 0;
 }
-function hc(e, t) {
-	return t?.show_schedule !== !1 && typeof t?.entity == "string" && t.entity.startsWith("climate.") && pc(e) && mc();
+function gc(e, t) {
+	return t?.show_schedule !== !1 && typeof t?.entity == "string" && t.entity.startsWith("climate.") && mc(e) && hc();
 }
-function gc(e) {
+function _c(e) {
 	return {
-		type: `custom:${fc}`,
+		type: `custom:${pc}`,
 		thermostats: [e]
 	};
 }
 // src/localize/languages/index.ts
-var _c = {
+var vc = {
 	bg: {
 		card: {
 			description: "Карта на Lovelace за Versatile Thermostat и стандартни климатични елементи.",
@@ -8443,6 +8460,7 @@ var _c = {
 					hvac_action: "Действие на HVAC"
 				}
 			},
+			regulation: { note_details: "Научете повече" },
 			boost: {
 				title: "Временен импулс",
 				duration: "Продължителност в минути",
@@ -8714,6 +8732,7 @@ var _c = {
 					hvac_action: "HVAC action"
 				}
 			},
+			regulation: { note_details: "Més informació" },
 			boost: {
 				title: "Temporary boost",
 				duration: "Duration in minutes",
@@ -8985,6 +9004,7 @@ var _c = {
 					hvac_action: "Akce HVAC"
 				}
 			},
+			regulation: { note_details: "Další informace" },
 			boost: {
 				title: "Dočasný boost",
 				duration: "Doba trvání v minutách",
@@ -9256,6 +9276,7 @@ var _c = {
 					hvac_action: "HVAC action"
 				}
 			},
+			regulation: { note_details: "Læs mere" },
 			boost: {
 				title: "Temporary boost",
 				duration: "Duration in minutes",
@@ -9527,6 +9548,7 @@ var _c = {
 					hvac_action: "HVAC-Aktion"
 				}
 			},
+			regulation: { note_details: "Mehr erfahren" },
 			boost: {
 				title: "Temporärer Boost",
 				duration: "Dauer in Minuten",
@@ -9809,6 +9831,7 @@ var _c = {
 					hvac_action: "Ενέργεια HVAC"
 				}
 			},
+			regulation: { note_details: "Μάθετε περισσότερα" },
 			boost: {
 				title: "Προσωρινή ενίσχυση",
 				duration: "Διάρκεια σε λεπτά",
@@ -10123,7 +10146,8 @@ var _c = {
 				action_running: "Running action...",
 				confirm_action_title: "Confirm action",
 				confirm_action_text: "This action will call a Home Assistant service.",
-				sections: "Regulation sections"
+				sections: "Regulation sections",
+				note_details: "Learn more"
 			},
 			boost: {
 				title: "Temporary boost",
@@ -10417,6 +10441,7 @@ var _c = {
 					hvac_action: "Acción HVAC"
 				}
 			},
+			regulation: { note_details: "Más información" },
 			boost: {
 				title: "Impulso temporal",
 				duration: "Duración en minutos",
@@ -10688,6 +10713,7 @@ var _c = {
 					hvac_action: "HVAC-toiminta"
 				}
 			},
+			regulation: { note_details: "Lue lisää" },
 			boost: {
 				title: "Väliaikainen tehonkohennos",
 				duration: "Kesto minuutteina",
@@ -11002,7 +11028,8 @@ var _c = {
 				action_running: "Action en cours...",
 				confirm_action_title: "Confirmer l'action",
 				confirm_action_text: "Cette action va appeler un service Home Assistant.",
-				sections: "Rubriques de régulation"
+				sections: "Rubriques de régulation",
+				note_details: "En savoir plus"
 			},
 			boost: {
 				title: "Boost temporaire",
@@ -11285,6 +11312,7 @@ var _c = {
 					hvac_action: "פעולת HVAC"
 				}
 			},
+			regulation: { note_details: "מידע נוסף" },
 			boost: {
 				title: "הגברה זמנית",
 				duration: "משך בדקות",
@@ -11556,6 +11584,7 @@ var _c = {
 					hvac_action: "HVAC művelet"
 				}
 			},
+			regulation: { note_details: "További információ" },
 			boost: {
 				title: "Ideiglenes erősítés",
 				duration: "Időtartam percben",
@@ -11827,6 +11856,7 @@ var _c = {
 					hvac_action: "Azione HVAC"
 				}
 			},
+			regulation: { note_details: "Scopri di più" },
 			boost: {
 				title: "Potenziamento temporaneo",
 				duration: "Durata in minuti",
@@ -12098,6 +12128,7 @@ var _c = {
 					hvac_action: "HVAC-actie"
 				}
 			},
+			regulation: { note_details: "Meer informatie" },
 			boost: {
 				title: "Tijdelijke verhoging",
 				duration: "Duur in minuten",
@@ -12369,6 +12400,7 @@ var _c = {
 					hvac_action: "HVAC-handling"
 				}
 			},
+			regulation: { note_details: "Les mer" },
 			boost: {
 				title: "Midlertidig boost",
 				duration: "Varighet i minutter",
@@ -12640,6 +12672,7 @@ var _c = {
 					hvac_action: "Działanie HVAC"
 				}
 			},
+			regulation: { note_details: "Dowiedz się więcej" },
 			boost: {
 				title: "Tymczasowe przyspieszenie",
 				duration: "Czas trwania w minutach",
@@ -12911,6 +12944,7 @@ var _c = {
 					hvac_action: "Ação HVAC"
 				}
 			},
+			regulation: { note_details: "Saiba mais" },
 			boost: {
 				title: "Impulso temporário",
 				duration: "Duração em minutos",
@@ -13182,6 +13216,7 @@ var _c = {
 					hvac_action: "Действие HVAC"
 				}
 			},
+			regulation: { note_details: "Подробнее" },
 			boost: {
 				title: "Временное ускорение",
 				duration: "Продолжительность в минутах",
@@ -13453,6 +13488,7 @@ var _c = {
 					hvac_action: "Akcia HVAC"
 				}
 			},
+			regulation: { note_details: "Ďalšie informácie" },
 			boost: {
 				title: "Dočasný boost",
 				duration: "Trvanie v minútach",
@@ -13724,6 +13760,7 @@ var _c = {
 					hvac_action: "空调动作"
 				}
 			},
+			regulation: { note_details: "了解更多" },
 			boost: {
 				title: "临时加速",
 				duration: "持续时间（分钟）",
@@ -13822,19 +13859,19 @@ var _c = {
 			}
 		}
 	}
-}, vc = /* @__PURE__ */ new Map();
-for (let [e, t] of Object.entries(_c)) vc.set(e, t);
-function yc(e) {
+}, yc = /* @__PURE__ */ new Map();
+for (let [e, t] of Object.entries(vc)) yc.set(e, t);
+function bc(e) {
 	return e.toLowerCase().split("-")[0] || "en";
 }
-function bc(e) {
-	return vc.get(yc(e));
+function xc(e) {
+	return yc.get(bc(e));
 }
 // src/localize/localize.ts
-function xc(e) {
+function Sc(e) {
 	return (e ?? "en").toLowerCase().split("-")[0] || "en";
 }
-function Sc(e, t) {
+function Cc(e, t) {
 	let n = t.split("."), r = e;
 	for (let e = 0; e < n.length; e++) {
 		if (typeof r != "object" || !r) return;
@@ -13848,15 +13885,15 @@ function Sc(e, t) {
 	}
 	return typeof r == "string" ? r : void 0;
 }
-function Cc(e, t) {
+function wc(e, t) {
 	return Object.entries(t).reduce((e, [t, n]) => e.replaceAll(`{${t}}`, String(n)), e);
 }
 function z(e, t, n = {}) {
-	let r = bc(xc(e)), i = bc("en");
-	return Cc((r == null ? void 0 : Sc(r, t)) ?? (i == null ? void 0 : Sc(i, t)) ?? t, n);
+	let r = xc(Sc(e)), i = xc("en");
+	return wc((r == null ? void 0 : Cc(r, t)) ?? (i == null ? void 0 : Cc(i, t)) ?? t, n);
 }
 // src/data/mode-customizations.ts
-var wc = {
+var Tc = {
 	hvac: [
 		"heat",
 		"cool",
@@ -13904,43 +13941,43 @@ var wc = {
 		"swing-horizontal",
 		"swing-both"
 	]
-}, Tc = Object.keys(wc), Ec = (e, t) => Object.prototype.hasOwnProperty.call(e, t);
-function Dc(e, t, n) {
-	let r = e?.mode_customizations?.[t];
-	return n !== void 0 && r && Ec(r, n) ? r[n] : void 0;
-}
+}, Ec = Object.keys(Tc), Dc = (e, t) => Object.prototype.hasOwnProperty.call(e, t);
 function Oc(e, t, n) {
-	return Dc(e, t, n)?.hidden === !0 ? !0 : t === "hvac" ? e?.hidden_hvac_modes?.includes(n) === !0 : t === "preset" && e?.hidden_preset_modes?.includes(n) === !0;
+	let r = e?.mode_customizations?.[t];
+	return n !== void 0 && r && Dc(r, n) ? r[n] : void 0;
 }
-function kc({ config: e, language: t, family: n, mode: r }) {
-	let i = Dc(e, n, r)?.label;
+function kc(e, t, n) {
+	return Oc(e, t, n)?.hidden === !0 ? !0 : t === "hvac" ? e?.hidden_hvac_modes?.includes(n) === !0 : t === "preset" && e?.hidden_preset_modes?.includes(n) === !0;
+}
+function Ac({ config: e, language: t, family: n, mode: r }) {
+	let i = Oc(e, n, r)?.label;
 	if (i) return i;
 	let a = `${n === "hvac" ? "main.hvac" : n === "preset" ? "main.preset" : n === "fan" ? "main.fan" : "main.swing"}.${r}`, o = z(t, a);
 	return o === a ? r : o;
 }
 function B({ config: e, family: t, mode: n, defaultIcon: r }) {
-	let i = Dc(e, t, n)?.icon;
+	let i = Oc(e, t, n)?.icon;
 	return i?.startsWith("mdi:") ? i : r;
 }
-function Ac({ config: e, family: t, mode: n, defaultTone: r }) {
-	let i = Dc(e, t, n)?.tone;
-	return i && wc[t].includes(i) ? i : r ?? "";
+function V({ config: e, family: t, mode: n, defaultTone: r }) {
+	let i = Oc(e, t, n)?.tone;
+	return i && Tc[t].includes(i) ? i : r ?? "";
 }
-function V({ config: e, family: t, modes: n, standardOrder: r }) {
+function H({ config: e, family: t, modes: n, standardOrder: r }) {
 	let i = [...new Set(n)], a = new Set(i);
-	return [...r.filter((e) => a.has(e)), ...i.filter((e) => !r.includes(e))].filter((n) => !Oc(e, t, n));
+	return [...r.filter((e) => a.has(e)), ...i.filter((e) => !r.includes(e))].filter((n) => !kc(e, t, n));
 }
 function jc(e) {
 	if (!e || typeof e != "object" || Array.isArray(e)) return;
 	let t = e, n = {};
-	for (let e of Tc) {
+	for (let e of Ec) {
 		let r = t[e];
 		if (!r || typeof r != "object" || Array.isArray(r)) continue;
 		let i = {};
 		for (let [t, n] of Object.entries(r)) {
 			if (t === "" || !n || typeof n != "object" || Array.isArray(n)) continue;
 			let r = n, a = {}, o = typeof r.label == "string" ? r.label.trim() : "", s = typeof r.icon == "string" ? r.icon.trim() : "", c = typeof r.tone == "string" ? r.tone.trim() : "";
-			o && (a.label = o), s.startsWith("mdi:") && (a.icon = s), wc[e].includes(c) && (a.tone = c), r.hidden === !0 && (a.hidden = !0), Object.keys(a).length > 0 && Object.defineProperty(i, t, {
+			o && (a.label = o), s.startsWith("mdi:") && (a.icon = s), Tc[e].includes(c) && (a.tone = c), r.hidden === !0 && (a.hidden = !0), Object.keys(a).length > 0 && Object.defineProperty(i, t, {
 				value: a,
 				enumerable: !0,
 				configurable: !0,
@@ -13984,15 +14021,15 @@ var Lc = ["flat", "liquid_glow"], Rc = [
 	"custom",
 	"disabled"
 ], Hc = ["horizontal", "vertical"], Uc = {
-	theme: Xs,
-	display_mode: Zs,
-	primary_display: Qs,
+	theme: Zs,
+	display_mode: Qs,
+	primary_display: $s,
 	setpoint_selector: "slider",
 	disable_name: !1,
 	show_fan_mode: !0,
 	show_swing_mode: !0,
 	hide_lock_button: !1,
-	additional_dashboards: $s,
+	additional_dashboards: ec,
 	state_icons_layout: "horizontal",
 	show_power_value: !0,
 	show_current_temperature: !0,
@@ -14221,7 +14258,7 @@ var qc = class extends E {
         ${n.length === 0 ? C`<div class="options-empty">${z(e, this._config.entity ? r : "editor.visibility.no_entity")}</div>` : C`
               <div class="checkbox-list">
                 ${n.map((n) => {
-			let r = this._modeCustomization(t, n), i = kc({
+			let r = this._modeCustomization(t, n), i = Ac({
 				language: e,
 				family: t,
 				mode: n
@@ -14246,7 +14283,7 @@ var qc = class extends E {
                       ></ha-icon-picker>
                       <label>${z(e, "editor.mode_customization.tone")}<select .value=${r.tone ?? ""} @change=${(e) => this._commitModeCustomization(t, n, { tone: e.currentTarget.value })}>
                         <option value="">${z(e, "editor.mode_customization.automatic")}</option>
-                        ${wc[t].map((e) => C`<option value=${e}>${e}</option>`)}
+                        ${Tc[t].map((e) => C`<option value=${e}>${e}</option>`)}
                       </select></label>
                     </div>
                   </div>`;
@@ -14420,7 +14457,7 @@ var qc = class extends E {
 			"show_events",
 			"hide_lock_button",
 			"show_menu",
-			...pc(this.hass) ? ["show_schedule"] : []
+			...mc(this.hass) ? ["show_schedule"] : []
 		].map((e) => ({
 			name: e,
 			selector: { boolean: {} }
@@ -14462,10 +14499,10 @@ var qc = class extends E {
 	_supportedModes(e) {
 		if (e === "fan") {
 			let t = this._climateEntity()?.attributes.vtherm_over_climate;
-			return V({
+			return H({
 				family: e,
-				modes: typeof t?.auto_fan_mode == "string" || typeof t?.current_auto_fan_mode == "string" ? lc : this._attributeModes("fan_modes"),
-				standardOrder: uc
+				modes: typeof t?.auto_fan_mode == "string" || typeof t?.current_auto_fan_mode == "string" ? uc : this._attributeModes("fan_modes"),
+				standardOrder: dc
 			});
 		}
 		let t = {
@@ -14474,19 +14511,19 @@ var qc = class extends E {
 			swing: "swing_modes",
 			swing_horizontal: "swing_horizontal_modes"
 		}, n = {
-			hvac: ec,
-			preset: rc,
-			swing: ac,
+			hvac: tc,
+			preset: ic,
+			swing: oc,
 			swing_horizontal: ["off", "on"]
 		};
-		return V({
+		return H({
 			family: e,
 			modes: this._attributeModes(t[e]).filter((t) => e !== "preset" || t !== "none"),
 			standardOrder: n[e]
 		});
 	}
 	_modeCustomization(e, t) {
-		let n = Dc(this._config, e, t) ?? {}, r = this._pendingModeCustomizations.get(e)?.get(t);
+		let n = Oc(this._config, e, t) ?? {}, r = this._pendingModeCustomizations.get(e)?.get(t);
 		if (!r) return n;
 		let i = {
 			...n,
@@ -14496,7 +14533,7 @@ var qc = class extends E {
 	}
 	_isModeHidden(e, t) {
 		let n = this._pendingModeCustomizations.get(e)?.get(t);
-		return n && Object.prototype.hasOwnProperty.call(n, "hidden") ? n.hidden === !0 : Oc(this._config, e, t);
+		return n && Object.prototype.hasOwnProperty.call(n, "hidden") ? n.hidden === !0 : kc(this._config, e, t);
 	}
 	_stageModeCustomization(e, t, n) {
 		let r = this._pendingModeCustomizations.get(e) ?? /* @__PURE__ */ new Map();
@@ -14513,7 +14550,7 @@ var qc = class extends E {
 		let e = this._config;
 		for (let [t, n] of this._pendingModeCustomizations) for (let [r, i] of n) {
 			let n = {
-				...Dc(e, t, r) ?? {},
+				...Oc(e, t, r) ?? {},
 				...i
 			};
 			i.hidden === !1 && delete n.hidden;
@@ -14549,7 +14586,7 @@ var qc = class extends E {
 		}), this._emitConfigChanged();
 	}
 };
-customElements.get("equinox-card-editor") || customElements.define(Ys, qc);
+customElements.get("equinox-card-editor") || customElements.define(Xs, qc);
 // src/data/actions.ts
 var Jc = {
 	auto_fan_none: "None",
@@ -14558,16 +14595,16 @@ var Jc = {
 	auto_fan_high: "High",
 	auto_fan_turbo: "Turbo"
 };
-function H(e) {
+function U(e) {
 	return e.viewModel?.vt?.lock.isUserLocked === !0;
 }
-function U() {
+function W() {
 	return {
 		ok: !1,
 		error: "locked"
 	};
 }
-function W() {
+function G() {
 	return {
 		ok: !1,
 		error: "unsupported"
@@ -14579,7 +14616,7 @@ function Yc() {
 		error: "invalid_payload"
 	};
 }
-async function G(e, t, n, r) {
+async function K(e, t, n, r) {
 	try {
 		return await e.hass.callService(t, n, r), { ok: !0 };
 	} catch (e) {
@@ -14594,94 +14631,94 @@ function Xc(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
 async function Zc(e, t) {
-	return H(e) ? U() : Xc(t.targetTempLow) && Xc(t.targetTempHigh) ? G(e, "climate", "set_temperature", {
+	return U(e) ? W() : Xc(t.targetTempLow) && Xc(t.targetTempHigh) ? K(e, "climate", "set_temperature", {
 		entity_id: e.entityId,
 		target_temp_low: t.targetTempLow,
 		target_temp_high: t.targetTempHigh
-	}) : Xc(t.temperature) ? G(e, "climate", "set_temperature", {
+	}) : Xc(t.temperature) ? K(e, "climate", "set_temperature", {
 		entity_id: e.entityId,
 		temperature: t.temperature
 	}) : Yc();
 }
 async function Qc(e, t) {
-	return H(e) ? U() : e.viewModel?.climate.hvacModes.includes(t) ? G(e, "climate", "set_hvac_mode", {
+	return U(e) ? W() : e.viewModel?.climate.hvacModes.includes(t) ? K(e, "climate", "set_hvac_mode", {
 		entity_id: e.entityId,
 		hvac_mode: t
-	}) : W();
+	}) : G();
 }
 async function $c(e, t) {
-	return H(e) ? U() : e.viewModel?.climate.presetModes.includes(t) ? G(e, "climate", "set_preset_mode", {
+	return U(e) ? W() : e.viewModel?.climate.presetModes.includes(t) ? K(e, "climate", "set_preset_mode", {
 		entity_id: e.entityId,
 		preset_mode: t
-	}) : W();
+	}) : G();
 }
 async function el(e, t) {
-	return H(e) ? U() : e.viewModel?.climate.fanModes.includes(t) ? G(e, "climate", "set_fan_mode", {
+	return U(e) ? W() : e.viewModel?.climate.fanModes.includes(t) ? K(e, "climate", "set_fan_mode", {
 		entity_id: e.entityId,
 		fan_mode: t
-	}) : W();
+	}) : G();
 }
 async function tl(e, t) {
-	return H(e) ? U() : e.viewModel?.climate.swingModes.includes(t) ? G(e, "climate", "set_swing_mode", {
+	return U(e) ? W() : e.viewModel?.climate.swingModes.includes(t) ? K(e, "climate", "set_swing_mode", {
 		entity_id: e.entityId,
 		swing_mode: t
-	}) : W();
+	}) : G();
 }
 async function nl(e, t) {
-	return H(e) ? U() : e.viewModel?.climate.swingHorizontalModes.includes(t) ? G(e, "climate", "set_swing_horizontal_mode", {
+	return U(e) ? W() : e.viewModel?.climate.swingHorizontalModes.includes(t) ? K(e, "climate", "set_swing_horizontal_mode", {
 		entity_id: e.entityId,
 		swing_horizontal_mode: t
-	}) : W();
+	}) : G();
 }
 async function rl(e, t, n) {
-	return H(e) ? U() : !e.viewModel?.vt?.isVt || !e.viewModel.vt.timedPresetManager ? W() : !Number.isInteger(n) || n < 1 || n > 1440 || t.trim() === "" ? Yc() : G(e, "versatile_thermostat", "set_timed_preset", {
+	return U(e) ? W() : !e.viewModel?.vt?.isVt || !e.viewModel.vt.timedPresetManager ? G() : !Number.isInteger(n) || n < 1 || n > 1440 || t.trim() === "" ? Yc() : K(e, "versatile_thermostat", "set_timed_preset", {
 		entity_id: e.entityId,
 		preset: t,
 		duration_minutes: n
 	});
 }
 async function il(e) {
-	return H(e) ? U() : e.viewModel?.vt?.timedPreset.isActive ? G(e, "versatile_thermostat", "cancel_timed_preset", { entity_id: e.entityId }) : W();
+	return U(e) ? W() : e.viewModel?.vt?.timedPreset.isActive ? K(e, "versatile_thermostat", "cancel_timed_preset", { entity_id: e.entityId }) : G();
 }
 async function al(e, t) {
-	if (H(e)) return U();
-	if (e.viewModel?.vt?.fan.kind !== "legacy") return W();
+	if (U(e)) return W();
+	if (e.viewModel?.vt?.fan.kind !== "legacy") return G();
 	let n = Jc[t];
-	return n ? G(e, "versatile_thermostat", "set_auto_fan_mode", {
+	return n ? K(e, "versatile_thermostat", "set_auto_fan_mode", {
 		entity_id: e.entityId,
 		auto_fan_mode: n
 	}) : Yc();
 }
 async function ol(e, t) {
-	if (H(e)) return U();
+	if (U(e)) return W();
 	let n = e.config?.auto_fan_enable_entity;
-	return e.viewModel?.vt?.fan.kind !== "plugin" || !e.viewModel.vt.fan.pluginSwitchAvailable || !n ? W() : n.startsWith("switch.") ? G(e, "switch", t ? "turn_on" : "turn_off", { entity_id: n }) : Yc();
+	return e.viewModel?.vt?.fan.kind !== "plugin" || !e.viewModel.vt.fan.pluginSwitchAvailable || !n ? G() : n.startsWith("switch.") ? K(e, "switch", t ? "turn_on" : "turn_off", { entity_id: n }) : Yc();
 }
 async function sl(e, t) {
-	if (H(e)) return U();
+	if (U(e)) return W();
 	let n = e.viewModel?.vt?.autoStartStop, r = e.config?.auto_start_stop_enable_entity, i = e.config?.auto_start_stop_stop_mode_entity;
-	if (!n?.isConfigured || !n.enableEntityAvailable || !n.stopModeEntityAvailable || !r || !i) return W();
+	if (!n?.isConfigured || !n.enableEntityAvailable || !n.stopModeEntityAvailable || !r || !i) return G();
 	if (!r.startsWith("switch.") || !i.startsWith("select.")) return Yc();
-	if (t === "disabled") return G(e, "switch", "turn_off", { entity_id: r });
+	if (t === "disabled") return K(e, "switch", "turn_off", { entity_id: r });
 	if (!n.stopModeOptions.includes(t)) return Yc();
 	if (!n.isEnabled) {
-		let t = await G(e, "switch", "turn_on", { entity_id: r });
+		let t = await K(e, "switch", "turn_on", { entity_id: r });
 		if (!t.ok) return t;
 	}
-	return G(e, "select", "select_option", {
+	return K(e, "select", "select_option", {
 		entity_id: i,
 		option: t
 	});
 }
 async function cl(e, t) {
-	if (!e.viewModel?.vt?.lock.isConfigured) return W();
+	if (!e.viewModel?.vt?.lock.isConfigured) return G();
 	let n = { entity_id: e.entityId };
-	return t && (n.code = t), G(e, "versatile_thermostat", "lock", n);
+	return t && (n.code = t), K(e, "versatile_thermostat", "lock", n);
 }
 async function ll(e, t) {
-	if (!e.viewModel?.vt?.lock.isConfigured) return W();
+	if (!e.viewModel?.vt?.lock.isConfigured) return G();
 	let n = { entity_id: e.entityId };
-	return t && (n.code = t), G(e, "versatile_thermostat", "unlock", n);
+	return t && (n.code = t), K(e, "versatile_thermostat", "unlock", n);
 }
 // src/data/colors.ts
 var ul = {
@@ -14702,7 +14739,7 @@ var ul = {
 	fan_only: "fan-only",
 	off: "off"
 };
-function K(e) {
+function q(e) {
 	return e ? e === "idle" ? "muted" : e === "off" ? "off" : dl[ul[e] ?? e] ?? "" : "";
 }
 function fl(e, t) {
@@ -14765,7 +14802,7 @@ var vl = {
 		kind: "regulation-dashboard",
 		algorithm: "smartpi",
 		title: "Smart PI",
-		translations: /* @__PURE__ */ JSON.parse("{\"fr\":{\"sections.overview.title\":\"Synthèse\",\"sections.overview.summary\":\"Température, consigne et commande Smart PI.\",\"sections.learning.title\":\"Apprentissage\",\"sections.learning.summary\":\"Mesures de la réponse de l'installation et des pertes thermiques.\",\"sections.model.title\":\"Modèle et prévision\",\"sections.model.summary\":\"Modèle A/B, fiabilité et temps mort.\",\"sections.command.title\":\"Commande\",\"sections.command.summary\":\"Demande de puissance, limites et détail de la commande.\",\"sections.anticipation.title\":\"Approche de consigne\",\"sections.anticipation.summary\":\"Consigne, anticipation de la température et évolution de la commande.\",\"sections.health.title\":\"Protections\",\"sections.health.summary\":\"Gouvernance, protections et calibration.\",\"sections.actions.title\":\"Actions\",\"sections.actions.summary\":\"Actions de maintenance de l'apprentissage et de la régulation.\",\"hero.overview.title\":\"Smart PI pilote la régulation\",\"hero.overview.bootstrap\":\"L'installation collecte ses premières mesures. Elle chauffe ou refroidit entre les seuils de température configurés pendant cet apprentissage.\",\"hero.overview.calibration\":\"Une calibration est en cours pour recaler le comportement thermique.\",\"hero.overview.degraded\":\"La régulation limite l'adaptation car le modèle manque de fiabilité.\",\"hero.overview.diagnostic_missing.title\":\"Diagnostics indisponibles\",\"hero.overview.diagnostic_missing\":\"L'entité de diagnostic Smart PI n'est pas disponible.\",\"hero.learning.title\":\"Apprentissage de l'installation\",\"hero.learning.subtitle\":\"Suivi des mesures collectées.\",\"hero.model.title\":\"Modèle et prévision thermique\",\"hero.model.subtitle\":\"Le modèle appris A/B et le temps mort décrivent la réponse thermique ; le modèle de pièce dispose de son propre onglet.\",\"hero.health.title\":\"Surveillance active\",\"hero.health.subtitle\":\"Les protections peuvent figer l'apprentissage ; une calibration ne se lance que sur demande.\",\"hero.actions.title\":\"Actions Smart PI\",\"hero.actions.subtitle\":\"Les actions sont appliquées au thermostat configuré après confirmation.\",\"metrics.temperature\":\"Température\",\"metrics.error\":\"Écart consigne\",\"metrics.integral_error\":\"Intégrale\",\"metrics.current_cycle\":\"Cycle courant\",\"metrics.next_cycle\":\"Prochain cycle\",\"metrics.linear_current_cycle\":\"Cycle courant linéaire\",\"metrics.linear_next_cycle\":\"Prochain cycle linéaire\",\"metrics.command\":\"Commande\",\"metrics.limited\":\"Limitée\",\"metrics.applied\":\"Commande appliquée\",\"metrics.pi\":\"PI\",\"metrics.ff\":\"Feed-forward\",\"metrics.hold\":\"Maintien\",\"metrics.kp\":\"Kp\",\"metrics.ki\":\"Ki\",\"metrics.a\":\"A - Réponse signée (chauffage + / refroidissement -)\",\"metrics.b\":\"B - Pertes thermiques\",\"metrics.tau\":\"Constante de temps de la pièce\",\"metrics.a_stability\":\"Dispersion A\",\"metrics.b_stability\":\"Dispersion B\",\"metrics.accepted_a\":\"Mises à jour A acceptées\",\"metrics.accepted_b\":\"Mises à jour B acceptées\",\"metrics.bootstrap_a\":\"Mesures de réponse (A)\",\"metrics.bootstrap_b\":\"Mesures de pertes (B)\",\"metrics.history_a\":\"Mesures de réponse (A)\",\"metrics.history_b\":\"Mesures de pertes (B)\",\"metrics.learning_enabled\":\"Apprentissage thermique\",\"metrics.a_drift\":\"Dérive A\",\"metrics.b_drift\":\"Dérive B\",\"metrics.learn_b_converged\":\"B convergé\",\"metrics.learning_last_reason\":\"Dernière raison\",\"metrics.confidence\":\"Confiance modèle\",\"metrics.reliability\":\"Fiabilité\",\"metrics.tau_reliable\":\"Constante de temps de la pièce\",\"metrics.governance\":\"Régime de gouvernance\",\"metrics.thermal_decision\":\"Décision thermique\",\"metrics.thermal_reason\":\"Raison\",\"metrics.deadband_source\":\"Source deadband\",\"metrics.deadband_mode\":\"Mode deadband\",\"metrics.in_deadband\":\"Dans la bande morte\",\"metrics.deadband_integral_speed\":\"Vitesse de l'intégrale\",\"metrics.deadband_proportional\":\"P dans la bande morte\",\"metrics.in_near_band\":\"Zone proche\",\"metrics.in_deadtime\":\"Fenêtre de temps mort\",\"metrics.saturation\":\"Saturation\",\"metrics.integral_mode\":\"Mode intégrale\",\"metrics.integral_hold\":\"Maintien intégrale\",\"metrics.integral_hold_source\":\"Source du maintien intégral\",\"metrics.restart_reason\":\"Raison du redémarrage\",\"metrics.calibration_state\":\"Calibration\",\"metrics.calibration_last_time\":\"Dernière calibration\",\"groups.overview.thermal\":\"Température et consigne\",\"groups.overview.command\":\"Commande en cours\",\"groups.overview.influence\":\"Influence actuelle\",\"groups.command.actuator_cycle\":\"Cycle actionneur\",\"groups.command.limitation_chain\":\"Chaîne de limitation\",\"groups.command.water\":\"Chauffage à eau avec loi d'eau\",\"groups.command.contributions\":\"Contributions de contrôle\",\"groups.learning.drift\":\"Dérive et convergence\",\"groups.health.governance\":\"Gouvernance et décision thermique\",\"groups.health.protections\":\"Protections thermiques\",\"groups.health.integral\":\"Intégrale\",\"groups.health.restart\":\"Redémarrage\",\"groups.health.calibration\":\"Calibration\",\"groups.actions.learning\":\"Apprentissage thermique\",\"groups.actions.maintenance\":\"Maintenance\",\"status.learning.enabled\":\"Actif\",\"status.learning.paused\":\"En pause\",\"status.drift.NORMAL\":\"Normale\",\"status.drift.DRIFT_SUSPECTED\":\"Dérive suspectée\",\"status.drift.RECENTERING\":\"Recentrement en cours\",\"status.confidence.ab_ok\":\"Modèle fiable\",\"status.confidence.ab_bootstrap\":\"Apprentissage initial du modèle\",\"status.confidence.ab_degraded\":\"Modèle partiel\",\"status.confidence.ab_bad\":\"Modèle insuffisant\",\"status.confidence.unknown\":\"Confiance inconnue\",\"status.confidence.ab_ok.description\":\"Les échantillons A et B sont suffisamment cohérents pour utiliser le modèle normalement.\",\"status.confidence.ab_bootstrap.description\":\"Les mesures de l'installation sont encore en cours de collecte ou de validation.\",\"status.confidence.ab_degraded.description\":\"Une partie du modèle est exploitable, mais la régulation reste prudente.\",\"status.confidence.ab_bad.description\":\"Le modèle n'est pas assez fiable ; Smart PI limite ou évite son influence.\",\"status.confidence.unknown.description\":\"Le niveau de confiance n'est pas encore publié par le diagnostic.\",\"status.boolean.true\":\"Oui\",\"status.boolean.false\":\"Non\",\"status.reliability.true\":\"Fiable\",\"status.reliability.false\":\"Non fiable\",\"status.coherence.collecting\":\"En collecte\",\"status.coherence.coherent\":\"Cohérente\",\"status.coherence.watch\":\"À surveiller\",\"status.coherence.acceptable\":\"Acceptable\",\"status.coherence.dispersed\":\"Dispersée\",\"status.coherence.unstable\":\"Instable\",\"status.coherence.very_unstable\":\"Très instable\",\"status.regime.warmup\":\"Échauffement\",\"status.regime.excited_stable\":\"Stable excité\",\"status.regime.near_band\":\"Zone proche\",\"status.regime.dead_band\":\"Bande morte\",\"status.regime.hold\":\"Maintien\",\"status.regime.perturbed\":\"Perturbé\",\"status.regime.degraded\":\"Dégradé\",\"status.regime.saturated\":\"Saturé\",\"status.boolean.active\":\"Actif\",\"status.deadband.power_source.none\":\"Aucune source de maintien\",\"status.deadband.power_source.ff_plus_pi\":\"Feed-forward et PI\",\"status.deadband.p_mode.init\":\"Initialisation\",\"status.deadband.p_mode.deadband_frozen\":\"P gelée en zone morte\",\"status.deadband.p_mode.off\":\"P hors zone morte\",\"status.deadband.p_mode.deadzone_edge\":\"P au bord de la zone proche\",\"status.deadband.p_mode.deadband_reduced\":\"P réduit dans la bande morte\",\"status.deadband.p_mode.deadzone_reduced\":\"P réduit dans la zone proche\",\"status.saturation.NO_SAT\":\"Sans saturation\",\"status.saturation.SAT_HI\":\"Limite haute\",\"status.saturation.SAT_LO\":\"Limite basse\",\"fallback.unknown_code\":\"Code inconnu\",\"notes.learning\":\"A décrit l'effet du chauffage ou du refroidissement sur la température ; B décrit les échanges thermiques avec l'extérieur. Les mesures attendent une réponse stabilisée et des variations de température suffisantes. A peut être ajusté lorsque B est affiné, sans nouvelle mesure de réponse.\",\"actions.reset_learning\":\"Réinitialiser l'apprentissage\",\"actions.reset_learning.confirm\":\"Smart PI va effacer les mesures apprises et recommencer l'apprentissage initial de l'installation.\",\"actions.pause_learning\":\"Mettre l'apprentissage en pause\",\"actions.pause_learning.confirm\":\"Smart PI continuera à réguler avec le modèle actuel, mais cessera de collecter des observations thermiques et des mesures de temps mort.\",\"actions.resume_learning\":\"Reprendre l'apprentissage\",\"actions.resume_learning.confirm\":\"Smart PI reprendra la collecte d'observations thermiques et de temps mort.\",\"actions.force_calibration\":\"Forcer une calibration\",\"actions.force_calibration.confirm\":\"Smart PI lancera une calibration si l'état actuel le permet.\",\"actions.reset_integral\":\"Réinitialiser l'intégrale\",\"actions.reset_integral.confirm\":\"Smart PI remettra le terme intégral à zéro sans effacer le modèle appris.\",\"graphs.command.title\":\"Pourquoi la commande bouge\",\"graphs.command.applied\":\"Commande appliquée\",\"graphs.command.command\":\"Commande calculée\",\"graphs.command.ff\":\"Feed-forward total\",\"graphs.overview.title\":\"Température, consigne et puissance (6 h)\",\"graphs.overview.temperature\":\"Température mesurée\",\"graphs.overview.applied\":\"Commande appliquée\",\"graphs.model.title\":\"Paramètres A et B (1R1C) (24h)\",\"graphs.model.a\":\"A - Réponse signée (chauffage + / refroidissement -)\",\"graphs.model.b\":\"B - Pertes thermiques\",\"metrics.user_setpoint\":\"Consigne utilisateur\",\"groups.approach.setpoint\":\"Consigne et température\",\"groups.approach.anticipation\":\"Anticipation\",\"metrics.anticipation.correction\":\"Correction d'anticipation\",\"metrics.anticipation.temperature\":\"Température anticipée\",\"metrics.anticipation.horizon\":\"Horizon d'anticipation\",\"metrics.anticipation.source\":\"Origine de l'horizon\",\"status.anticipation.source.none\":\"Aucun\",\"notes.approach.anticipation\":\"En phase stable, la température mesurée est corrigée de la distance que la pièce va parcourir pendant le temps entre une commande et son effet (au plus 1 °C). La correction est nulle hors phase stable, sans horizon ou sans pente de la température. L'horizon est le retard de l'émetteur du modèle de réponse (le temps mort plus le reste du retard de l'émetteur) quand il est publié ; sans modèle, il vient des impulsions de mesure du démarrage direct quand elles ont donné un retard de l'émetteur, à défaut du temps mort après un démarrage.\",\"graphs.approach.temperature\":\"Température mesurée, température anticipée et consigne\",\"graphs.approach.command\":\"Commande calculée et commande appliquée\",\"notes.approach.history\":\"Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne, avec la phase de régulation en bandeau dessous. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.\",\"metrics.ti\":\"Temps intégral effectif (Ti)\",\"groups.command.gains\":\"Gains PI\",\"metrics.learning_stage\":\"Phase d'apprentissage\",\"status.learning.stage.bootstrap\":\"Apprentissage initial\",\"status.learning.stage.learning\":\"Enrichissement du modèle\",\"status.learning.stage.monitoring\":\"Surveillance du modèle\",\"status.learning.stage.degraded\":\"Modèle dégradé\",\"notes.learning.bootstrap\":\"Les barres comptent les mesures collectées, pas la progression totale de l'apprentissage. Atteindre un objectif ne garantit pas leur validation : les mesures de réponse peuvent encore attendre le modèle de réponse, puis être réévaluées. L'apprentissage peut donc continuer ou demander des mesures supplémentaires.\",\"groups.model.deadtime_detection\":\"Détection du temps mort\",\"metrics.deadtime_state\":\"État du détecteur\",\"status.deadtime.off\":\"Au repos\",\"status.deadtime.waiting_heat\":\"Attente d'une montée de température\",\"status.deadtime.waiting_cool\":\"Attente d'une baisse de température\",\"status.deadtime.heating\":\"Suivi de la réponse montante\",\"status.deadtime.cooling\":\"Suivi de la réponse descendante\",\"metrics.deadtime_waiting_elapsed\":\"Attente en cours\",\"notes.model.deadtime\":\"Les résultats concernent la dernière attente de la réponse à un démarrage. Une interruption indique un changement de puissance avant la détection, pas un défaut du modèle.\",\"status.deadtime.outcome.detected\":\"Détecté\",\"status.deadtime.outcome.timeout\":\"Attente expirée\",\"status.deadtime.outcome.aborted\":\"Interrompu\",\"metrics.deadtime_outcome_heat\":\"Dernière attente de montée\",\"metrics.deadtime_outcome_cool\":\"Dernière attente de baisse\",\"status.integral.unwind_high\":\"Décharge intégrale à la limite haute\",\"status.integral.unwind_low\":\"Décharge intégrale à la limite basse\",\"status.learning.transient_a\":\"Stabilisation avant une mesure de A\",\"status.learning.transient_b\":\"Stabilisation avant une mesure de B\",\"status.learning.water_too_cold\":\"Eau trop froide : mesure ignorée\",\"status.learning.water_output_limited\":\"Puissance de l'émetteur limitée : mesure ignorée\",\"notes.command.integral\":\"L'intégrale corrige les écarts persistants à l'échelle de quelques heures. Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.\",\"graphs.command.integral\":\"Évolution de l'intégrale\",\"graphs.command.gains\":\"Évolution des gains PI\",\"notes.command.history\":\"L'intégrale est un cumul d'écart de température en °C·min, pas un pourcentage de puissance. Les gains Kp et Ki traduisent les écarts et ce cumul en commande ; leurs courbes utilisent des échelles distinctes.\",\"notes.learning.paused\":\"L’apprentissage est en pause : A/B et le modèle de réponse ne mesurent plus. La régulation utilise le modèle courant ; les mesures reprendront à sa réactivation.\",\"status.integral.guard_cut\":\"Coupure de protection thermique\",\"status.integral.guard_cut.description\":\"Le chauffage est coupé pour éviter une surchauffe. La reprise attend une baisse suffisante de température ; l'excès d'intégrale diminue pendant la coupure tout en conservant la correction utile.\",\"metrics.holding.source.0\":\"Modèle appris A/B\",\"metrics.holding.source\":\"Source de la puissance de maintien\",\"notes.holding\":\"Le maintien vient du modèle appris A/B. Le modèle de pièce est observé seulement : il n’intervient pas dans la régulation.\",\"metrics.water.mode\":\"Mode\",\"status.water.mode.with_sensor\":\"Avec sonde d'eau\",\"status.water.mode.without_sensor\":\"Sans sonde d'eau\",\"metrics.water.emitter\":\"Émetteur\",\"status.water.emitter.radiator\":\"Radiateur\",\"status.water.emitter.floor\":\"Plancher chauffant\",\"metrics.water.temperature\":\"Température de l'eau\",\"metrics.water.heat_output_factor\":\"Puissance de l'émetteur\",\"metrics.water.too_cold\":\"Eau trop froide\",\"status.water.too_cold.true\":\"Oui : vitesse de chauffe non apprise\",\"notes.command.water\":\"La commande est divisée par la puissance de l'émetteur : plus l'eau est froide, moins l'émetteur chauffe, et plus la commande est élevée. Sans sonde d'eau, la commande n'est pas divisée et l'anticipation par la température extérieure est coupée : l'intégrale porte le maintien. Tant que l'eau est trop froide, l'apprentissage de la vitesse de chauffe est suspendu.\",\"graphs.holding.source\":\"Source du maintien\",\"notes.holding.timeline\":\"Le bandeau sous les courbes indique la source du maintien : le modèle appris A/B.\",\"notes.room.experimental\":\"Expérimental : le modèle de pièce est en observation seulement. Ses valeurs servent à l’étude et ne pilotent pas le chauffage.\",\"notes.room.intro\":\"Ce modèle représente l’air, les murs et l’émetteur. Il est identifié chaque jour à partir des nuits enregistrées. Il est observé seulement : il ne fournit pas le maintien et n’intervient pas dans la régulation. Les valeurs publiées restent affichées si une nouvelle identification est refusée.\",\"metrics.room.status.0\":\"Apprentissage en cours\",\"metrics.room.status.1\":\"Modèle avec murs identifié\",\"metrics.room.status.2\":\"Modèle simple sans murs\",\"metrics.room.status.3\":\"Non identifié : retard de l'émetteur encore inconnu\",\"metrics.room.status.4\":\"Non identifié : Trop peu de mesures valides pendant les périodes calmes\",\"metrics.room.status.5\":\"Non identifié : Apports ou pertes de chaleur détectés pendant les périodes calmes\",\"metrics.room.status.6\":\"Non identifié : Trop peu de chauffage pendant les périodes calmes\",\"metrics.room.status.7\":\"Non identifié : Écart de température intérieur/extérieur trop faible\",\"metrics.room.status.8\":\"Non identifié : Le modèle n’a pas pu être ajusté\",\"metrics.room.status.9\":\"Non identifié : Valeurs hors de la plage plausible\",\"metrics.room.status.10\":\"Non identifié : Le modèle ne suit pas assez bien la température mesurée\",\"metrics.room.status.11\":\"Non identifié : Deux séries de périodes calmes successives ne concordent pas\",\"metrics.room.status.12\":\"Non identifié : Le modèle ne prévoit pas assez bien les périodes calmes suivantes\",\"metrics.room.status.13\":\"Non identifié : Les périodes calmes ne déterminent pas encore le modèle assez précisément\",\"metrics.room.status.14\":\"Non identifié : Échec du calcul\",\"metrics.room.status.15\":\"Non identifié : le retard de l'émetteur ne correspond pas à la température mesurée\",\"metrics.room.status.16\":\"Non identifié : La réponse de chauffe diffère trop de celle mesurée par la régulation\",\"metrics.room.status.17\":\"Non identifié : Les pertes du modèle ne concordent pas avec le bilan thermique mesuré\",\"metrics.room.status.18\":\"Non identifié : Les émetteurs à vanne ne sont pas encore pris en charge\",\"metrics.room.status.19\":\"Non identifié : Bibliothèques de calcul indisponibles\",\"metrics.room.status\":\"État du modèle\",\"metrics.room.tracking.0\":\"Suivi fiable\",\"metrics.room.tracking.1\":\"En attente d’un modèle identifié\",\"metrics.room.tracking.2\":\"En attente de mesures\",\"metrics.room.tracking.3\":\"En pause : SmartPI ne chauffe pas ou ne pilote pas la commande\",\"metrics.room.tracking.4\":\"Stabilisation après un redémarrage\",\"metrics.room.tracking.5\":\"Récupération après une ouverture de fenêtre\",\"metrics.room.tracking.6\":\"Les mesures s’écartent progressivement du modèle\",\"metrics.room.tracking.7\":\"Mesures incompatibles avec le modèle\",\"metrics.room.tracking.8\":\"Estimation de température incertaine\",\"metrics.room.tracking.9\":\"Apports ou pertes de chaleur importants et inexpliqués\",\"metrics.room.tracking.10\":\"État des murs non plausible\",\"metrics.room.tracking\":\"Suivi de la pièce\",\"metrics.room.walls.0\":\"Murs identifiés\",\"metrics.room.walls.1\":\"Non identifiés : sonde de température trop peu précise\",\"metrics.room.walls.2\":\"Non identifiés : aucune inertie thermique détectée\",\"metrics.room.walls.3\":\"Non identifiés : confirmation en attente\",\"metrics.room.walls.4\":\"Non identifiés : pas de gain face au modèle simple\",\"metrics.room.walls\":\"Identification des murs\",\"metrics.room.refusal\":\"Dernier refus de publication\",\"metrics.room.refusal.0\":\"Les données enregistrées ne couvrent pas encore les périodes calmes\",\"metrics.room.refusal.1\":\"Retard de l'émetteur encore inconnu\",\"metrics.room.refusal.2\":\"Trop peu de mesures valides pendant les périodes calmes\",\"metrics.room.refusal.3\":\"Apports ou pertes de chaleur détectés pendant les périodes calmes\",\"metrics.room.refusal.4\":\"Trop peu de chauffage pendant les périodes calmes\",\"metrics.room.refusal.5\":\"Écart de température intérieur/extérieur trop faible\",\"metrics.room.refusal.6\":\"Le modèle n’a pas pu être ajusté\",\"metrics.room.refusal.7\":\"Valeurs hors de la plage plausible\",\"metrics.room.refusal.8\":\"Le modèle ne suit pas assez bien la température mesurée\",\"metrics.room.refusal.9\":\"En attente d’une seconde série de périodes calmes pour confirmation\",\"metrics.room.refusal.10\":\"Deux séries de périodes calmes successives ne concordent pas\",\"metrics.room.refusal.11\":\"Le modèle ne prévoit pas assez bien les périodes calmes suivantes\",\"metrics.room.refusal.12\":\"Les périodes calmes ne déterminent pas encore le modèle assez précisément\",\"metrics.room.refusal.13\":\"Échec du calcul\",\"metrics.room.refusal.14\":\"Le retard de l'émetteur ne correspond pas à la température mesurée\",\"metrics.room.refusal.15\":\"La réponse de chauffe diffère trop de celle mesurée par la régulation\",\"metrics.room.refusal.16\":\"Les pertes du modèle ne concordent pas avec le bilan thermique mesuré\",\"metrics.room.refusal.17\":\"En attente d’un bilan thermique qualifié pour vérifier les pertes du modèle\",\"metrics.room.refusal.18\":\"Les émetteurs à vanne ne sont pas encore pris en charge\",\"metrics.room.refusal.19\":\"Bibliothèques de calcul indisponibles\",\"notes.room.waiting\":\"Une première identification demande environ 6 jours de nuits enregistrées avec du chauffage. Une sonde par pas de 0,1 °C ne permet pas d’identifier les murs : il faut des pas de 0,015 °C ou moins ; un modèle simple peut toutefois être publié. Les émetteurs à vanne ne sont pas pris en charge.\",\"notes.room.sensor\":\"Les murs demandent une sonde dont les pas sont de 0,015 °C ou moins. Avec une sonde à 0,1 °C, seul le modèle simple peut être identifié. Une vanne ne permet pas encore d’identifier la pièce ni ses murs.\",\"metrics.room.day\":\"Valeurs en service depuis\",\"metrics.room.attempt\":\"Dernière identification\",\"metrics.room.resolution\":\"Pas de sonde observé\",\"groups.room.dates\":\"Publication et mesures\",\"metrics.room.a\":\"Pièce : réponse a\",\"metrics.room.learned_a\":\"Appris : réponse a\",\"metrics.room.b\":\"Pièce : pertes statiques b_eq\",\"metrics.room.learned_b\":\"Appris : pertes b\",\"metrics.room.ratio\":\"Pièce : b_eq / a\",\"metrics.room.learned_ratio\":\"Appris : b / a\",\"groups.room.parameters\":\"Comparaison des modèles\",\"notes.room.ratio\":\"Le rapport b/a exprime la puissance statique de maintien par degré d’écart intérieur/extérieur, ici en % de pleine puissance par °C. Plus il est élevé, plus le maintien demande de puissance. b_eq = b_air − b_wall : b_air inclut les échanges vers l’extérieur et les murs, b_wall leur part stationnaire passant par les murs.\",\"metrics.room.b_air\":\"Pertes totales de l’air b_air\",\"metrics.room.b_wall\":\"Part stationnaire des murs b_wall\",\"groups.room.wall_parameters\":\"Échanges air et murs\",\"metrics.room.forecast.1h\":\"Dans 1 h\",\"metrics.room.forecast.2h\":\"Dans 2 h\",\"metrics.room.forecast.6h\":\"Dans 6 h\",\"metrics.room.forecast.12h\":\"Dans 12 h\",\"groups.room.forecasts\":\"Prévisions de température\",\"notes.room.forecasts\":\"Ces températures sont prévues si la puissance de chauffage actuelle reste constante. Elles restent indisponibles tant que le suivi ne produit pas de prévision.\",\"notes.room.accuracy\":\"Le modèle prévoit-il mieux que « rien ne bouge » ? Comparez les erreurs ci-dessous : une erreur du modèle plus faible que celle de la température inchangée indique une meilleure prévision. Ce sont les racines des erreurs quadratiques moyennes sur 7 jours, avec le nombre de prévisions vérifiées. Les prévisions passées sont rejouées avec la puissance réellement appliquée et la température extérieure mesurée. Sans vérification, on ne peut pas conclure.\",\"metrics.room.error\":\"Erreur du modèle\",\"metrics.room.unchanged\":\"Erreur si température inchangée\",\"metrics.room.checks\":\"Prévisions vérifiées\",\"groups.room.accuracy.1h\":\"Justesse à 1 h\",\"groups.room.accuracy.2h\":\"Justesse à 2 h\",\"groups.room.accuracy.6h\":\"Justesse à 6 h\",\"groups.room.accuracy.12h\":\"Justesse à 12 h\",\"metrics.room.wall_power\":\"Puissance supplémentaire des murs\",\"notes.room.wall_power\":\"En % de pleine puissance, au-delà de leur part stationnaire : positif quand les murs absorbent de la chaleur, négatif quand ils en rendent. Indisponible sans murs identifiés, sans sonde précise ou quand le suivi n’est pas fiable.\",\"graphs.room.a\":\"Réponse a de la pièce\",\"graphs.room.b\":\"Pertes statiques b_eq de la pièce\",\"graphs.room.parameters\":\"Modèles appris et de pièce\",\"graphs.room.error_1h\":\"Erreur à 1 h\",\"graphs.room.error_12h\":\"Erreur à 12 h\",\"graphs.room.errors\":\"Évolution de la justesse des prévisions\",\"notes.room.history\":\"Les courbes de paramètres comparent a sur une échelle et b / b_eq sur l’autre, dans leurs unités physiques. Les courbes d’erreur montrent la justesse à 1 h et 12 h. Les températures prévues, la référence « température inchangée » et les nombres de vérifications sont des valeurs courantes seulement.\",\"sections.room_model.title\":\"Modèle de pièce\",\"groups.model.deadband\":\"Bande morte\",\"hero.overview.pulses\":\"L'installation collecte ses premières mesures par impulsions de mesure : repos, pleine puissance, puis arrêt pendant la lecture du pic de température.\",\"status.learning.stage.measurement_pulses\":\"Impulsions de mesure\",\"status.anticipation.source.measurement_pulses\":\"Impulsions de mesure\",\"status.integral_hold.heating_unavailable_resume\":\"Reprise après chauffage indisponible\",\"status.integral_hold.calibration_recovery\":\"Reprise après une impulsion de calibration\",\"status.integral_hold.heating_unavailable\":\"Chauffage indisponible\",\"status.integral.hold_heating_unavailable_resume\":\"Intégrale maintenue : reprise après chauffage indisponible\",\"metrics.control_mode\":\"Mode de régulation\",\"status.control_mode.smartpi\":\"Régulation PI\",\"status.control_mode.hysteresis\":\"Hystérésis (apprentissage initial)\",\"status.control_mode.heating_cut\":\"Chauffage coupé au-dessus de la consigne\",\"status.calibration.state.idle\":\"Aucune calibration en cours\",\"status.calibration.state.waiting\":\"Attente entre deux impulsions\",\"status.calibration.state.rest\":\"Impulsion : repos\",\"status.calibration.state.full_power\":\"Impulsion : pleine puissance\",\"status.calibration.state.stop\":\"Impulsion : arrêt, attente du pic\",\"metrics.calibration_result\":\"Résultat\",\"status.calibration.result.in_progress\":\"En cours\",\"status.calibration.result.agree\":\"Deux lectures concordent\",\"status.calibration.result.pulses_done\":\"Trois impulsions sans accord\",\"status.calibration.result.time_limit\":\"Durée limite atteinte (48 h)\",\"status.calibration.result.cancelled\":\"Annulée\",\"metrics.calibration_last_request\":\"Dernière demande\",\"status.calibration.request.started\":\"Lancée\",\"status.calibration.request.started_pulse\":\"Lancée : impulsion de mesure\",\"status.calibration.request.learning_stage\":\"Refusée : premier modèle en cours d'apprentissage\",\"status.calibration.request.paused\":\"Refusée : apprentissage en pause\",\"status.calibration.request.off\":\"Refusée : thermostat éteint\",\"status.calibration.request.in_progress\":\"Ignorée : une calibration est en cours\",\"metrics.calibration_pulses\":\"Impulsions effectuées\",\"metrics.calibration_reading_a\":\"Vitesse de chauffe lue\",\"metrics.calibration_in_force_a\":\"Vitesse de chauffe en usage\",\"metrics.calibration_reading_b\":\"Coefficient de pertes lu\",\"metrics.calibration_in_force_b\":\"Coefficient de pertes en usage\",\"metrics.calibration_reading_lag\":\"Retard de l'émetteur lu\",\"metrics.calibration_in_force_lag\":\"Horizon d'anticipation en usage\",\"metrics.calibration_corrected\":\"Corrigé par la calibration\",\"status.calibration.corrected.none\":\"Rien n'a été corrigé\",\"status.calibration.corrected.heating_rate\":\"Vitesse de chauffe\",\"metrics.calibration_heating_rate_decision\":\"Décision sur la vitesse de chauffe\",\"status.calibration.decision.close\":\"Conservée : proche de la mesure\",\"status.calibration.decision.stands\":\"Corrigée : aucune valeur apprise\",\"status.calibration.decision.moving\":\"En cours : confirmée par l'apprentissage\",\"status.calibration.decision.not_confirmed\":\"Conservée : non confirmée par l'apprentissage\",\"metrics.calibration_origin\":\"Origine\",\"status.calibration.origin.automatic\":\"Automatique\",\"status.calibration.origin.requested\":\"Demandée\",\"metrics.calibration_automatic_status\":\"Calibration automatique\",\"status.calibration.automatic.not_needed\":\"Pas nécessaire\",\"status.calibration.automatic.waiting_days\":\"En attente : 3 jours après la mise à jour\",\"status.calibration.automatic.waiting_night\":\"En attente d'une nuit calme\",\"status.calibration.automatic.waiting_night_unmeasured\":\"En attente d'une nuit calme (premier modèle non mesuré)\",\"status.calibration.automatic.in_progress\":\"En cours\",\"status.calibration.automatic.attempts_used\":\"Tentatives épuisées\",\"status.calibration.automatic.home_unknown\":\"Position du domicile inconnue\",\"metrics.calibration_interruption\":\"Première interruption\",\"metrics.calibration_interruption_time\":\"Heure de l'interruption\",\"status.calibration.interruption.setpoint\":\"Consigne modifiée\",\"status.calibration.interruption.stopped\":\"Thermostat arrêté\",\"status.calibration.interruption.mode\":\"Changement de mode\",\"status.calibration.interruption.paused\":\"Apprentissage en pause\",\"notes.health.calibration\":\"Une calibration automatique se lance après une mise à jour ; une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur ; dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé ; le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur ; l'horizon d'anticipation en usage est celui du modèle de réponse.\",\"metrics.learning_block_reason\":\"Apprentissage bloqué par\",\"status.learning.block.heating_unavailable\":\"Chauffage indisponible\",\"status.learning.block.disturbance\":\"Perturbation\",\"status.learning.block.paused\":\"Pause (service)\",\"status.learning.block.water_missing\":\"Température de l'eau manquante\",\"groups.model.response\":\"Modèle de réponse\",\"metrics.response.dead_time\":\"Temps mort\",\"metrics.response.time_constant\":\"Reste du retard de l'émetteur (après le temps mort)\",\"metrics.response.effective_dead_time\":\"Temps mort effectif\",\"metrics.response.prediction_error\":\"Erreur de prédiction (médiane)\",\"metrics.response.source\":\"Source du dernier événement\",\"status.response.source.calibration\":\"Calibration\",\"status.response.source.regulation\":\"Régulation\",\"status.response.source.previous_version\":\"Valeurs de la version précédente\",\"metrics.response.confidence\":\"Confiance de la réponse\",\"status.response.confidence.measured\":\"Mesurée\",\"status.response.confidence.provisional\":\"Provisoire\",\"status.response.confidence.dead_time_assumed\":\"Temps mort supposé\",\"notes.model.response\":\"Le modèle de réponse décrit comment la pièce répond à la puissance : un temps mort (le début de la réponse), puis le reste du retard de l'émetteur après le temps mort (émetteur, air et masse proche ensemble). Le retard de l'émetteur, le temps moyen d'arrivée de la chaleur, est le temps mort plus ce reste. Le temps mort effectif est le temps mort plus la moitié du reste du retard de l'émetteur. L'erreur de prédiction indique si le modèle prévoit bien les nouveaux événements. Ce modèle est lu par l'apprentissage de A et B, l'anticipation (son horizon), les maintiens de l'intégrale, la bande proche de la consigne et les limites des impulsions de calibration.\",\"status.anticipation.source.response_model\":\"Modèle de réponse\",\"metrics.near_band_source\":\"Origine de la zone proche\",\"status.near_band_source.model\":\"Calculée par le modèle\",\"status.near_band_source.no_response_model\":\"Sans modèle de réponse\",\"status.near_band_source.no_outdoor\":\"Sans température extérieure\",\"status.near_band_source.model_unusable\":\"Modèle de chauffe pas encore fiable\",\"status.near_band_source.slope_low\":\"Pente de chauffe trop faible\",\"status.near_band_source.reset\":\"Réinitialisée\",\"metrics.gain_delay\":\"Temps mort des gains\",\"metrics.gain_delay_source\":\"Origine du temps mort des gains\",\"status.gain_delay_source.dead_time\":\"Temps mort après un démarrage\",\"metrics.gain_closed_loop_time\":\"Temps de boucle fermée (λ)\",\"metrics.deadtime_start\":\"Temps mort après un démarrage\",\"metrics.deadtime_start_reliable\":\"Temps mort\",\"status.anticipation.source.dead_time\":\"Temps mort après un démarrage\",\"metrics.room.invalid.0\":\"Fenêtre ouverte\",\"metrics.room.invalid.1\":\"Délestage\",\"metrics.room.invalid.2\":\"Mode sécurité\",\"metrics.room.invalid.3\":\"Mode chauffage inactif\",\"metrics.room.invalid.4\":\"Commande inconnue\",\"metrics.room.invalid.5\":\"Commande remplacée par le thermostat\",\"metrics.room.invalid.6\":\"Saut de température\",\"metrics.room.invalid.7\":\"Température intérieure indisponible\",\"metrics.room.invalid.8\":\"Température extérieure indisponible\",\"metrics.room.invalid\":\"Données actuellement exclues : raison\",\"metrics.response.pending_outliers\":\"Mesures en attente de confirmation\",\"groups.room.quiet\":\"Périodes calmes et données\",\"metrics.room.quiet_count\":\"Périodes calmes enregistrées\",\"metrics.room.history\":\"Historique enregistré\",\"metrics.room.quiet_reason\":\"Pourquoi aucune période calme\",\"metrics.room.quiet_reason.0\":\"Position du domicile inconnue : l’absence de soleil ne peut pas être vérifiée\",\"metrics.room.quiet_start\":\"Dernière période calme : début\",\"metrics.room.quiet_end\":\"Dernière période calme : fin\",\"metrics.room.quiet_regulated\":\"Régulation à la consigne basse depuis\",\"notes.room.quiet\":\"Les périodes calmes sont les plages sombres, à consigne constante et aux données valides, que le modèle de pièce utilise pour s’identifier. « -- » en régulation signifie que la pièce n’a jamais été régulée à sa consigne basse pendant la dernière période.\",\"notes.room.data\":\"Une raison d’exclusion indique que les données courantes ne servent pas au modèle de pièce. « -- » signifie qu’aucune raison n’est fournie : les données sont valides.\",\"metrics.room.used\":\"Utilisé par la régulation\",\"metrics.room.used.true\":\"Oui\",\"metrics.room.used.false\":\"Non (observation)\",\"graphs.command.p\":\"Terme proportionnel\",\"graphs.command.i\":\"Terme intégral\",\"notes.command.why\":\"Les courbes montrent la commande calculée par SmartPI, la commande appliquée, le feed-forward et les termes proportionnel et intégral ; les bandeaux dessous indiquent le mode de l'intégrale et le régime de gouvernance tels que SmartPI les publie. Survolez un segment pour lire sa valeur.\",\"graphs.holding.title\":\"Température extérieure et puissance de maintien\",\"graphs.holding.outdoor\":\"Température extérieure\",\"graphs.approach.phase\":\"Phase de régulation\",\"graphs.model.response\":\"Modèle de réponse\",\"graphs.model.horizon\":\"Horizon d'anticipation (retard de l'émetteur utilisé)\",\"graphs.learning.title\":\"Apprentissage : A et B, phase et raisons\",\"notes.learning.history\":\"Les bandeaux sous les courbes indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie. Survolez un segment pour lire sa valeur.\",\"graphs.water.title\":\"Eau chaude\",\"graphs.water.output\":\"Facteur de puissance de l'émetteur (1 = pleine puissance)\"},\"en\":{\"sections.overview.title\":\"Overview\",\"sections.overview.summary\":\"Smart PI temperature, setpoint and command.\",\"sections.learning.title\":\"Learning\",\"sections.learning.summary\":\"Measurements of system response and thermal losses.\",\"sections.model.title\":\"Model and prediction\",\"sections.model.summary\":\"A/B model, reliability and dead time.\",\"sections.command.title\":\"Command\",\"sections.command.summary\":\"Power demand, limits and command breakdown.\",\"sections.anticipation.title\":\"Target approach\",\"sections.anticipation.summary\":\"Setpoint, temperature anticipation and command history.\",\"sections.health.title\":\"Protections\",\"sections.health.summary\":\"Governance, safeguards and calibration.\",\"sections.actions.title\":\"Actions\",\"sections.actions.summary\":\"Learning and regulation maintenance actions.\",\"hero.overview.title\":\"Smart PI regulation\",\"hero.overview.bootstrap\":\"The system is collecting its first measurements. It heats or cools between the configured temperature thresholds during this learning period.\",\"hero.overview.calibration\":\"Calibration is running to realign the thermal behavior.\",\"hero.overview.degraded\":\"Regulation limits adaptation because the model is unreliable.\",\"hero.overview.diagnostic_missing.title\":\"Diagnostics unavailable\",\"hero.overview.diagnostic_missing\":\"The Smart PI diagnostics entity is unavailable.\",\"hero.learning.title\":\"Learning how the system responds\",\"hero.learning.subtitle\":\"Collected measurements.\",\"hero.model.title\":\"Thermal model and prediction\",\"hero.model.subtitle\":\"The learned A/B model and dead time describe the thermal response; the room model has its own tab.\",\"hero.health.title\":\"Active supervision\",\"hero.health.subtitle\":\"Protections may freeze learning; a calibration runs only on request.\",\"hero.actions.title\":\"Smart PI actions\",\"hero.actions.subtitle\":\"Actions are applied to the configured thermostat after confirmation.\",\"metrics.temperature\":\"Temperature\",\"metrics.error\":\"Setpoint error\",\"metrics.integral_error\":\"Integral\",\"metrics.current_cycle\":\"Current cycle\",\"metrics.next_cycle\":\"Next cycle\",\"metrics.linear_current_cycle\":\"Linear current cycle\",\"metrics.linear_next_cycle\":\"Linear next cycle\",\"metrics.command\":\"Command\",\"metrics.limited\":\"Limited\",\"metrics.applied\":\"Applied command\",\"metrics.pi\":\"PI\",\"metrics.ff\":\"Feed-forward\",\"metrics.hold\":\"Hold\",\"metrics.kp\":\"Kp\",\"metrics.ki\":\"Ki\",\"metrics.a\":\"A - Signed response (heat + / cool -)\",\"metrics.b\":\"B - Thermal losses\",\"metrics.tau\":\"Time constant of the room\",\"metrics.a_stability\":\"A dispersion\",\"metrics.b_stability\":\"B dispersion\",\"metrics.accepted_a\":\"Accepted A updates\",\"metrics.accepted_b\":\"Accepted B updates\",\"metrics.bootstrap_a\":\"Response measurements (A)\",\"metrics.bootstrap_b\":\"Loss measurements (B)\",\"metrics.history_a\":\"Response measurements (A)\",\"metrics.history_b\":\"Loss measurements (B)\",\"metrics.learning_enabled\":\"Thermal learning\",\"metrics.a_drift\":\"A drift\",\"metrics.b_drift\":\"B drift\",\"metrics.learn_b_converged\":\"B converged\",\"metrics.learning_last_reason\":\"Latest reason\",\"metrics.confidence\":\"Model confidence\",\"metrics.reliability\":\"Reliability\",\"metrics.tau_reliable\":\"Time constant of the room\",\"metrics.governance\":\"Governance regime\",\"metrics.thermal_decision\":\"Thermal decision\",\"metrics.thermal_reason\":\"Reason\",\"metrics.deadband_source\":\"Deadband source\",\"metrics.deadband_mode\":\"Deadband mode\",\"metrics.in_deadband\":\"In dead band\",\"metrics.deadband_integral_speed\":\"Integral speed\",\"metrics.deadband_proportional\":\"P in the deadband\",\"metrics.in_near_band\":\"Near band\",\"metrics.in_deadtime\":\"Dead time window\",\"metrics.saturation\":\"Saturation\",\"metrics.integral_mode\":\"Integral mode\",\"metrics.integral_hold\":\"Integral hold\",\"metrics.integral_hold_source\":\"Integral hold source\",\"metrics.restart_reason\":\"Restart reason\",\"metrics.calibration_state\":\"Calibration\",\"metrics.calibration_last_time\":\"Last calibration\",\"groups.overview.thermal\":\"Temperature and setpoint\",\"groups.overview.command\":\"Current command\",\"groups.overview.influence\":\"Current influence\",\"groups.command.actuator_cycle\":\"Actuator cycle\",\"groups.command.limitation_chain\":\"Limitation chain\",\"groups.command.water\":\"Hot-water heating with a heating curve\",\"groups.command.contributions\":\"Control contributions\",\"groups.learning.drift\":\"Drift and convergence\",\"groups.health.governance\":\"Governance and thermal decision\",\"groups.health.protections\":\"Thermal safeguards\",\"groups.health.integral\":\"Integral\",\"groups.health.restart\":\"Restart\",\"groups.health.calibration\":\"Calibration\",\"groups.actions.learning\":\"Thermal learning\",\"groups.actions.maintenance\":\"Maintenance\",\"status.learning.enabled\":\"Enabled\",\"status.learning.paused\":\"Paused\",\"status.drift.NORMAL\":\"Normal\",\"status.drift.DRIFT_SUSPECTED\":\"Drift suspected\",\"status.drift.RECENTERING\":\"Recentering in progress\",\"status.confidence.ab_ok\":\"Reliable model\",\"status.confidence.ab_bootstrap\":\"Initial model learning\",\"status.confidence.ab_degraded\":\"Partial model\",\"status.confidence.ab_bad\":\"Insufficient model\",\"status.confidence.unknown\":\"Unknown confidence\",\"status.confidence.ab_ok.description\":\"A and B samples are coherent enough to use the model normally.\",\"status.confidence.ab_bootstrap.description\":\"System measurements are still being collected or validated.\",\"status.confidence.ab_degraded.description\":\"Part of the model is usable, but regulation remains cautious.\",\"status.confidence.ab_bad.description\":\"The model is not reliable enough; Smart PI limits or avoids its influence.\",\"status.confidence.unknown.description\":\"The confidence state has not been published by diagnostics yet.\",\"status.boolean.true\":\"Yes\",\"status.boolean.false\":\"No\",\"status.reliability.true\":\"Reliable\",\"status.reliability.false\":\"Not reliable\",\"status.coherence.collecting\":\"Collecting\",\"status.coherence.coherent\":\"Coherent\",\"status.coherence.watch\":\"Watch\",\"status.coherence.acceptable\":\"Acceptable\",\"status.coherence.dispersed\":\"Dispersed\",\"status.coherence.unstable\":\"Unstable\",\"status.coherence.very_unstable\":\"Very unstable\",\"status.regime.warmup\":\"Warmup\",\"status.regime.excited_stable\":\"Excited stable\",\"status.regime.near_band\":\"Near band\",\"status.regime.dead_band\":\"Dead band\",\"status.regime.hold\":\"Hold\",\"status.regime.perturbed\":\"Perturbed\",\"status.regime.degraded\":\"Degraded\",\"status.regime.saturated\":\"Saturated\",\"status.boolean.active\":\"Active\",\"status.deadband.power_source.none\":\"No holding source\",\"status.deadband.power_source.ff_plus_pi\":\"Feed-forward and PI\",\"status.deadband.p_mode.init\":\"Initializing\",\"status.deadband.p_mode.deadband_frozen\":\"P frozen in deadband\",\"status.deadband.p_mode.off\":\"P outside deadband\",\"status.deadband.p_mode.deadzone_edge\":\"P at near-band edge\",\"status.deadband.p_mode.deadband_reduced\":\"Reduced P in the deadband\",\"status.deadband.p_mode.deadzone_reduced\":\"Reduced P in the near band\",\"status.saturation.NO_SAT\":\"No saturation\",\"status.saturation.SAT_HI\":\"Upper limit\",\"status.saturation.SAT_LO\":\"Lower limit\",\"fallback.unknown_code\":\"Unknown code\",\"notes.learning\":\"A describes how heating or cooling changes the temperature; B describes heat exchange with the outdoors. Measurements wait for a settled response and enough temperature variation. A can be adjusted when B is refined, without a new response measurement.\",\"actions.reset_learning\":\"Reset learning\",\"actions.reset_learning.confirm\":\"Smart PI will clear learned measurements and start initial system learning again.\",\"actions.pause_learning\":\"Pause learning\",\"actions.pause_learning.confirm\":\"Smart PI will continue regulating with the current model, but stop collecting thermal and dead-time observations.\",\"actions.resume_learning\":\"Resume learning\",\"actions.resume_learning.confirm\":\"Smart PI will resume collecting thermal and dead-time observations.\",\"actions.force_calibration\":\"Force calibration\",\"actions.force_calibration.confirm\":\"Smart PI will start calibration if the current state allows it.\",\"actions.reset_integral\":\"Reset integral\",\"actions.reset_integral.confirm\":\"Smart PI will set the integral term to zero without clearing the learned model.\",\"graphs.command.title\":\"Why the command moves\",\"graphs.command.applied\":\"Applied command\",\"graphs.command.command\":\"Calculated command\",\"graphs.command.ff\":\"Total feed-forward\",\"graphs.overview.title\":\"Temperature, setpoint and power (6h)\",\"graphs.overview.temperature\":\"Measured temperature\",\"graphs.overview.applied\":\"Applied command\",\"graphs.model.title\":\"1R1C Parameters A and B (24h)\",\"graphs.model.a\":\"A - Signed response (heat + / cool -)\",\"graphs.model.b\":\"B - Thermal losses\",\"metrics.user_setpoint\":\"User setpoint\",\"groups.approach.setpoint\":\"Setpoint and temperature\",\"groups.approach.anticipation\":\"Anticipation\",\"metrics.anticipation.correction\":\"Anticipation correction\",\"metrics.anticipation.temperature\":\"Anticipated temperature\",\"metrics.anticipation.horizon\":\"Anticipation horizon\",\"metrics.anticipation.source\":\"Horizon source\",\"status.anticipation.source.none\":\"None\",\"notes.approach.anticipation\":\"In the stable phase, the measured temperature is corrected by the distance the room is about to travel during the time between a command and its effect (at most 1 °C). The correction is zero outside the stable phase, without a horizon or without a temperature slope. The horizon is the emitter lag of the response model (the dead time plus the rest of the emitter lag) when it is published; without a model, it comes from the measurement pulses of the direct start when they gave an emitter lag, else from the dead time after a start.\",\"graphs.approach.temperature\":\"Measured temperature, anticipated temperature and setpoint\",\"graphs.approach.command\":\"Calculated and applied command\",\"notes.approach.history\":\"The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint, with the control phase as a ribbon below. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.\",\"metrics.ti\":\"Effective integral time (Ti)\",\"groups.command.gains\":\"PI gains\",\"metrics.learning_stage\":\"Learning stage\",\"status.learning.stage.bootstrap\":\"Initial learning\",\"status.learning.stage.learning\":\"Model refinement\",\"status.learning.stage.monitoring\":\"Model monitoring\",\"status.learning.stage.degraded\":\"Degraded model\",\"notes.learning.bootstrap\":\"The bars count collected measurements, not overall learning progress. Reaching a target does not guarantee validation: response measurements may still wait for the response model, then be reassessed. Learning can therefore continue or require additional measurements.\",\"groups.model.deadtime_detection\":\"Dead time detection\",\"metrics.deadtime_state\":\"Detector state\",\"status.deadtime.off\":\"Idle\",\"status.deadtime.waiting_heat\":\"Waiting for a temperature rise\",\"status.deadtime.waiting_cool\":\"Waiting for a temperature drop\",\"status.deadtime.heating\":\"Tracking the rising response\",\"status.deadtime.cooling\":\"Tracking the falling response\",\"metrics.deadtime_waiting_elapsed\":\"Current wait\",\"notes.model.deadtime\":\"Outcomes describe the last wait for the response to a start. An interruption means power changed before detection, not a model failure.\",\"status.deadtime.outcome.detected\":\"Detected\",\"status.deadtime.outcome.timeout\":\"Timed out\",\"status.deadtime.outcome.aborted\":\"Interrupted\",\"metrics.deadtime_outcome_heat\":\"Last rise wait\",\"metrics.deadtime_outcome_cool\":\"Last drop wait\",\"status.integral.unwind_high\":\"Integral unwind at the upper limit\",\"status.integral.unwind_low\":\"Integral unwind at the lower limit\",\"status.learning.transient_a\":\"Settling before an A measurement\",\"status.learning.transient_b\":\"Settling before a B measurement\",\"status.learning.water_too_cold\":\"Water too cold: measure skipped\",\"status.learning.water_output_limited\":\"Emitter output limited: measure skipped\",\"notes.command.integral\":\"The integral corrects persistent errors over a few hours. Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.\",\"graphs.command.integral\":\"Integral history\",\"graphs.command.gains\":\"PI gains history\",\"notes.command.history\":\"The integral accumulates temperature error in °C·min, rather than a power percentage. Kp and Ki translate the errors and this accumulated value into the command; their curves use separate scales.\",\"notes.learning.paused\":\"Learning is paused: A/B and the response model take no measurements. Regulation uses the current model; measurements resume when learning is enabled again.\",\"status.integral.guard_cut\":\"Thermal protection cut\",\"status.integral.guard_cut.description\":\"Heating is off to prevent overheating. It resumes after the temperature falls enough; excess integral decreases during the cut while retaining the useful correction.\",\"metrics.holding.source.0\":\"Learned A/B model\",\"metrics.holding.source\":\"Holding power source\",\"notes.holding\":\"Holding power comes from the learned A/B model. The room model is observation only: it does not take part in the regulation.\",\"metrics.water.mode\":\"Mode\",\"status.water.mode.with_sensor\":\"With water sensor\",\"status.water.mode.without_sensor\":\"Without water sensor\",\"metrics.water.emitter\":\"Emitter\",\"status.water.emitter.radiator\":\"Radiator\",\"status.water.emitter.floor\":\"Floor heating\",\"metrics.water.temperature\":\"Water temperature\",\"metrics.water.heat_output_factor\":\"Emitter output\",\"metrics.water.too_cold\":\"Water too cold\",\"status.water.too_cold.true\":\"Yes: heating rate not learned\",\"notes.command.water\":\"The command is divided by the emitter output: the colder the water, the less heat the emitter delivers, and the higher the command. Without a water sensor the command is not divided and the outdoor feed-forward is off: the integral carries the holding power. While the water is too cold, the learning of the heating rate is suspended.\",\"graphs.holding.source\":\"Holding source\",\"notes.holding.timeline\":\"The ribbon below the curves shows the holding source: the learned A/B model.\",\"notes.room.experimental\":\"Experimental: the room model is for observation only. Its values are for study and do not drive the heating.\",\"notes.room.intro\":\"This model represents the air, walls and emitter. It is identified daily from recorded nights. It is observation only: it does not supply holding power and does not take part in the regulation. Published values remain displayed if a new identification is refused.\",\"metrics.room.status.0\":\"Learning\",\"metrics.room.status.1\":\"Model with walls identified\",\"metrics.room.status.2\":\"Simple model without walls\",\"metrics.room.status.3\":\"Not identified: emitter lag not known yet\",\"metrics.room.status.4\":\"Not identified: too few valid measurements in the quiet periods\",\"metrics.room.status.5\":\"Not identified: heat gains or losses detected during the quiet periods\",\"metrics.room.status.6\":\"Not identified: too little heating during the quiet periods\",\"metrics.room.status.7\":\"Not identified: indoor-outdoor temperature difference too small\",\"metrics.room.status.8\":\"Not identified: the model could not be fitted\",\"metrics.room.status.9\":\"Not identified: values out of the plausible range\",\"metrics.room.status.10\":\"Not identified: the model does not follow the measured temperature closely enough\",\"metrics.room.status.11\":\"Not identified: two successive series of quiet periods disagree\",\"metrics.room.status.12\":\"Not identified: the model does not predict the following quiet periods well enough\",\"metrics.room.status.13\":\"Not identified: the quiet periods do not determine the model precisely enough yet\",\"metrics.room.status.14\":\"Not identified: computation failed\",\"metrics.room.status.15\":\"Not identified: the emitter lag does not match the measured temperature\",\"metrics.room.status.16\":\"Not identified: the heating response differs too much from the one measured by the regulation\",\"metrics.room.status.17\":\"Not identified: the model's heat loss disagrees with the measured heat balance\",\"metrics.room.status.18\":\"Not identified: valve heaters are not supported yet\",\"metrics.room.status.19\":\"Not identified: numerical libraries unavailable\",\"metrics.room.status\":\"Model status\",\"metrics.room.tracking.0\":\"Reliable tracking\",\"metrics.room.tracking.1\":\"Waiting for an identified model\",\"metrics.room.tracking.2\":\"Waiting for measurements\",\"metrics.room.tracking.3\":\"Paused: SmartPI not heating or not in control\",\"metrics.room.tracking.4\":\"Settling after a restart\",\"metrics.room.tracking.5\":\"Recovering after an open window\",\"metrics.room.tracking.6\":\"Measurements drift away from the model\",\"metrics.room.tracking.7\":\"Measurements inconsistent with the model\",\"metrics.room.tracking.8\":\"Temperature estimate uncertain\",\"metrics.room.tracking.9\":\"Large unexplained heat gains or losses\",\"metrics.room.tracking.10\":\"Wall state implausible\",\"metrics.room.tracking\":\"Room tracking\",\"metrics.room.walls.0\":\"Walls identified\",\"metrics.room.walls.1\":\"Not identified: temperature sensor too coarse\",\"metrics.room.walls.2\":\"Not identified: no thermal mass detected\",\"metrics.room.walls.3\":\"Not identified: not confirmed yet\",\"metrics.room.walls.4\":\"Not identified: no better than the simple model\",\"metrics.room.walls\":\"Wall identification\",\"metrics.room.refusal\":\"Latest publication refusal\",\"metrics.room.refusal.0\":\"The recorded data do not cover the quiet periods yet\",\"metrics.room.refusal.1\":\"Emitter lag not known yet\",\"metrics.room.refusal.2\":\"Too few valid measurements in the quiet periods\",\"metrics.room.refusal.3\":\"Heat gains or losses detected during the quiet periods\",\"metrics.room.refusal.4\":\"Too little heating during the quiet periods\",\"metrics.room.refusal.5\":\"Indoor-outdoor temperature difference too small\",\"metrics.room.refusal.6\":\"The model could not be fitted\",\"metrics.room.refusal.7\":\"Values out of the plausible range\",\"metrics.room.refusal.8\":\"The model does not follow the measured temperature closely enough\",\"metrics.room.refusal.9\":\"Waiting for a second series of quiet periods to confirm\",\"metrics.room.refusal.10\":\"Two successive series of quiet periods disagree\",\"metrics.room.refusal.11\":\"The model does not predict the following quiet periods well enough\",\"metrics.room.refusal.12\":\"The quiet periods do not determine the model precisely enough yet\",\"metrics.room.refusal.13\":\"Computation failed\",\"metrics.room.refusal.14\":\"The emitter lag does not match the measured temperature\",\"metrics.room.refusal.15\":\"The heating response differs too much from the one measured by the regulation\",\"metrics.room.refusal.16\":\"The model's heat loss disagrees with the measured heat balance\",\"metrics.room.refusal.17\":\"Waiting for a qualified heat balance to check the model's heat loss\",\"metrics.room.refusal.18\":\"Valve heaters are not supported yet\",\"metrics.room.refusal.19\":\"Numerical libraries unavailable\",\"notes.room.waiting\":\"A first identification needs about 6 days of recorded nights with some heating. A sensor in 0.1 °C steps cannot identify the walls: steps of 0.015 °C or less are needed; a simple model can still be published. Valve heaters are not supported.\",\"notes.room.sensor\":\"Walls require a sensor with steps of 0.015 °C or less. With a 0.1 °C sensor, only the simple model can be identified. A valve cannot yet identify the room or its walls.\",\"metrics.room.day\":\"Values in use since\",\"metrics.room.attempt\":\"Latest identification\",\"metrics.room.resolution\":\"Observed sensor step\",\"groups.room.dates\":\"Publication and measurements\",\"metrics.room.a\":\"Room: response a\",\"metrics.room.learned_a\":\"Learned: response a\",\"metrics.room.b\":\"Room: static loss b_eq\",\"metrics.room.learned_b\":\"Learned: loss b\",\"metrics.room.ratio\":\"Room: b_eq / a\",\"metrics.room.learned_ratio\":\"Learned: b / a\",\"groups.room.parameters\":\"Model comparison\",\"notes.room.ratio\":\"The b/a ratio expresses static holding power per degree of indoor-outdoor difference, shown here as % of full power per °C. A higher ratio means more holding power is needed. b_eq = b_air − b_wall: b_air includes losses to the outside and the walls; b_wall is the steady share passing through the walls.\",\"metrics.room.b_air\":\"Total air loss b_air\",\"metrics.room.b_wall\":\"Steady wall share b_wall\",\"groups.room.wall_parameters\":\"Air and wall exchanges\",\"metrics.room.forecast.1h\":\"In 1 h\",\"metrics.room.forecast.2h\":\"In 2 h\",\"metrics.room.forecast.6h\":\"In 6 h\",\"metrics.room.forecast.12h\":\"In 12 h\",\"groups.room.forecasts\":\"Temperature forecasts\",\"notes.room.forecasts\":\"These temperatures are forecast assuming the current heating power stays constant. They remain unavailable while tracking produces no forecast.\",\"notes.room.accuracy\":\"Does the model predict better than “nothing changes”? Compare the errors below: a model error below the unchanged-temperature error means a better forecast. These are root mean square errors over 7 days, with the number of forecasts checked. Past forecasts are replayed with the power actually applied and the measured outdoor temperature. Without checks, no conclusion can be drawn.\",\"metrics.room.error\":\"Model error\",\"metrics.room.unchanged\":\"Unchanged-temperature error\",\"metrics.room.checks\":\"Forecasts checked\",\"groups.room.accuracy.1h\":\"Accuracy at 1 h\",\"groups.room.accuracy.2h\":\"Accuracy at 2 h\",\"groups.room.accuracy.6h\":\"Accuracy at 6 h\",\"groups.room.accuracy.12h\":\"Accuracy at 12 h\",\"metrics.room.wall_power\":\"Wall extra power\",\"notes.room.wall_power\":\"In % of full power, beyond their steady share: positive when walls absorb heat, negative when they give heat back. Unavailable without identified walls, a precise sensor or reliable tracking.\",\"graphs.room.a\":\"Room response a\",\"graphs.room.b\":\"Room static loss b_eq\",\"graphs.room.parameters\":\"Learned and room models\",\"graphs.room.error_1h\":\"1 h error\",\"graphs.room.error_12h\":\"12 h error\",\"graphs.room.errors\":\"Forecast accuracy over time\",\"notes.room.history\":\"The parameter curves compare a on one scale and b / b_eq on the other, in their physical units. The error curves show accuracy at 1 h and 12 h. Forecast temperatures, the unchanged-temperature reference and check counts are current values only.\",\"sections.room_model.title\":\"Room model\",\"groups.model.deadband\":\"Dead band\",\"hero.overview.pulses\":\"The system is collecting its first measurements with measurement pulses: rest, full power, then a stop while the temperature peak is read.\",\"status.learning.stage.measurement_pulses\":\"Measurement pulses\",\"status.anticipation.source.measurement_pulses\":\"Measurement pulses\",\"status.integral_hold.heating_unavailable_resume\":\"Resume after heating unavailable\",\"status.integral_hold.calibration_recovery\":\"Recovery after a calibration pulse\",\"status.integral_hold.heating_unavailable\":\"Heating unavailable\",\"status.integral.hold_heating_unavailable_resume\":\"Integral held: resume after heating unavailable\",\"metrics.control_mode\":\"Regulation mode\",\"status.control_mode.smartpi\":\"PI regulation\",\"status.control_mode.hysteresis\":\"Hysteresis (initial learning)\",\"status.control_mode.heating_cut\":\"Heating cut above the setpoint\",\"status.calibration.state.idle\":\"No calibration in progress\",\"status.calibration.state.waiting\":\"Waiting between pulses\",\"status.calibration.state.rest\":\"Pulse: rest\",\"status.calibration.state.full_power\":\"Pulse: full power\",\"status.calibration.state.stop\":\"Pulse: stop, waiting for the peak\",\"metrics.calibration_result\":\"Result\",\"status.calibration.result.in_progress\":\"In progress\",\"status.calibration.result.agree\":\"Two readings agree\",\"status.calibration.result.pulses_done\":\"Three pulses without agreement\",\"status.calibration.result.time_limit\":\"Time limit reached (48 h)\",\"status.calibration.result.cancelled\":\"Cancelled\",\"metrics.calibration_last_request\":\"Last request\",\"status.calibration.request.started\":\"Started\",\"status.calibration.request.started_pulse\":\"Started: measurement pulse\",\"status.calibration.request.learning_stage\":\"Refused: first model being learned\",\"status.calibration.request.paused\":\"Refused: learning paused\",\"status.calibration.request.off\":\"Refused: thermostat off\",\"status.calibration.request.in_progress\":\"Ignored: a calibration is in progress\",\"metrics.calibration_pulses\":\"Pulses done\",\"metrics.calibration_reading_a\":\"Heating rate read\",\"metrics.calibration_in_force_a\":\"Heating rate in use\",\"metrics.calibration_reading_b\":\"Loss coefficient read\",\"metrics.calibration_in_force_b\":\"Loss coefficient in use\",\"metrics.calibration_reading_lag\":\"Emitter lag read\",\"metrics.calibration_in_force_lag\":\"Anticipation horizon in use\",\"metrics.calibration_corrected\":\"Corrected by the calibration\",\"status.calibration.corrected.none\":\"Nothing corrected\",\"status.calibration.corrected.heating_rate\":\"Heating rate\",\"metrics.calibration_heating_rate_decision\":\"Heating rate decision\",\"status.calibration.decision.close\":\"Kept: close to the reading\",\"status.calibration.decision.stands\":\"Corrected: no learned value yet\",\"status.calibration.decision.moving\":\"Moving: confirmed by the learning\",\"status.calibration.decision.not_confirmed\":\"Kept: not confirmed by the learning\",\"metrics.calibration_origin\":\"Origin\",\"status.calibration.origin.automatic\":\"Automatic\",\"status.calibration.origin.requested\":\"Requested\",\"metrics.calibration_automatic_status\":\"Automatic calibration\",\"status.calibration.automatic.not_needed\":\"Not needed\",\"status.calibration.automatic.waiting_days\":\"Waiting: 3 days after the update\",\"status.calibration.automatic.waiting_night\":\"Waiting for a quiet night\",\"status.calibration.automatic.waiting_night_unmeasured\":\"Waiting for a quiet night (first model not measured)\",\"status.calibration.automatic.in_progress\":\"In progress\",\"status.calibration.automatic.attempts_used\":\"Attempts used\",\"status.calibration.automatic.home_unknown\":\"Home position unknown\",\"metrics.calibration_interruption\":\"First interruption\",\"metrics.calibration_interruption_time\":\"Interruption time\",\"status.calibration.interruption.setpoint\":\"Setpoint changed\",\"status.calibration.interruption.stopped\":\"Thermostat stopped\",\"status.calibration.interruption.mode\":\"Mode changed\",\"status.calibration.interruption.paused\":\"Learning paused\",\"notes.health.calibration\":\"An automatic calibration is started after an update; a notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Its pulses read the heating rate, the loss coefficient and the emitter lag; once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected; the emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %; the anticipation horizon in use is the one of the response model.\",\"metrics.learning_block_reason\":\"Learning blocked by\",\"status.learning.block.heating_unavailable\":\"Heating unavailable\",\"status.learning.block.disturbance\":\"Disturbance\",\"status.learning.block.paused\":\"Pause (service)\",\"status.learning.block.water_missing\":\"Water temperature missing\",\"groups.model.response\":\"Response model\",\"metrics.response.dead_time\":\"Dead time\",\"metrics.response.time_constant\":\"Rest of the emitter lag (after the dead time)\",\"metrics.response.effective_dead_time\":\"Effective dead time\",\"metrics.response.prediction_error\":\"Prediction error (median)\",\"metrics.response.source\":\"Source of the latest event\",\"status.response.source.calibration\":\"Calibration\",\"status.response.source.regulation\":\"Regulation\",\"status.response.source.previous_version\":\"Values of the previous version\",\"metrics.response.confidence\":\"Response confidence\",\"status.response.confidence.measured\":\"Measured\",\"status.response.confidence.provisional\":\"Provisional\",\"status.response.confidence.dead_time_assumed\":\"Dead time assumed\",\"notes.model.response\":\"The response model describes how the room answers the power: a dead time (the start of the response), then the rest of the emitter lag after the dead time (emitter, air and nearby mass together). The emitter lag, the mean arrival time of the heat, is the dead time plus that rest. The effective dead time is the dead time plus half of the rest of the emitter lag. The prediction error tells how well the model predicts new events. This model is read by the learning of A and B, the anticipation (its horizon), the integral holds, the near band and the limits of the calibration pulses.\",\"status.anticipation.source.response_model\":\"Response model\",\"metrics.near_band_source\":\"Near band source\",\"status.near_band_source.model\":\"Computed from the model\",\"status.near_band_source.no_response_model\":\"No response model\",\"status.near_band_source.no_outdoor\":\"No outdoor temperature\",\"status.near_band_source.model_unusable\":\"Heating model not reliable yet\",\"status.near_band_source.slope_low\":\"Heating slope too low\",\"status.near_band_source.reset\":\"Reset\",\"metrics.gain_delay\":\"Dead time of the gains\",\"metrics.gain_delay_source\":\"Source of the dead time of the gains\",\"status.gain_delay_source.dead_time\":\"Dead time after a start\",\"metrics.gain_closed_loop_time\":\"Closed-loop time (λ)\",\"metrics.deadtime_start\":\"Dead time after a start\",\"metrics.deadtime_start_reliable\":\"Dead time\",\"status.anticipation.source.dead_time\":\"Dead time after a start\",\"metrics.room.invalid.0\":\"Window open\",\"metrics.room.invalid.1\":\"Power shedding\",\"metrics.room.invalid.2\":\"Safety mode\",\"metrics.room.invalid.3\":\"Hvac not heating\",\"metrics.room.invalid.4\":\"Command unknown\",\"metrics.room.invalid.5\":\"Command overridden\",\"metrics.room.invalid.6\":\"Temperature jump\",\"metrics.room.invalid.7\":\"Indoor temperature unavailable\",\"metrics.room.invalid.8\":\"Outdoor temperature unavailable\",\"metrics.room.invalid\":\"Currently excluded data: reason\",\"metrics.response.pending_outliers\":\"Events awaiting confirmation\",\"groups.room.quiet\":\"Quiet periods and data\",\"metrics.room.quiet_count\":\"Quiet periods recorded\",\"metrics.room.history\":\"Recorded history\",\"metrics.room.quiet_reason\":\"Why no quiet period\",\"metrics.room.quiet_reason.0\":\"Home position unknown: the absence of sun cannot be checked\",\"metrics.room.quiet_start\":\"Last quiet period: start\",\"metrics.room.quiet_end\":\"Last quiet period: end\",\"metrics.room.quiet_regulated\":\"Regulated at the low setpoint from\",\"notes.room.quiet\":\"Quiet periods are the dark spans, at a constant setpoint and with valid data, that the room model identifies itself from. \\\"--\\\" for the regulated start means the room never regulated at its low setpoint during the last period.\",\"notes.room.data\":\"An exclusion reason means the data currently recorded are not used by the room model. \\\"--\\\" means no reason is given: the data are valid.\",\"metrics.room.used\":\"Used by the regulation\",\"metrics.room.used.true\":\"Yes\",\"metrics.room.used.false\":\"No (observation only)\",\"graphs.command.p\":\"Proportional term\",\"graphs.command.i\":\"Integral term\",\"notes.command.why\":\"The curves show the command SmartPI calculated, the one it applied, the feed-forward and the proportional and integral terms; the ribbons below show the integral mode and the governance regime as SmartPI publishes them. Hover a segment to read its value.\",\"graphs.holding.title\":\"Outdoor temperature and holding power\",\"graphs.holding.outdoor\":\"Outdoor temperature\",\"graphs.approach.phase\":\"Control phase\",\"graphs.model.response\":\"Response model\",\"graphs.model.horizon\":\"Anticipation horizon (emitter lag in use)\",\"graphs.learning.title\":\"Learning: A and B, stage and reasons\",\"notes.learning.history\":\"The ribbons below the curves show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them. Hover a segment to read its value.\",\"graphs.water.title\":\"Hot water\",\"graphs.water.output\":\"Emitter output factor (1 = full output)\"}}"),
+		translations: /* @__PURE__ */ JSON.parse("{\"fr\":{\"sections.overview.title\":\"Synthèse\",\"sections.overview.summary\":\"Température, consigne et commande Smart PI.\",\"sections.learning.title\":\"Apprentissage\",\"sections.learning.summary\":\"Mesures de la réponse de l'installation et des pertes thermiques.\",\"sections.model.title\":\"Modèle et prévision\",\"sections.model.summary\":\"Modèle A/B, fiabilité et temps mort.\",\"sections.command.title\":\"Commande\",\"sections.command.summary\":\"Demande de puissance, limites et détail de la commande.\",\"sections.anticipation.title\":\"Approche de consigne\",\"sections.anticipation.summary\":\"Consigne, anticipation de la température et évolution de la commande.\",\"sections.health.title\":\"Protections\",\"sections.health.summary\":\"Gouvernance, protections et calibration.\",\"sections.actions.title\":\"Actions\",\"sections.actions.summary\":\"Actions de maintenance de l'apprentissage et de la régulation.\",\"hero.overview.title\":\"Smart PI pilote la régulation\",\"hero.overview.bootstrap\":\"L'installation collecte ses premières mesures. Elle chauffe ou refroidit entre les seuils de température configurés pendant cet apprentissage.\",\"hero.overview.calibration\":\"Une calibration est en cours pour recaler le comportement thermique.\",\"hero.overview.degraded\":\"La régulation limite l'adaptation car le modèle manque de fiabilité.\",\"hero.overview.diagnostic_missing.title\":\"Diagnostics indisponibles\",\"hero.overview.diagnostic_missing\":\"L'entité de diagnostic Smart PI n'est pas disponible.\",\"hero.learning.title\":\"Apprentissage de l'installation\",\"hero.learning.subtitle\":\"Suivi des mesures collectées.\",\"hero.model.title\":\"Modèle et prévision thermique\",\"hero.model.subtitle\":\"Le modèle appris A/B et le temps mort décrivent la réponse thermique ; le modèle de pièce dispose de son propre onglet.\",\"hero.health.title\":\"Surveillance active\",\"hero.health.subtitle\":\"Les protections peuvent figer l'apprentissage ; une calibration ne se lance que sur demande.\",\"hero.actions.title\":\"Actions Smart PI\",\"hero.actions.subtitle\":\"Les actions sont appliquées au thermostat configuré après confirmation.\",\"metrics.temperature\":\"Température\",\"metrics.error\":\"Écart consigne\",\"metrics.integral_error\":\"Intégrale\",\"metrics.current_cycle\":\"Cycle courant\",\"metrics.next_cycle\":\"Prochain cycle\",\"metrics.linear_current_cycle\":\"Cycle courant linéaire\",\"metrics.linear_next_cycle\":\"Prochain cycle linéaire\",\"metrics.command\":\"Commande\",\"metrics.limited\":\"Limitée\",\"metrics.applied\":\"Commande appliquée\",\"metrics.pi\":\"PI\",\"metrics.ff\":\"Feed-forward\",\"metrics.hold\":\"Maintien\",\"metrics.kp\":\"Kp\",\"metrics.ki\":\"Ki\",\"metrics.a\":\"A - Vitesse à pleine puissance\",\"metrics.b\":\"B - Coefficient d'échange thermique\",\"metrics.tau\":\"τ - Constante de temps thermique (≈ 1/B)\",\"metrics.a_stability\":\"Dispersion A\",\"metrics.b_stability\":\"Dispersion B\",\"metrics.accepted_a\":\"Mises à jour A acceptées\",\"metrics.accepted_b\":\"Mises à jour B acceptées\",\"metrics.bootstrap_a\":\"Mesures de réponse (A)\",\"metrics.bootstrap_b\":\"Mesures de pertes (B)\",\"metrics.history_a\":\"Mesures de réponse (A)\",\"metrics.history_b\":\"Mesures de pertes (B)\",\"metrics.learning_enabled\":\"Apprentissage thermique\",\"metrics.a_drift\":\"Dérive A\",\"metrics.b_drift\":\"Dérive B\",\"metrics.learn_b_converged\":\"B convergé\",\"metrics.learning_last_reason\":\"Dernière raison\",\"metrics.confidence\":\"Confiance modèle\",\"metrics.reliability\":\"Fiabilité\",\"metrics.tau_reliable\":\"Constante de temps thermique\",\"metrics.governance\":\"Régime de gouvernance\",\"metrics.thermal_decision\":\"Décision thermique\",\"metrics.thermal_reason\":\"Raison\",\"metrics.deadband_source\":\"Source deadband\",\"metrics.deadband_mode\":\"Mode deadband\",\"metrics.in_deadband\":\"Dans la bande morte\",\"metrics.deadband_integral_speed\":\"Vitesse de l'intégrale\",\"metrics.deadband_proportional\":\"P dans la bande morte\",\"metrics.in_near_band\":\"Zone proche\",\"metrics.in_deadtime\":\"Fenêtre de temps mort\",\"metrics.saturation\":\"Saturation\",\"metrics.integral_mode\":\"Mode intégrale\",\"metrics.integral_hold\":\"Maintien intégrale\",\"metrics.integral_hold_source\":\"Source du maintien intégral\",\"metrics.restart_reason\":\"Raison du redémarrage\",\"metrics.calibration_state\":\"Calibration\",\"metrics.calibration_last_time\":\"Dernière calibration\",\"groups.overview.thermal\":\"Température et consigne\",\"groups.overview.command\":\"Commande en cours\",\"groups.overview.influence\":\"Influence actuelle\",\"groups.command.actuator_cycle\":\"Cycle actionneur\",\"groups.command.limitation_chain\":\"Chaîne de limitation\",\"groups.command.water\":\"Chauffage à eau avec loi d'eau\",\"groups.command.contributions\":\"Contributions de contrôle\",\"groups.learning.drift\":\"Dérive et convergence\",\"groups.health.governance\":\"Gouvernance et décision thermique\",\"groups.health.protections\":\"Protections thermiques\",\"groups.health.integral\":\"Intégrale\",\"groups.health.restart\":\"Redémarrage\",\"groups.health.calibration\":\"Calibration\",\"groups.actions.learning\":\"Apprentissage thermique\",\"groups.actions.maintenance\":\"Maintenance\",\"status.learning.enabled\":\"Actif\",\"status.learning.paused\":\"En pause\",\"status.drift.NORMAL\":\"Normale\",\"status.drift.DRIFT_SUSPECTED\":\"Dérive suspectée\",\"status.drift.RECENTERING\":\"Recentrement en cours\",\"status.confidence.ab_ok\":\"Modèle fiable\",\"status.confidence.ab_bootstrap\":\"Apprentissage initial du modèle\",\"status.confidence.ab_degraded\":\"Modèle partiel\",\"status.confidence.ab_bad\":\"Modèle insuffisant\",\"status.confidence.unknown\":\"Confiance inconnue\",\"status.confidence.ab_ok.description\":\"Les échantillons A et B sont suffisamment cohérents pour utiliser le modèle normalement.\",\"status.confidence.ab_bootstrap.description\":\"Les mesures de l'installation sont encore en cours de collecte ou de validation.\",\"status.confidence.ab_degraded.description\":\"Une partie du modèle est exploitable, mais la régulation reste prudente.\",\"status.confidence.ab_bad.description\":\"Le modèle n'est pas assez fiable ; Smart PI limite ou évite son influence.\",\"status.confidence.unknown.description\":\"Le niveau de confiance n'est pas encore publié par le diagnostic.\",\"status.boolean.true\":\"Oui\",\"status.boolean.false\":\"Non\",\"status.reliability.true\":\"Fiable\",\"status.reliability.false\":\"Non fiable\",\"status.coherence.collecting\":\"En collecte\",\"status.coherence.coherent\":\"Cohérente\",\"status.coherence.watch\":\"À surveiller\",\"status.coherence.acceptable\":\"Acceptable\",\"status.coherence.dispersed\":\"Dispersée\",\"status.coherence.unstable\":\"Instable\",\"status.coherence.very_unstable\":\"Très instable\",\"status.regime.warmup\":\"Échauffement\",\"status.regime.excited_stable\":\"Stable excité\",\"status.regime.near_band\":\"Zone proche\",\"status.regime.dead_band\":\"Bande morte\",\"status.regime.hold\":\"Maintien\",\"status.regime.perturbed\":\"Perturbé\",\"status.regime.degraded\":\"Dégradé\",\"status.regime.saturated\":\"Saturé\",\"status.boolean.active\":\"Actif\",\"status.deadband.power_source.none\":\"Aucune source de maintien\",\"status.deadband.power_source.ff_plus_pi\":\"Feed-forward et PI\",\"status.deadband.p_mode.init\":\"Initialisation\",\"status.deadband.p_mode.deadband_frozen\":\"P gelée en zone morte\",\"status.deadband.p_mode.off\":\"P hors zone morte\",\"status.deadband.p_mode.deadzone_edge\":\"P au bord de la zone proche\",\"status.deadband.p_mode.deadband_reduced\":\"P réduit dans la bande morte\",\"status.deadband.p_mode.deadzone_reduced\":\"P réduit dans la zone proche\",\"status.saturation.NO_SAT\":\"Sans saturation\",\"status.saturation.SAT_HI\":\"Limite haute\",\"status.saturation.SAT_LO\":\"Limite basse\",\"fallback.unknown_code\":\"Code inconnu\",\"notes.learning\":\"A décrit l'effet du chauffage ou du refroidissement sur la température ; B décrit les échanges thermiques avec l'extérieur.\",\"notes.learning.details\":\"Les mesures attendent une réponse stabilisée et des variations de température suffisantes. A peut être ajusté lorsque B est affiné, sans nouvelle mesure de réponse.\",\"actions.reset_learning\":\"Réinitialiser l'apprentissage\",\"actions.reset_learning.confirm\":\"Smart PI va effacer les mesures apprises et recommencer l'apprentissage initial de l'installation.\",\"actions.pause_learning\":\"Mettre l'apprentissage en pause\",\"actions.pause_learning.confirm\":\"Smart PI continuera à réguler avec le modèle actuel, mais cessera de collecter des observations thermiques et des mesures de temps mort.\",\"actions.resume_learning\":\"Reprendre l'apprentissage\",\"actions.resume_learning.confirm\":\"Smart PI reprendra la collecte d'observations thermiques et de temps mort.\",\"actions.force_calibration\":\"Forcer une calibration\",\"actions.force_calibration.confirm\":\"Smart PI lancera une calibration si l'état actuel le permet.\",\"actions.reset_integral\":\"Réinitialiser l'intégrale\",\"actions.reset_integral.confirm\":\"Smart PI remettra le terme intégral à zéro sans effacer le modèle appris.\",\"graphs.command.title\":\"Pourquoi la commande bouge\",\"graphs.command.applied\":\"Commande appliquée\",\"graphs.command.command\":\"Commande calculée\",\"graphs.command.ff\":\"Feed-forward total\",\"graphs.overview.title\":\"Température, consigne et puissance (6 h)\",\"graphs.overview.temperature\":\"Température mesurée\",\"graphs.overview.applied\":\"Commande appliquée\",\"graphs.model.title\":\"Paramètres A et B (1R1C) (24h)\",\"graphs.model.a\":\"A - Vitesse à pleine puissance\",\"graphs.model.b\":\"B - Coefficient d'échange thermique\",\"metrics.user_setpoint\":\"Consigne utilisateur\",\"groups.approach.setpoint\":\"Consigne et température\",\"groups.approach.anticipation\":\"Anticipation\",\"metrics.anticipation.correction\":\"Correction d'anticipation\",\"metrics.anticipation.temperature\":\"Température anticipée\",\"metrics.anticipation.horizon\":\"Horizon d'anticipation\",\"metrics.anticipation.source\":\"Origine de l'horizon\",\"status.anticipation.source.none\":\"Aucun\",\"notes.approach.anticipation\":\"En phase stable, la température mesurée est corrigée de la distance que la pièce va parcourir entre une commande et son effet (au plus 1 °C).\",\"notes.approach.anticipation.details\":\"La correction est nulle hors phase stable, sans horizon ou sans pente de la température. L'horizon est le retard de l'émetteur du modèle de réponse (le temps mort plus le reste du retard de l'émetteur) quand il est publié ; sans modèle, il vient des impulsions de mesure du démarrage direct quand elles ont donné un retard de l'émetteur, à défaut du temps mort après un démarrage.\",\"graphs.approach.temperature\":\"Température mesurée, température anticipée et consigne\",\"graphs.approach.command\":\"Commande calculée et commande appliquée\",\"notes.approach.history\":\"Le premier graphique compare température mesurée, température anticipée et consigne ; le second montre la commande calculée et appliquée.\",\"notes.approach.history.details\":\"Le premier graphique compare la température mesurée, la température anticipée (mesure plus correction, celle que lit le régulateur) et la consigne, avec la phase de régulation en bandeau dessous. Quand la courbe anticipée atteint la consigne avant la courbe mesurée, la commande baisse en avance. Le second graphique montre la commande calculée et la commande appliquée sur la même période.\",\"metrics.ti\":\"Temps intégral effectif (Ti)\",\"groups.command.gains\":\"Gains PI\",\"metrics.learning_stage\":\"Phase d'apprentissage\",\"status.learning.stage.bootstrap\":\"Apprentissage initial\",\"status.learning.stage.learning\":\"Enrichissement du modèle\",\"status.learning.stage.monitoring\":\"Surveillance du modèle\",\"status.learning.stage.degraded\":\"Modèle dégradé\",\"notes.learning.bootstrap\":\"Les barres comptent les mesures collectées, pas la progression totale de l'apprentissage.\",\"notes.learning.bootstrap.details\":\"Atteindre un objectif ne garantit pas leur validation : les mesures de réponse peuvent encore attendre le modèle de réponse, puis être réévaluées. L'apprentissage peut donc continuer ou demander des mesures supplémentaires.\",\"groups.model.deadtime_detection\":\"Détection du temps mort\",\"metrics.deadtime_state\":\"État du détecteur\",\"status.deadtime.off\":\"Au repos\",\"status.deadtime.waiting_heat\":\"Attente d'une montée de température\",\"status.deadtime.waiting_cool\":\"Attente d'une baisse de température\",\"status.deadtime.heating\":\"Suivi de la réponse montante\",\"status.deadtime.cooling\":\"Suivi de la réponse descendante\",\"metrics.deadtime_waiting_elapsed\":\"Attente en cours\",\"notes.model.deadtime\":\"Les résultats concernent la dernière attente de la réponse à un démarrage. Une interruption indique un changement de puissance avant la détection, pas un défaut du modèle.\",\"notes.model.parameters\":\"A : variation de température à pleine puissance, négative en refroidissement. Plus τ est grand, plus la pièce rejoint lentement la température extérieure.\",\"status.deadtime.outcome.detected\":\"Détecté\",\"status.deadtime.outcome.timeout\":\"Attente expirée\",\"status.deadtime.outcome.aborted\":\"Interrompu\",\"metrics.deadtime_outcome_heat\":\"Dernière attente de montée\",\"metrics.deadtime_outcome_cool\":\"Dernière attente de baisse\",\"status.integral.unwind_high\":\"Décharge intégrale à la limite haute\",\"status.integral.unwind_low\":\"Décharge intégrale à la limite basse\",\"status.learning.transient_a\":\"Stabilisation avant une mesure de A\",\"status.learning.transient_b\":\"Stabilisation avant une mesure de B\",\"status.learning.water_too_cold\":\"Eau trop froide : mesure ignorée\",\"status.learning.water_output_limited\":\"Puissance de l'émetteur limitée : mesure ignorée\",\"notes.command.integral\":\"L'intégrale corrige les écarts persistants à l'échelle de quelques heures.\",\"notes.command.integral.details\":\"Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.\",\"graphs.command.integral\":\"Évolution de l'intégrale\",\"graphs.command.gains\":\"Évolution des gains PI\",\"notes.command.history\":\"L'intégrale est un cumul d'écart de température en °C·min, pas un pourcentage de puissance.\",\"notes.command.history.details\":\"Les gains Kp et Ki traduisent les écarts et ce cumul en commande ; leurs courbes utilisent des échelles distinctes.\",\"notes.learning.paused\":\"L’apprentissage est en pause : A/B et le modèle de réponse ne mesurent plus. La régulation utilise le modèle courant ; les mesures reprendront à sa réactivation.\",\"status.integral.guard_cut\":\"Coupure de protection thermique\",\"status.integral.guard_cut.description\":\"Le chauffage est coupé pour éviter une surchauffe. La reprise attend une baisse suffisante de température ; l'excès d'intégrale diminue pendant la coupure tout en conservant la correction utile.\",\"metrics.holding.source.0\":\"Modèle appris A/B\",\"metrics.holding.source\":\"Source de la puissance de maintien\",\"notes.holding\":\"Le maintien vient du modèle appris A/B. Le modèle de pièce est observé seulement : il n’intervient pas dans la régulation.\",\"metrics.water.mode\":\"Mode\",\"status.water.mode.with_sensor\":\"Avec sonde d'eau\",\"status.water.mode.without_sensor\":\"Sans sonde d'eau\",\"metrics.water.emitter\":\"Émetteur\",\"status.water.emitter.radiator\":\"Radiateur\",\"status.water.emitter.floor\":\"Plancher chauffant\",\"metrics.water.temperature\":\"Température de l'eau\",\"metrics.water.heat_output_factor\":\"Puissance de l'émetteur\",\"metrics.water.too_cold\":\"Eau trop froide\",\"status.water.too_cold.true\":\"Oui : vitesse de chauffe non apprise\",\"notes.command.water\":\"La commande est ajustée selon la puissance de l'émetteur : plus l'eau est froide, plus elle est élevée.\",\"notes.command.water.details\":\"La commande est divisée par la puissance de l'émetteur : plus l'eau est froide, moins l'émetteur chauffe, et plus la commande est élevée. Sans sonde d'eau, la commande n'est pas divisée et l'anticipation par la température extérieure est coupée : l'intégrale porte le maintien. Tant que l'eau est trop froide, l'apprentissage de la vitesse de chauffe est suspendu.\",\"graphs.holding.source\":\"Source du maintien\",\"notes.holding.timeline\":\"Le bandeau sous les courbes indique la source du maintien : le modèle appris A/B.\",\"notes.room.experimental\":\"Expérimental : le modèle de pièce est en observation seulement. Ses valeurs servent à l’étude et ne pilotent pas le chauffage.\",\"notes.room.intro\":\"Ce modèle représente l’air, les murs et l’émetteur ; il est observé seulement et n’intervient pas dans la régulation.\",\"notes.room.intro.details\":\"Il est identifié chaque jour à partir des nuits enregistrées. Il ne fournit pas le maintien. Les valeurs publiées restent affichées si une nouvelle identification est refusée.\",\"metrics.room.status.0\":\"Apprentissage en cours\",\"metrics.room.status.1\":\"Modèle avec murs identifié\",\"metrics.room.status.2\":\"Modèle simple sans murs\",\"metrics.room.status.3\":\"Non identifié : retard de l'émetteur encore inconnu\",\"metrics.room.status.4\":\"Non identifié : Trop peu de mesures valides pendant les périodes calmes\",\"metrics.room.status.5\":\"Non identifié : Apports ou pertes de chaleur détectés pendant les périodes calmes\",\"metrics.room.status.6\":\"Non identifié : Trop peu de chauffage pendant les périodes calmes\",\"metrics.room.status.7\":\"Non identifié : Écart de température intérieur/extérieur trop faible\",\"metrics.room.status.8\":\"Non identifié : Le modèle n’a pas pu être ajusté\",\"metrics.room.status.9\":\"Non identifié : Valeurs hors de la plage plausible\",\"metrics.room.status.10\":\"Non identifié : Le modèle ne suit pas assez bien la température mesurée\",\"metrics.room.status.11\":\"Non identifié : Deux séries de périodes calmes successives ne concordent pas\",\"metrics.room.status.12\":\"Non identifié : Le modèle ne prévoit pas assez bien les périodes calmes suivantes\",\"metrics.room.status.13\":\"Non identifié : Les périodes calmes ne déterminent pas encore le modèle assez précisément\",\"metrics.room.status.14\":\"Non identifié : Échec du calcul\",\"metrics.room.status.15\":\"Non identifié : le retard de l'émetteur ne correspond pas à la température mesurée\",\"metrics.room.status.16\":\"Non identifié : La réponse de chauffe diffère trop de celle mesurée par la régulation\",\"metrics.room.status.17\":\"Non identifié : Les pertes du modèle ne concordent pas avec le bilan thermique mesuré\",\"metrics.room.status.18\":\"Non identifié : Les émetteurs à vanne ne sont pas encore pris en charge\",\"metrics.room.status.19\":\"Non identifié : Bibliothèques de calcul indisponibles\",\"metrics.room.status\":\"État du modèle\",\"metrics.room.tracking.0\":\"Suivi fiable\",\"metrics.room.tracking.1\":\"En attente d’un modèle identifié\",\"metrics.room.tracking.2\":\"En attente de mesures\",\"metrics.room.tracking.3\":\"En pause : SmartPI ne chauffe pas ou ne pilote pas la commande\",\"metrics.room.tracking.4\":\"Stabilisation après un redémarrage\",\"metrics.room.tracking.5\":\"Récupération après une ouverture de fenêtre\",\"metrics.room.tracking.6\":\"Les mesures s’écartent progressivement du modèle\",\"metrics.room.tracking.7\":\"Mesures incompatibles avec le modèle\",\"metrics.room.tracking.8\":\"Estimation de température incertaine\",\"metrics.room.tracking.9\":\"Apports ou pertes de chaleur importants et inexpliqués\",\"metrics.room.tracking.10\":\"État des murs non plausible\",\"metrics.room.tracking\":\"Suivi de la pièce\",\"metrics.room.walls.0\":\"Murs identifiés\",\"metrics.room.walls.1\":\"Non identifiés : sonde de température trop peu précise\",\"metrics.room.walls.2\":\"Non identifiés : aucune inertie thermique détectée\",\"metrics.room.walls.3\":\"Non identifiés : confirmation en attente\",\"metrics.room.walls.4\":\"Non identifiés : pas de gain face au modèle simple\",\"metrics.room.walls\":\"Identification des murs\",\"metrics.room.refusal\":\"Dernier refus de publication\",\"metrics.room.refusal.0\":\"Les données enregistrées ne couvrent pas encore les périodes calmes\",\"metrics.room.refusal.1\":\"Retard de l'émetteur encore inconnu\",\"metrics.room.refusal.2\":\"Trop peu de mesures valides pendant les périodes calmes\",\"metrics.room.refusal.3\":\"Apports ou pertes de chaleur détectés pendant les périodes calmes\",\"metrics.room.refusal.4\":\"Trop peu de chauffage pendant les périodes calmes\",\"metrics.room.refusal.5\":\"Écart de température intérieur/extérieur trop faible\",\"metrics.room.refusal.6\":\"Le modèle n’a pas pu être ajusté\",\"metrics.room.refusal.7\":\"Valeurs hors de la plage plausible\",\"metrics.room.refusal.8\":\"Le modèle ne suit pas assez bien la température mesurée\",\"metrics.room.refusal.9\":\"En attente d’une seconde série de périodes calmes pour confirmation\",\"metrics.room.refusal.10\":\"Deux séries de périodes calmes successives ne concordent pas\",\"metrics.room.refusal.11\":\"Le modèle ne prévoit pas assez bien les périodes calmes suivantes\",\"metrics.room.refusal.12\":\"Les périodes calmes ne déterminent pas encore le modèle assez précisément\",\"metrics.room.refusal.13\":\"Échec du calcul\",\"metrics.room.refusal.14\":\"Le retard de l'émetteur ne correspond pas à la température mesurée\",\"metrics.room.refusal.15\":\"La réponse de chauffe diffère trop de celle mesurée par la régulation\",\"metrics.room.refusal.16\":\"Les pertes du modèle ne concordent pas avec le bilan thermique mesuré\",\"metrics.room.refusal.17\":\"En attente d’un bilan thermique qualifié pour vérifier les pertes du modèle\",\"metrics.room.refusal.18\":\"Les émetteurs à vanne ne sont pas encore pris en charge\",\"metrics.room.refusal.19\":\"Bibliothèques de calcul indisponibles\",\"notes.room.waiting\":\"Une première identification demande environ 6 jours de nuits enregistrées avec du chauffage.\",\"notes.room.waiting.details\":\"Une sonde par pas de 0,1 °C ne permet pas d’identifier les murs : il faut des pas de 0,015 °C ou moins ; un modèle simple peut toutefois être publié. Les émetteurs à vanne ne sont pas pris en charge.\",\"notes.room.sensor\":\"Les murs demandent une sonde à pas de 0,015 °C ou moins. Avec une sonde à 0,1 °C, seul le modèle simple peut être identifié. Une vanne ne permet pas encore d’identifier la pièce ni ses murs.\",\"metrics.room.day\":\"Valeurs en service depuis\",\"metrics.room.attempt\":\"Dernière identification\",\"metrics.room.resolution\":\"Pas de sonde observé\",\"groups.room.dates\":\"Publication et mesures\",\"metrics.room.a\":\"Pièce : réponse a\",\"metrics.room.learned_a\":\"Appris : réponse a\",\"metrics.room.b\":\"Pièce : pertes statiques b_eq\",\"metrics.room.learned_b\":\"Appris : pertes b\",\"metrics.room.ratio\":\"Pièce : b_eq / a\",\"metrics.room.learned_ratio\":\"Appris : b / a\",\"groups.room.parameters\":\"Comparaison des modèles\",\"notes.room.ratio\":\"Le rapport b/a est la puissance statique de maintien par degré d’écart intérieur/extérieur, en % de pleine puissance par °C.\",\"notes.room.ratio.details\":\"Plus il est élevé, plus le maintien demande de puissance. b_eq = b_air − b_wall : b_air inclut les échanges vers l’extérieur et les murs, b_wall leur part stationnaire passant par les murs.\",\"metrics.room.b_air\":\"Pertes totales de l’air b_air\",\"metrics.room.b_wall\":\"Part stationnaire des murs b_wall\",\"groups.room.wall_parameters\":\"Échanges air et murs\",\"metrics.room.forecast.1h\":\"Dans 1 h\",\"metrics.room.forecast.2h\":\"Dans 2 h\",\"metrics.room.forecast.6h\":\"Dans 6 h\",\"metrics.room.forecast.12h\":\"Dans 12 h\",\"groups.room.forecasts\":\"Prévisions de température\",\"notes.room.forecasts\":\"Ces températures sont prévues si la puissance de chauffage actuelle reste constante. Elles restent indisponibles tant que le suivi ne produit pas de prévision.\",\"notes.room.accuracy\":\"Le modèle prévoit-il mieux que « rien ne bouge » ? Une erreur du modèle plus faible que celle de la température inchangée indique une meilleure prévision.\",\"notes.room.accuracy.details\":\"Comparez les erreurs ci-dessous. Ce sont les racines des erreurs quadratiques moyennes sur 7 jours, avec le nombre de prévisions vérifiées. Les prévisions passées sont rejouées avec la puissance réellement appliquée et la température extérieure mesurée. Sans vérification, on ne peut pas conclure.\",\"metrics.room.error\":\"Erreur du modèle\",\"metrics.room.unchanged\":\"Erreur si température inchangée\",\"metrics.room.checks\":\"Prévisions vérifiées\",\"groups.room.accuracy.1h\":\"Justesse à 1 h\",\"groups.room.accuracy.2h\":\"Justesse à 2 h\",\"groups.room.accuracy.6h\":\"Justesse à 6 h\",\"groups.room.accuracy.12h\":\"Justesse à 12 h\",\"metrics.room.wall_power\":\"Puissance supplémentaire des murs\",\"notes.room.wall_power\":\"En % de pleine puissance : positif quand les murs absorbent de la chaleur, négatif quand ils en rendent.\",\"notes.room.wall_power.details\":\"La valeur est comptée au-delà de la part stationnaire des murs. Indisponible sans murs identifiés, sans sonde précise ou quand le suivi n’est pas fiable.\",\"graphs.room.a\":\"Réponse a de la pièce\",\"graphs.room.b\":\"Pertes statiques b_eq de la pièce\",\"graphs.room.parameters\":\"Modèles appris et de pièce\",\"graphs.room.error_1h\":\"Erreur à 1 h\",\"graphs.room.error_12h\":\"Erreur à 12 h\",\"graphs.room.errors\":\"Évolution de la justesse des prévisions\",\"notes.room.history\":\"Les courbes de paramètres comparent a sur une échelle et b / b_eq sur l’autre ; les courbes d’erreur montrent la justesse à 1 h et 12 h.\",\"notes.room.history.details\":\"Les paramètres sont tracés dans leurs unités physiques. Les températures prévues, la référence « température inchangée » et les nombres de vérifications sont des valeurs courantes seulement.\",\"sections.room_model.title\":\"Modèle de pièce\",\"groups.model.deadband\":\"Bande morte\",\"hero.overview.pulses\":\"L'installation collecte ses premières mesures par impulsions de mesure : repos, pleine puissance, puis arrêt pendant la lecture du pic de température.\",\"status.learning.stage.measurement_pulses\":\"Impulsions de mesure\",\"status.anticipation.source.measurement_pulses\":\"Impulsions de mesure\",\"status.integral_hold.heating_unavailable_resume\":\"Reprise après chauffage indisponible\",\"status.integral_hold.calibration_recovery\":\"Reprise après une impulsion de calibration\",\"status.integral_hold.heating_unavailable\":\"Chauffage indisponible\",\"status.integral.hold_heating_unavailable_resume\":\"Intégrale maintenue : reprise après chauffage indisponible\",\"metrics.control_mode\":\"Mode de régulation\",\"status.control_mode.smartpi\":\"Régulation PI\",\"status.control_mode.hysteresis\":\"Hystérésis (apprentissage initial)\",\"status.control_mode.heating_cut\":\"Chauffage coupé au-dessus de la consigne\",\"status.calibration.state.idle\":\"Aucune calibration en cours\",\"status.calibration.state.waiting\":\"Attente entre deux impulsions\",\"status.calibration.state.rest\":\"Impulsion : repos\",\"status.calibration.state.full_power\":\"Impulsion : pleine puissance\",\"status.calibration.state.stop\":\"Impulsion : arrêt, attente du pic\",\"metrics.calibration_result\":\"Résultat\",\"status.calibration.result.in_progress\":\"En cours\",\"status.calibration.result.agree\":\"Deux lectures concordent\",\"status.calibration.result.pulses_done\":\"Trois impulsions sans accord\",\"status.calibration.result.time_limit\":\"Durée limite atteinte (48 h)\",\"status.calibration.result.cancelled\":\"Annulée\",\"metrics.calibration_last_request\":\"Dernière demande\",\"status.calibration.request.started\":\"Lancée\",\"status.calibration.request.started_pulse\":\"Lancée : impulsion de mesure\",\"status.calibration.request.learning_stage\":\"Refusée : premier modèle en cours d'apprentissage\",\"status.calibration.request.paused\":\"Refusée : apprentissage en pause\",\"status.calibration.request.off\":\"Refusée : thermostat éteint\",\"status.calibration.request.in_progress\":\"Ignorée : une calibration est en cours\",\"metrics.calibration_pulses\":\"Impulsions effectuées\",\"metrics.calibration_reading_a\":\"Vitesse de chauffe lue\",\"metrics.calibration_in_force_a\":\"Vitesse de chauffe en usage\",\"metrics.calibration_reading_b\":\"Coefficient de pertes lu\",\"metrics.calibration_in_force_b\":\"Coefficient de pertes en usage\",\"metrics.calibration_reading_lag\":\"Retard de l'émetteur lu\",\"metrics.calibration_in_force_lag\":\"Horizon d'anticipation en usage\",\"metrics.calibration_corrected\":\"Corrigé par la calibration\",\"status.calibration.corrected.none\":\"Rien n'a été corrigé\",\"status.calibration.corrected.heating_rate\":\"Vitesse de chauffe\",\"metrics.calibration_heating_rate_decision\":\"Décision sur la vitesse de chauffe\",\"status.calibration.decision.close\":\"Conservée : proche de la mesure\",\"status.calibration.decision.stands\":\"Corrigée : aucune valeur apprise\",\"status.calibration.decision.moving\":\"En cours : confirmée par l'apprentissage\",\"status.calibration.decision.not_confirmed\":\"Conservée : non confirmée par l'apprentissage\",\"metrics.calibration_origin\":\"Origine\",\"status.calibration.origin.automatic\":\"Automatique\",\"status.calibration.origin.requested\":\"Demandée\",\"metrics.calibration_automatic_status\":\"Calibration automatique\",\"status.calibration.automatic.not_needed\":\"Pas nécessaire\",\"status.calibration.automatic.waiting_days\":\"En attente : 3 jours après la mise à jour\",\"status.calibration.automatic.waiting_night\":\"En attente d'une nuit calme\",\"status.calibration.automatic.waiting_night_unmeasured\":\"En attente d'une nuit calme (premier modèle non mesuré)\",\"status.calibration.automatic.in_progress\":\"En cours\",\"status.calibration.automatic.attempts_used\":\"Tentatives épuisées\",\"status.calibration.automatic.home_unknown\":\"Position du domicile inconnue\",\"metrics.calibration_interruption\":\"Première interruption\",\"metrics.calibration_interruption_time\":\"Heure de l'interruption\",\"status.calibration.interruption.setpoint\":\"Consigne modifiée\",\"status.calibration.interruption.stopped\":\"Thermostat arrêté\",\"status.calibration.interruption.mode\":\"Changement de mode\",\"status.calibration.interruption.paused\":\"Apprentissage en pause\",\"notes.health.calibration\":\"Une calibration automatique se lance après une mise à jour ; ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur.\",\"notes.health.calibration.details\":\"Une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé. Le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur. L'horizon d'anticipation en usage est celui du modèle de réponse.\",\"metrics.learning_block_reason\":\"Apprentissage bloqué par\",\"status.learning.block.heating_unavailable\":\"Chauffage indisponible\",\"status.learning.block.disturbance\":\"Perturbation\",\"status.learning.block.paused\":\"Pause (service)\",\"status.learning.block.water_missing\":\"Température de l'eau manquante\",\"groups.model.response\":\"Modèle de réponse\",\"metrics.response.dead_time\":\"Temps mort\",\"metrics.response.time_constant\":\"Reste du retard de l'émetteur (après le temps mort)\",\"metrics.response.effective_dead_time\":\"Temps mort effectif\",\"metrics.response.prediction_error\":\"Erreur de prédiction (médiane)\",\"metrics.response.source\":\"Source du dernier événement\",\"status.response.source.calibration\":\"Calibration\",\"status.response.source.regulation\":\"Régulation\",\"status.response.source.previous_version\":\"Valeurs de la version précédente\",\"metrics.response.confidence\":\"Confiance de la réponse\",\"status.response.confidence.measured\":\"Mesurée\",\"status.response.confidence.provisional\":\"Provisoire\",\"status.response.confidence.dead_time_assumed\":\"Temps mort supposé\",\"notes.model.response\":\"Le modèle de réponse décrit comment la pièce répond à la puissance : un temps mort, puis le reste du retard de l'émetteur.\",\"notes.model.response.details\":\"Le temps mort est le début de la réponse. Le reste du retard de l'émetteur après le temps mort regroupe l'émetteur, l'air et la masse proche. Le retard de l'émetteur, le temps moyen d'arrivée de la chaleur, est le temps mort plus ce reste. Le temps mort effectif est le temps mort plus la moitié du reste du retard de l'émetteur. L'erreur de prédiction indique si le modèle prévoit bien les nouveaux événements. Ce modèle est lu par l'apprentissage de A et B, l'anticipation (son horizon), les maintiens de l'intégrale, la bande proche de la consigne et les limites des impulsions de calibration.\",\"status.anticipation.source.response_model\":\"Modèle de réponse\",\"metrics.near_band_source\":\"Origine de la zone proche\",\"status.near_band_source.model\":\"Calculée par le modèle\",\"status.near_band_source.no_response_model\":\"Sans modèle de réponse\",\"status.near_band_source.no_outdoor\":\"Sans température extérieure\",\"status.near_band_source.model_unusable\":\"Modèle de chauffe pas encore fiable\",\"status.near_band_source.slope_low\":\"Pente de chauffe trop faible\",\"status.near_band_source.reset\":\"Réinitialisée\",\"metrics.gain_delay\":\"Temps mort des gains\",\"metrics.gain_delay_source\":\"Origine du temps mort des gains\",\"status.gain_delay_source.dead_time\":\"Temps mort après un démarrage\",\"metrics.gain_closed_loop_time\":\"Temps de boucle fermée (λ)\",\"metrics.deadtime_start\":\"Temps mort après un démarrage\",\"metrics.deadtime_start_reliable\":\"Temps mort\",\"status.anticipation.source.dead_time\":\"Temps mort après un démarrage\",\"metrics.room.invalid.0\":\"Fenêtre ouverte\",\"metrics.room.invalid.1\":\"Délestage\",\"metrics.room.invalid.2\":\"Mode sécurité\",\"metrics.room.invalid.3\":\"Mode chauffage inactif\",\"metrics.room.invalid.4\":\"Commande inconnue\",\"metrics.room.invalid.5\":\"Commande remplacée par le thermostat\",\"metrics.room.invalid.6\":\"Saut de température\",\"metrics.room.invalid.7\":\"Température intérieure indisponible\",\"metrics.room.invalid.8\":\"Température extérieure indisponible\",\"metrics.room.invalid\":\"Données actuellement exclues : raison\",\"metrics.response.pending_outliers\":\"Mesures en attente de confirmation\",\"groups.room.quiet\":\"Périodes calmes et données\",\"metrics.room.quiet_count\":\"Périodes calmes enregistrées\",\"metrics.room.history\":\"Historique enregistré\",\"metrics.room.quiet_reason\":\"Pourquoi aucune période calme\",\"metrics.room.quiet_reason.0\":\"Position du domicile inconnue : l’absence de soleil ne peut pas être vérifiée\",\"metrics.room.quiet_start\":\"Dernière période calme : début\",\"metrics.room.quiet_end\":\"Dernière période calme : fin\",\"metrics.room.quiet_regulated\":\"Régulation à la consigne basse depuis\",\"notes.room.quiet\":\"Les périodes calmes sont les plages sombres, à consigne constante et aux données valides, que le modèle de pièce utilise pour s’identifier.\",\"notes.room.quiet.details\":\"« -- » en régulation signifie que la pièce n’a jamais été régulée à sa consigne basse pendant la dernière période.\",\"notes.room.data\":\"Une raison d’exclusion indique que les données courantes ne servent pas au modèle de pièce. « -- » signifie qu’aucune raison n’est fournie : les données sont valides.\",\"metrics.room.used\":\"Utilisé par la régulation\",\"metrics.room.used.true\":\"Oui\",\"metrics.room.used.false\":\"Non (observation)\",\"graphs.command.p\":\"Terme proportionnel\",\"graphs.command.i\":\"Terme intégral\",\"notes.command.why\":\"Commande calculée et commande appliquée, avec leurs termes. Survolez un segment pour lire sa valeur.\",\"notes.command.why.details\":\"Les courbes montrent la commande calculée par SmartPI, la commande appliquée, le feed-forward et les termes proportionnel et intégral ; les bandeaux dessous indiquent le mode de l'intégrale et le régime de gouvernance tels que SmartPI les publie.\",\"graphs.holding.title\":\"Température extérieure et puissance de maintien\",\"graphs.holding.outdoor\":\"Température extérieure\",\"graphs.approach.phase\":\"Phase de régulation\",\"graphs.model.response\":\"Modèle de réponse\",\"graphs.model.horizon\":\"Horizon d'anticipation (retard de l'émetteur utilisé)\",\"graphs.learning.title\":\"Apprentissage : A et B, phase et raisons\",\"notes.learning.history\":\"Les bandeaux sous les courbes indiquent la phase d'apprentissage et l'état de la calibration. Survolez un segment pour lire sa valeur.\",\"notes.learning.history.details\":\"Les bandeaux indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie.\",\"graphs.water.title\":\"Eau chaude\",\"graphs.water.output\":\"Facteur de puissance de l'émetteur (1 = pleine puissance)\"},\"en\":{\"sections.overview.title\":\"Overview\",\"sections.overview.summary\":\"Smart PI temperature, setpoint and command.\",\"sections.learning.title\":\"Learning\",\"sections.learning.summary\":\"Measurements of system response and thermal losses.\",\"sections.model.title\":\"Model and prediction\",\"sections.model.summary\":\"A/B model, reliability and dead time.\",\"sections.command.title\":\"Command\",\"sections.command.summary\":\"Power demand, limits and command breakdown.\",\"sections.anticipation.title\":\"Target approach\",\"sections.anticipation.summary\":\"Setpoint, temperature anticipation and command history.\",\"sections.health.title\":\"Protections\",\"sections.health.summary\":\"Governance, safeguards and calibration.\",\"sections.actions.title\":\"Actions\",\"sections.actions.summary\":\"Learning and regulation maintenance actions.\",\"hero.overview.title\":\"Smart PI regulation\",\"hero.overview.bootstrap\":\"The system is collecting its first measurements. It heats or cools between the configured temperature thresholds during this learning period.\",\"hero.overview.calibration\":\"Calibration is running to realign the thermal behavior.\",\"hero.overview.degraded\":\"Regulation limits adaptation because the model is unreliable.\",\"hero.overview.diagnostic_missing.title\":\"Diagnostics unavailable\",\"hero.overview.diagnostic_missing\":\"The Smart PI diagnostics entity is unavailable.\",\"hero.learning.title\":\"Learning how the system responds\",\"hero.learning.subtitle\":\"Collected measurements.\",\"hero.model.title\":\"Thermal model and prediction\",\"hero.model.subtitle\":\"The learned A/B model and dead time describe the thermal response; the room model has its own tab.\",\"hero.health.title\":\"Active supervision\",\"hero.health.subtitle\":\"Protections may freeze learning; a calibration runs only on request.\",\"hero.actions.title\":\"Smart PI actions\",\"hero.actions.subtitle\":\"Actions are applied to the configured thermostat after confirmation.\",\"metrics.temperature\":\"Temperature\",\"metrics.error\":\"Setpoint error\",\"metrics.integral_error\":\"Integral\",\"metrics.current_cycle\":\"Current cycle\",\"metrics.next_cycle\":\"Next cycle\",\"metrics.linear_current_cycle\":\"Linear current cycle\",\"metrics.linear_next_cycle\":\"Linear next cycle\",\"metrics.command\":\"Command\",\"metrics.limited\":\"Limited\",\"metrics.applied\":\"Applied command\",\"metrics.pi\":\"PI\",\"metrics.ff\":\"Feed-forward\",\"metrics.hold\":\"Hold\",\"metrics.kp\":\"Kp\",\"metrics.ki\":\"Ki\",\"metrics.a\":\"A - Rate at full power\",\"metrics.b\":\"B - Thermal exchange coefficient\",\"metrics.tau\":\"τ - Thermal time constant (≈ 1/B)\",\"metrics.a_stability\":\"A dispersion\",\"metrics.b_stability\":\"B dispersion\",\"metrics.accepted_a\":\"Accepted A updates\",\"metrics.accepted_b\":\"Accepted B updates\",\"metrics.bootstrap_a\":\"Response measurements (A)\",\"metrics.bootstrap_b\":\"Loss measurements (B)\",\"metrics.history_a\":\"Response measurements (A)\",\"metrics.history_b\":\"Loss measurements (B)\",\"metrics.learning_enabled\":\"Thermal learning\",\"metrics.a_drift\":\"A drift\",\"metrics.b_drift\":\"B drift\",\"metrics.learn_b_converged\":\"B converged\",\"metrics.learning_last_reason\":\"Latest reason\",\"metrics.confidence\":\"Model confidence\",\"metrics.reliability\":\"Reliability\",\"metrics.tau_reliable\":\"Thermal time constant\",\"metrics.governance\":\"Governance regime\",\"metrics.thermal_decision\":\"Thermal decision\",\"metrics.thermal_reason\":\"Reason\",\"metrics.deadband_source\":\"Deadband source\",\"metrics.deadband_mode\":\"Deadband mode\",\"metrics.in_deadband\":\"In dead band\",\"metrics.deadband_integral_speed\":\"Integral speed\",\"metrics.deadband_proportional\":\"P in the deadband\",\"metrics.in_near_band\":\"Near band\",\"metrics.in_deadtime\":\"Dead time window\",\"metrics.saturation\":\"Saturation\",\"metrics.integral_mode\":\"Integral mode\",\"metrics.integral_hold\":\"Integral hold\",\"metrics.integral_hold_source\":\"Integral hold source\",\"metrics.restart_reason\":\"Restart reason\",\"metrics.calibration_state\":\"Calibration\",\"metrics.calibration_last_time\":\"Last calibration\",\"groups.overview.thermal\":\"Temperature and setpoint\",\"groups.overview.command\":\"Current command\",\"groups.overview.influence\":\"Current influence\",\"groups.command.actuator_cycle\":\"Actuator cycle\",\"groups.command.limitation_chain\":\"Limitation chain\",\"groups.command.water\":\"Hot-water heating with a heating curve\",\"groups.command.contributions\":\"Control contributions\",\"groups.learning.drift\":\"Drift and convergence\",\"groups.health.governance\":\"Governance and thermal decision\",\"groups.health.protections\":\"Thermal safeguards\",\"groups.health.integral\":\"Integral\",\"groups.health.restart\":\"Restart\",\"groups.health.calibration\":\"Calibration\",\"groups.actions.learning\":\"Thermal learning\",\"groups.actions.maintenance\":\"Maintenance\",\"status.learning.enabled\":\"Enabled\",\"status.learning.paused\":\"Paused\",\"status.drift.NORMAL\":\"Normal\",\"status.drift.DRIFT_SUSPECTED\":\"Drift suspected\",\"status.drift.RECENTERING\":\"Recentering in progress\",\"status.confidence.ab_ok\":\"Reliable model\",\"status.confidence.ab_bootstrap\":\"Initial model learning\",\"status.confidence.ab_degraded\":\"Partial model\",\"status.confidence.ab_bad\":\"Insufficient model\",\"status.confidence.unknown\":\"Unknown confidence\",\"status.confidence.ab_ok.description\":\"A and B samples are coherent enough to use the model normally.\",\"status.confidence.ab_bootstrap.description\":\"System measurements are still being collected or validated.\",\"status.confidence.ab_degraded.description\":\"Part of the model is usable, but regulation remains cautious.\",\"status.confidence.ab_bad.description\":\"The model is not reliable enough; Smart PI limits or avoids its influence.\",\"status.confidence.unknown.description\":\"The confidence state has not been published by diagnostics yet.\",\"status.boolean.true\":\"Yes\",\"status.boolean.false\":\"No\",\"status.reliability.true\":\"Reliable\",\"status.reliability.false\":\"Not reliable\",\"status.coherence.collecting\":\"Collecting\",\"status.coherence.coherent\":\"Coherent\",\"status.coherence.watch\":\"Watch\",\"status.coherence.acceptable\":\"Acceptable\",\"status.coherence.dispersed\":\"Dispersed\",\"status.coherence.unstable\":\"Unstable\",\"status.coherence.very_unstable\":\"Very unstable\",\"status.regime.warmup\":\"Warmup\",\"status.regime.excited_stable\":\"Excited stable\",\"status.regime.near_band\":\"Near band\",\"status.regime.dead_band\":\"Dead band\",\"status.regime.hold\":\"Hold\",\"status.regime.perturbed\":\"Perturbed\",\"status.regime.degraded\":\"Degraded\",\"status.regime.saturated\":\"Saturated\",\"status.boolean.active\":\"Active\",\"status.deadband.power_source.none\":\"No holding source\",\"status.deadband.power_source.ff_plus_pi\":\"Feed-forward and PI\",\"status.deadband.p_mode.init\":\"Initializing\",\"status.deadband.p_mode.deadband_frozen\":\"P frozen in deadband\",\"status.deadband.p_mode.off\":\"P outside deadband\",\"status.deadband.p_mode.deadzone_edge\":\"P at near-band edge\",\"status.deadband.p_mode.deadband_reduced\":\"Reduced P in the deadband\",\"status.deadband.p_mode.deadzone_reduced\":\"Reduced P in the near band\",\"status.saturation.NO_SAT\":\"No saturation\",\"status.saturation.SAT_HI\":\"Upper limit\",\"status.saturation.SAT_LO\":\"Lower limit\",\"fallback.unknown_code\":\"Unknown code\",\"notes.learning\":\"A describes how heating or cooling changes the temperature; B describes heat exchange with the outdoors.\",\"notes.learning.details\":\"Measurements wait for a settled response and enough temperature variation. A can be adjusted when B is refined, without a new response measurement.\",\"actions.reset_learning\":\"Reset learning\",\"actions.reset_learning.confirm\":\"Smart PI will clear learned measurements and start initial system learning again.\",\"actions.pause_learning\":\"Pause learning\",\"actions.pause_learning.confirm\":\"Smart PI will continue regulating with the current model, but stop collecting thermal and dead-time observations.\",\"actions.resume_learning\":\"Resume learning\",\"actions.resume_learning.confirm\":\"Smart PI will resume collecting thermal and dead-time observations.\",\"actions.force_calibration\":\"Force calibration\",\"actions.force_calibration.confirm\":\"Smart PI will start calibration if the current state allows it.\",\"actions.reset_integral\":\"Reset integral\",\"actions.reset_integral.confirm\":\"Smart PI will set the integral term to zero without clearing the learned model.\",\"graphs.command.title\":\"Why the command moves\",\"graphs.command.applied\":\"Applied command\",\"graphs.command.command\":\"Calculated command\",\"graphs.command.ff\":\"Total feed-forward\",\"graphs.overview.title\":\"Temperature, setpoint and power (6h)\",\"graphs.overview.temperature\":\"Measured temperature\",\"graphs.overview.applied\":\"Applied command\",\"graphs.model.title\":\"1R1C Parameters A and B (24h)\",\"graphs.model.a\":\"A - Rate at full power\",\"graphs.model.b\":\"B - Thermal exchange coefficient\",\"metrics.user_setpoint\":\"User setpoint\",\"groups.approach.setpoint\":\"Setpoint and temperature\",\"groups.approach.anticipation\":\"Anticipation\",\"metrics.anticipation.correction\":\"Anticipation correction\",\"metrics.anticipation.temperature\":\"Anticipated temperature\",\"metrics.anticipation.horizon\":\"Anticipation horizon\",\"metrics.anticipation.source\":\"Horizon source\",\"status.anticipation.source.none\":\"None\",\"notes.approach.anticipation\":\"In the stable phase, the measured temperature is corrected by the distance the room is about to travel between a command and its effect (at most 1 °C).\",\"notes.approach.anticipation.details\":\"The correction is zero outside the stable phase, without a horizon or without a temperature slope. The horizon is the emitter lag of the response model (the dead time plus the rest of the emitter lag) when it is published; without a model, it comes from the measurement pulses of the direct start when they gave an emitter lag, else from the dead time after a start.\",\"graphs.approach.temperature\":\"Measured temperature, anticipated temperature and setpoint\",\"graphs.approach.command\":\"Calculated and applied command\",\"notes.approach.history\":\"The first graph compares the measured temperature, the anticipated temperature and the setpoint; the second shows the calculated and applied commands.\",\"notes.approach.history.details\":\"The first graph compares the measured temperature, the anticipated temperature (measurement plus correction, the one the regulator reads) and the setpoint, with the control phase as a ribbon below. When the anticipated curve reaches the setpoint before the measured one, the command drops ahead of time. The second graph shows the calculated and applied commands over the same period.\",\"metrics.ti\":\"Effective integral time (Ti)\",\"groups.command.gains\":\"PI gains\",\"metrics.learning_stage\":\"Learning stage\",\"status.learning.stage.bootstrap\":\"Initial learning\",\"status.learning.stage.learning\":\"Model refinement\",\"status.learning.stage.monitoring\":\"Model monitoring\",\"status.learning.stage.degraded\":\"Degraded model\",\"notes.learning.bootstrap\":\"The bars count collected measurements, not overall learning progress.\",\"notes.learning.bootstrap.details\":\"Reaching a target does not guarantee validation: response measurements may still wait for the response model, then be reassessed. Learning can therefore continue or require additional measurements.\",\"groups.model.deadtime_detection\":\"Dead time detection\",\"metrics.deadtime_state\":\"Detector state\",\"status.deadtime.off\":\"Idle\",\"status.deadtime.waiting_heat\":\"Waiting for a temperature rise\",\"status.deadtime.waiting_cool\":\"Waiting for a temperature drop\",\"status.deadtime.heating\":\"Tracking the rising response\",\"status.deadtime.cooling\":\"Tracking the falling response\",\"metrics.deadtime_waiting_elapsed\":\"Current wait\",\"notes.model.deadtime\":\"Outcomes describe the last wait for the response to a start. An interruption means power changed before detection, not a model failure.\",\"notes.model.parameters\":\"A: temperature change at full power, negative when cooling. The larger τ, the more slowly the room drifts towards the outdoor temperature.\",\"status.deadtime.outcome.detected\":\"Detected\",\"status.deadtime.outcome.timeout\":\"Timed out\",\"status.deadtime.outcome.aborted\":\"Interrupted\",\"metrics.deadtime_outcome_heat\":\"Last rise wait\",\"metrics.deadtime_outcome_cool\":\"Last drop wait\",\"status.integral.unwind_high\":\"Integral unwind at the upper limit\",\"status.integral.unwind_low\":\"Integral unwind at the lower limit\",\"status.learning.transient_a\":\"Settling before an A measurement\",\"status.learning.transient_b\":\"Settling before a B measurement\",\"status.learning.water_too_cold\":\"Water too cold: measure skipped\",\"status.learning.water_output_limited\":\"Emitter output limited: measure skipped\",\"notes.command.integral\":\"The integral corrects persistent errors over a few hours.\",\"notes.command.integral.details\":\"Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.\",\"graphs.command.integral\":\"Integral history\",\"graphs.command.gains\":\"PI gains history\",\"notes.command.history\":\"The integral accumulates temperature error in °C·min, rather than a power percentage.\",\"notes.command.history.details\":\"Kp and Ki translate the errors and this accumulated value into the command; their curves use separate scales.\",\"notes.learning.paused\":\"Learning is paused: A/B and the response model take no measurements. Regulation uses the current model; measurements resume when learning is enabled again.\",\"status.integral.guard_cut\":\"Thermal protection cut\",\"status.integral.guard_cut.description\":\"Heating is off to prevent overheating. It resumes after the temperature falls enough; excess integral decreases during the cut while retaining the useful correction.\",\"metrics.holding.source.0\":\"Learned A/B model\",\"metrics.holding.source\":\"Holding power source\",\"notes.holding\":\"Holding power comes from the learned A/B model. The room model is observation only: it does not take part in the regulation.\",\"metrics.water.mode\":\"Mode\",\"status.water.mode.with_sensor\":\"With water sensor\",\"status.water.mode.without_sensor\":\"Without water sensor\",\"metrics.water.emitter\":\"Emitter\",\"status.water.emitter.radiator\":\"Radiator\",\"status.water.emitter.floor\":\"Floor heating\",\"metrics.water.temperature\":\"Water temperature\",\"metrics.water.heat_output_factor\":\"Emitter output\",\"metrics.water.too_cold\":\"Water too cold\",\"status.water.too_cold.true\":\"Yes: heating rate not learned\",\"notes.command.water\":\"The command is adjusted to the emitter output: the colder the water, the higher the command.\",\"notes.command.water.details\":\"The command is divided by the emitter output: the colder the water, the less heat the emitter delivers, and the higher the command. Without a water sensor the command is not divided and the outdoor feed-forward is off: the integral carries the holding power. While the water is too cold, the learning of the heating rate is suspended.\",\"graphs.holding.source\":\"Holding source\",\"notes.holding.timeline\":\"The ribbon below the curves shows the holding source: the learned A/B model.\",\"notes.room.experimental\":\"Experimental: the room model is for observation only. Its values are for study and do not drive the heating.\",\"notes.room.intro\":\"This model represents the air, walls and emitter; it is observation only and does not take part in the regulation.\",\"notes.room.intro.details\":\"It is identified daily from recorded nights. It does not supply holding power. Published values remain displayed if a new identification is refused.\",\"metrics.room.status.0\":\"Learning\",\"metrics.room.status.1\":\"Model with walls identified\",\"metrics.room.status.2\":\"Simple model without walls\",\"metrics.room.status.3\":\"Not identified: emitter lag not known yet\",\"metrics.room.status.4\":\"Not identified: too few valid measurements in the quiet periods\",\"metrics.room.status.5\":\"Not identified: heat gains or losses detected during the quiet periods\",\"metrics.room.status.6\":\"Not identified: too little heating during the quiet periods\",\"metrics.room.status.7\":\"Not identified: indoor-outdoor temperature difference too small\",\"metrics.room.status.8\":\"Not identified: the model could not be fitted\",\"metrics.room.status.9\":\"Not identified: values out of the plausible range\",\"metrics.room.status.10\":\"Not identified: the model does not follow the measured temperature closely enough\",\"metrics.room.status.11\":\"Not identified: two successive series of quiet periods disagree\",\"metrics.room.status.12\":\"Not identified: the model does not predict the following quiet periods well enough\",\"metrics.room.status.13\":\"Not identified: the quiet periods do not determine the model precisely enough yet\",\"metrics.room.status.14\":\"Not identified: computation failed\",\"metrics.room.status.15\":\"Not identified: the emitter lag does not match the measured temperature\",\"metrics.room.status.16\":\"Not identified: the heating response differs too much from the one measured by the regulation\",\"metrics.room.status.17\":\"Not identified: the model's heat loss disagrees with the measured heat balance\",\"metrics.room.status.18\":\"Not identified: valve heaters are not supported yet\",\"metrics.room.status.19\":\"Not identified: numerical libraries unavailable\",\"metrics.room.status\":\"Model status\",\"metrics.room.tracking.0\":\"Reliable tracking\",\"metrics.room.tracking.1\":\"Waiting for an identified model\",\"metrics.room.tracking.2\":\"Waiting for measurements\",\"metrics.room.tracking.3\":\"Paused: SmartPI not heating or not in control\",\"metrics.room.tracking.4\":\"Settling after a restart\",\"metrics.room.tracking.5\":\"Recovering after an open window\",\"metrics.room.tracking.6\":\"Measurements drift away from the model\",\"metrics.room.tracking.7\":\"Measurements inconsistent with the model\",\"metrics.room.tracking.8\":\"Temperature estimate uncertain\",\"metrics.room.tracking.9\":\"Large unexplained heat gains or losses\",\"metrics.room.tracking.10\":\"Wall state implausible\",\"metrics.room.tracking\":\"Room tracking\",\"metrics.room.walls.0\":\"Walls identified\",\"metrics.room.walls.1\":\"Not identified: temperature sensor too coarse\",\"metrics.room.walls.2\":\"Not identified: no thermal mass detected\",\"metrics.room.walls.3\":\"Not identified: not confirmed yet\",\"metrics.room.walls.4\":\"Not identified: no better than the simple model\",\"metrics.room.walls\":\"Wall identification\",\"metrics.room.refusal\":\"Latest publication refusal\",\"metrics.room.refusal.0\":\"The recorded data do not cover the quiet periods yet\",\"metrics.room.refusal.1\":\"Emitter lag not known yet\",\"metrics.room.refusal.2\":\"Too few valid measurements in the quiet periods\",\"metrics.room.refusal.3\":\"Heat gains or losses detected during the quiet periods\",\"metrics.room.refusal.4\":\"Too little heating during the quiet periods\",\"metrics.room.refusal.5\":\"Indoor-outdoor temperature difference too small\",\"metrics.room.refusal.6\":\"The model could not be fitted\",\"metrics.room.refusal.7\":\"Values out of the plausible range\",\"metrics.room.refusal.8\":\"The model does not follow the measured temperature closely enough\",\"metrics.room.refusal.9\":\"Waiting for a second series of quiet periods to confirm\",\"metrics.room.refusal.10\":\"Two successive series of quiet periods disagree\",\"metrics.room.refusal.11\":\"The model does not predict the following quiet periods well enough\",\"metrics.room.refusal.12\":\"The quiet periods do not determine the model precisely enough yet\",\"metrics.room.refusal.13\":\"Computation failed\",\"metrics.room.refusal.14\":\"The emitter lag does not match the measured temperature\",\"metrics.room.refusal.15\":\"The heating response differs too much from the one measured by the regulation\",\"metrics.room.refusal.16\":\"The model's heat loss disagrees with the measured heat balance\",\"metrics.room.refusal.17\":\"Waiting for a qualified heat balance to check the model's heat loss\",\"metrics.room.refusal.18\":\"Valve heaters are not supported yet\",\"metrics.room.refusal.19\":\"Numerical libraries unavailable\",\"notes.room.waiting\":\"A first identification needs about 6 days of recorded nights with some heating.\",\"notes.room.waiting.details\":\"A sensor in 0.1 °C steps cannot identify the walls: steps of 0.015 °C or less are needed; a simple model can still be published. Valve heaters are not supported.\",\"notes.room.sensor\":\"Walls require a sensor with steps of 0.015 °C or less. With a 0.1 °C sensor, only the simple model can be identified. A valve cannot yet identify the room or its walls.\",\"metrics.room.day\":\"Values in use since\",\"metrics.room.attempt\":\"Latest identification\",\"metrics.room.resolution\":\"Observed sensor step\",\"groups.room.dates\":\"Publication and measurements\",\"metrics.room.a\":\"Room: response a\",\"metrics.room.learned_a\":\"Learned: response a\",\"metrics.room.b\":\"Room: static loss b_eq\",\"metrics.room.learned_b\":\"Learned: loss b\",\"metrics.room.ratio\":\"Room: b_eq / a\",\"metrics.room.learned_ratio\":\"Learned: b / a\",\"groups.room.parameters\":\"Model comparison\",\"notes.room.ratio\":\"The b/a ratio is the static holding power per degree of indoor-outdoor difference, in % of full power per °C.\",\"notes.room.ratio.details\":\"A higher ratio means more holding power is needed. b_eq = b_air − b_wall: b_air includes losses to the outside and the walls; b_wall is the steady share passing through the walls.\",\"metrics.room.b_air\":\"Total air loss b_air\",\"metrics.room.b_wall\":\"Steady wall share b_wall\",\"groups.room.wall_parameters\":\"Air and wall exchanges\",\"metrics.room.forecast.1h\":\"In 1 h\",\"metrics.room.forecast.2h\":\"In 2 h\",\"metrics.room.forecast.6h\":\"In 6 h\",\"metrics.room.forecast.12h\":\"In 12 h\",\"groups.room.forecasts\":\"Temperature forecasts\",\"notes.room.forecasts\":\"These temperatures are forecast assuming the current heating power stays constant. They remain unavailable while tracking produces no forecast.\",\"notes.room.accuracy\":\"Does the model predict better than “nothing changes”? A model error below the unchanged-temperature error means a better forecast.\",\"notes.room.accuracy.details\":\"Compare the errors below. These are root mean square errors over 7 days, with the number of forecasts checked. Past forecasts are replayed with the power actually applied and the measured outdoor temperature. Without checks, no conclusion can be drawn.\",\"metrics.room.error\":\"Model error\",\"metrics.room.unchanged\":\"Unchanged-temperature error\",\"metrics.room.checks\":\"Forecasts checked\",\"groups.room.accuracy.1h\":\"Accuracy at 1 h\",\"groups.room.accuracy.2h\":\"Accuracy at 2 h\",\"groups.room.accuracy.6h\":\"Accuracy at 6 h\",\"groups.room.accuracy.12h\":\"Accuracy at 12 h\",\"metrics.room.wall_power\":\"Wall extra power\",\"notes.room.wall_power\":\"In % of full power: positive when walls absorb heat, negative when they give heat back.\",\"notes.room.wall_power.details\":\"The value is counted beyond the steady share of the walls. Unavailable without identified walls, a precise sensor or reliable tracking.\",\"graphs.room.a\":\"Room response a\",\"graphs.room.b\":\"Room static loss b_eq\",\"graphs.room.parameters\":\"Learned and room models\",\"graphs.room.error_1h\":\"1 h error\",\"graphs.room.error_12h\":\"12 h error\",\"graphs.room.errors\":\"Forecast accuracy over time\",\"notes.room.history\":\"The parameter curves compare a on one scale and b / b_eq on the other; the error curves show accuracy at 1 h and 12 h.\",\"notes.room.history.details\":\"The parameters are drawn in their physical units. Forecast temperatures, the unchanged-temperature reference and check counts are current values only.\",\"sections.room_model.title\":\"Room model\",\"groups.model.deadband\":\"Dead band\",\"hero.overview.pulses\":\"The system is collecting its first measurements with measurement pulses: rest, full power, then a stop while the temperature peak is read.\",\"status.learning.stage.measurement_pulses\":\"Measurement pulses\",\"status.anticipation.source.measurement_pulses\":\"Measurement pulses\",\"status.integral_hold.heating_unavailable_resume\":\"Resume after heating unavailable\",\"status.integral_hold.calibration_recovery\":\"Recovery after a calibration pulse\",\"status.integral_hold.heating_unavailable\":\"Heating unavailable\",\"status.integral.hold_heating_unavailable_resume\":\"Integral held: resume after heating unavailable\",\"metrics.control_mode\":\"Regulation mode\",\"status.control_mode.smartpi\":\"PI regulation\",\"status.control_mode.hysteresis\":\"Hysteresis (initial learning)\",\"status.control_mode.heating_cut\":\"Heating cut above the setpoint\",\"status.calibration.state.idle\":\"No calibration in progress\",\"status.calibration.state.waiting\":\"Waiting between pulses\",\"status.calibration.state.rest\":\"Pulse: rest\",\"status.calibration.state.full_power\":\"Pulse: full power\",\"status.calibration.state.stop\":\"Pulse: stop, waiting for the peak\",\"metrics.calibration_result\":\"Result\",\"status.calibration.result.in_progress\":\"In progress\",\"status.calibration.result.agree\":\"Two readings agree\",\"status.calibration.result.pulses_done\":\"Three pulses without agreement\",\"status.calibration.result.time_limit\":\"Time limit reached (48 h)\",\"status.calibration.result.cancelled\":\"Cancelled\",\"metrics.calibration_last_request\":\"Last request\",\"status.calibration.request.started\":\"Started\",\"status.calibration.request.started_pulse\":\"Started: measurement pulse\",\"status.calibration.request.learning_stage\":\"Refused: first model being learned\",\"status.calibration.request.paused\":\"Refused: learning paused\",\"status.calibration.request.off\":\"Refused: thermostat off\",\"status.calibration.request.in_progress\":\"Ignored: a calibration is in progress\",\"metrics.calibration_pulses\":\"Pulses done\",\"metrics.calibration_reading_a\":\"Heating rate read\",\"metrics.calibration_in_force_a\":\"Heating rate in use\",\"metrics.calibration_reading_b\":\"Loss coefficient read\",\"metrics.calibration_in_force_b\":\"Loss coefficient in use\",\"metrics.calibration_reading_lag\":\"Emitter lag read\",\"metrics.calibration_in_force_lag\":\"Anticipation horizon in use\",\"metrics.calibration_corrected\":\"Corrected by the calibration\",\"status.calibration.corrected.none\":\"Nothing corrected\",\"status.calibration.corrected.heating_rate\":\"Heating rate\",\"metrics.calibration_heating_rate_decision\":\"Heating rate decision\",\"status.calibration.decision.close\":\"Kept: close to the reading\",\"status.calibration.decision.stands\":\"Corrected: no learned value yet\",\"status.calibration.decision.moving\":\"Moving: confirmed by the learning\",\"status.calibration.decision.not_confirmed\":\"Kept: not confirmed by the learning\",\"metrics.calibration_origin\":\"Origin\",\"status.calibration.origin.automatic\":\"Automatic\",\"status.calibration.origin.requested\":\"Requested\",\"metrics.calibration_automatic_status\":\"Automatic calibration\",\"status.calibration.automatic.not_needed\":\"Not needed\",\"status.calibration.automatic.waiting_days\":\"Waiting: 3 days after the update\",\"status.calibration.automatic.waiting_night\":\"Waiting for a quiet night\",\"status.calibration.automatic.waiting_night_unmeasured\":\"Waiting for a quiet night (first model not measured)\",\"status.calibration.automatic.in_progress\":\"In progress\",\"status.calibration.automatic.attempts_used\":\"Attempts used\",\"status.calibration.automatic.home_unknown\":\"Home position unknown\",\"metrics.calibration_interruption\":\"First interruption\",\"metrics.calibration_interruption_time\":\"Interruption time\",\"status.calibration.interruption.setpoint\":\"Setpoint changed\",\"status.calibration.interruption.stopped\":\"Thermostat stopped\",\"status.calibration.interruption.mode\":\"Mode changed\",\"status.calibration.interruption.paused\":\"Learning paused\",\"notes.health.calibration\":\"An automatic calibration is started after an update; its pulses read the heating rate, the loss coefficient and the emitter lag.\",\"notes.health.calibration.details\":\"A notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected. The emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %. The anticipation horizon in use is the one of the response model.\",\"metrics.learning_block_reason\":\"Learning blocked by\",\"status.learning.block.heating_unavailable\":\"Heating unavailable\",\"status.learning.block.disturbance\":\"Disturbance\",\"status.learning.block.paused\":\"Pause (service)\",\"status.learning.block.water_missing\":\"Water temperature missing\",\"groups.model.response\":\"Response model\",\"metrics.response.dead_time\":\"Dead time\",\"metrics.response.time_constant\":\"Rest of the emitter lag (after the dead time)\",\"metrics.response.effective_dead_time\":\"Effective dead time\",\"metrics.response.prediction_error\":\"Prediction error (median)\",\"metrics.response.source\":\"Source of the latest event\",\"status.response.source.calibration\":\"Calibration\",\"status.response.source.regulation\":\"Regulation\",\"status.response.source.previous_version\":\"Values of the previous version\",\"metrics.response.confidence\":\"Response confidence\",\"status.response.confidence.measured\":\"Measured\",\"status.response.confidence.provisional\":\"Provisional\",\"status.response.confidence.dead_time_assumed\":\"Dead time assumed\",\"notes.model.response\":\"The response model describes how the room answers the power: a dead time, then the rest of the emitter lag.\",\"notes.model.response.details\":\"The dead time is the start of the response. The rest of the emitter lag after the dead time covers the emitter, the air and the nearby mass together. The emitter lag, the mean arrival time of the heat, is the dead time plus that rest. The effective dead time is the dead time plus half of the rest of the emitter lag. The prediction error tells how well the model predicts new events. This model is read by the learning of A and B, the anticipation (its horizon), the integral holds, the near band and the limits of the calibration pulses.\",\"status.anticipation.source.response_model\":\"Response model\",\"metrics.near_band_source\":\"Near band source\",\"status.near_band_source.model\":\"Computed from the model\",\"status.near_band_source.no_response_model\":\"No response model\",\"status.near_band_source.no_outdoor\":\"No outdoor temperature\",\"status.near_band_source.model_unusable\":\"Heating model not reliable yet\",\"status.near_band_source.slope_low\":\"Heating slope too low\",\"status.near_band_source.reset\":\"Reset\",\"metrics.gain_delay\":\"Dead time of the gains\",\"metrics.gain_delay_source\":\"Source of the dead time of the gains\",\"status.gain_delay_source.dead_time\":\"Dead time after a start\",\"metrics.gain_closed_loop_time\":\"Closed-loop time (λ)\",\"metrics.deadtime_start\":\"Dead time after a start\",\"metrics.deadtime_start_reliable\":\"Dead time\",\"status.anticipation.source.dead_time\":\"Dead time after a start\",\"metrics.room.invalid.0\":\"Window open\",\"metrics.room.invalid.1\":\"Power shedding\",\"metrics.room.invalid.2\":\"Safety mode\",\"metrics.room.invalid.3\":\"Hvac not heating\",\"metrics.room.invalid.4\":\"Command unknown\",\"metrics.room.invalid.5\":\"Command overridden\",\"metrics.room.invalid.6\":\"Temperature jump\",\"metrics.room.invalid.7\":\"Indoor temperature unavailable\",\"metrics.room.invalid.8\":\"Outdoor temperature unavailable\",\"metrics.room.invalid\":\"Currently excluded data: reason\",\"metrics.response.pending_outliers\":\"Events awaiting confirmation\",\"groups.room.quiet\":\"Quiet periods and data\",\"metrics.room.quiet_count\":\"Quiet periods recorded\",\"metrics.room.history\":\"Recorded history\",\"metrics.room.quiet_reason\":\"Why no quiet period\",\"metrics.room.quiet_reason.0\":\"Home position unknown: the absence of sun cannot be checked\",\"metrics.room.quiet_start\":\"Last quiet period: start\",\"metrics.room.quiet_end\":\"Last quiet period: end\",\"metrics.room.quiet_regulated\":\"Regulated at the low setpoint from\",\"notes.room.quiet\":\"Quiet periods are the dark spans, at a constant setpoint and with valid data, that the room model identifies itself from.\",\"notes.room.quiet.details\":\"\\\"--\\\" for the regulated start means the room never regulated at its low setpoint during the last period.\",\"notes.room.data\":\"An exclusion reason means the data currently recorded are not used by the room model. \\\"--\\\" means no reason is given: the data are valid.\",\"metrics.room.used\":\"Used by the regulation\",\"metrics.room.used.true\":\"Yes\",\"metrics.room.used.false\":\"No (observation only)\",\"graphs.command.p\":\"Proportional term\",\"graphs.command.i\":\"Integral term\",\"notes.command.why\":\"The calculated command and the applied command, with their terms. Hover a segment to read its value.\",\"notes.command.why.details\":\"The curves show the command SmartPI calculated, the one it applied, the feed-forward and the proportional and integral terms; the ribbons below show the integral mode and the governance regime as SmartPI publishes them.\",\"graphs.holding.title\":\"Outdoor temperature and holding power\",\"graphs.holding.outdoor\":\"Outdoor temperature\",\"graphs.approach.phase\":\"Control phase\",\"graphs.model.response\":\"Response model\",\"graphs.model.horizon\":\"Anticipation horizon (emitter lag in use)\",\"graphs.learning.title\":\"Learning: A and B, stage and reasons\",\"notes.learning.history\":\"The ribbons below the curves show the learning stage and the calibration state. Hover a segment to read its value.\",\"notes.learning.history.details\":\"The ribbons show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them.\",\"graphs.water.title\":\"Hot water\",\"graphs.water.output\":\"Emitter output factor (1 = full output)\"}}"),
 		sections: [
 			{
 				id: "overview",
@@ -15151,7 +15188,7 @@ var vl = {
 							]
 						}, {
 							type: "layout_grid",
-							min_width: 160,
+							min_width: 130,
 							stretch_items: !1,
 							items: [{
 								type: "status",
@@ -15273,7 +15310,7 @@ var vl = {
 					{
 						type: "layout_grid",
 						title_key: "groups.command.water",
-						min_width: 210,
+						min_width: 150,
 						items: [
 							{
 								type: "status",
@@ -15374,6 +15411,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.command.water",
+						details_key: "notes.command.water.details",
 						tone: "info",
 						icon: "mdi:information-outline",
 						visible_if: { and: [{ var: "diagnostic/live/water/mode" }, { "!=": [{ var: "diagnostic/live/water/mode" }, "off"] }] }
@@ -15478,6 +15516,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.command.integral",
+						details_key: "notes.command.integral.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -15547,6 +15586,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.command.why",
+						details_key: "notes.command.why.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -15597,6 +15637,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.command.history",
+						details_key: "notes.command.history.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -15685,7 +15726,7 @@ var vl = {
 						items: [
 							{
 								type: "metric_grid",
-								columns: 2,
+								columns: 3,
 								metrics: [
 									{
 										label_key: "metrics.anticipation.correction",
@@ -15748,6 +15789,7 @@ var vl = {
 							{
 								type: "section_note",
 								text_key: "notes.approach.anticipation",
+								details_key: "notes.approach.anticipation.details",
 								tone: "info",
 								icon: "mdi:information-outline"
 							}
@@ -15827,7 +15869,8 @@ var vl = {
 						type: "section_note",
 						tone: "muted",
 						icon: "mdi:information-outline",
-						text_key: "notes.approach.history"
+						text_key: "notes.approach.history",
+						details_key: "notes.approach.history.details"
 					}
 				]
 			},
@@ -15890,54 +15933,57 @@ var vl = {
 					},
 					{
 						type: "metric_grid",
-						columns: 1,
-						metrics: [{
-							label_key: "metrics.tau",
-							source: "diagnostic",
-							path: "live/model/tau_min",
-							unit: "min",
-							digits: 1
-						}]
-					},
-					{
-						type: "layout_grid",
-						min_width: 240,
-						stretch_items: !1,
-						items: [{
-							type: "metric_grid",
-							columns: 2,
-							metrics: [{
+						columns: 4,
+						min_width: 140,
+						metrics: [
+							{
 								label_key: "metrics.a",
 								source: "diagnostic",
 								path: "live/model/a",
-								unit: "°C/min",
-								digits: 4
-							}, {
+								unit: "°C/h",
+								value_multiplier: 60,
+								significant_digits: 4
+							},
+							{
 								label_key: "metrics.b",
 								source: "diagnostic",
 								path: "live/model/b",
-								unit: "min⁻¹",
-								digits: 4
-							}]
-						}, {
-							type: "metric_grid",
-							columns: 1,
-							metrics: [{
+								unit: "h⁻¹",
+								value_multiplier: 60,
+								significant_digits: 4
+							},
+							{
+								label_key: "metrics.tau",
+								source: "diagnostic",
+								path: "live/model/tau_min",
+								unit: "h",
+								value_multiplier: .016666666666666666,
+								digits: 1,
+								visible_if: { "==": [{ var: "diagnostic/live/model/tau_reliable" }, !0] }
+							},
+							{
 								label_key: "metrics.deadtime_start",
 								source: "diagnostic",
 								path: "live/model/deadtime_heat_s",
-								unit: "s",
-								digits: 0,
+								format: "duration_s",
+								digits: 1,
 								visible_if: { "!=": [{ var: "climate/state" }, "cool"] }
-							}, {
+							},
+							{
 								label_key: "metrics.deadtime_start",
 								source: "diagnostic",
 								path: "live/model/deadtime_cool_s",
-								unit: "s",
-								digits: 0,
+								format: "duration_s",
+								digits: 1,
 								visible_if: { "==": [{ var: "climate/state" }, "cool"] }
-							}]
-						}]
+							}
+						]
+					},
+					{
+						type: "section_note",
+						text_key: "notes.model.parameters",
+						tone: "info",
+						icon: "mdi:information-outline"
 					},
 					{
 						type: "layout_grid",
@@ -16062,7 +16108,8 @@ var vl = {
 								type: "section_note",
 								tone: "info",
 								icon: "mdi:information-outline",
-								text_key: "notes.model.response"
+								text_key: "notes.model.response",
+								details_key: "notes.model.response.details"
 							},
 							{
 								type: "history",
@@ -16200,7 +16247,7 @@ var vl = {
 					{
 						type: "layout_grid",
 						title_key: "metrics.reliability",
-						min_width: 160,
+						min_width: 130,
 						stretch_items: !1,
 						items: [
 							{
@@ -16484,12 +16531,14 @@ var vl = {
 								fallback_show_value: !0
 							},
 							{
-								type: "value",
-								label_key: "metrics.deadband_integral_speed",
-								source: "diagnostic",
-								path: "live/analysis/control/deadband_integral_percent",
-								unit: "%",
-								digits: 0
+								type: "metric_grid",
+								metrics: [{
+									label_key: "metrics.deadband_integral_speed",
+									source: "diagnostic",
+									path: "live/analysis/control/deadband_integral_percent",
+									unit: "%",
+									digits: 0
+								}]
 							},
 							{
 								type: "status",
@@ -16526,13 +16575,15 @@ var vl = {
 							entity: "$diagnostic_entity",
 							attribute: "history/model/a",
 							label_key: "graphs.model.a",
-							unit: "°C/min",
+							unit: "°C/h",
+							value_multiplier: 60,
 							scale_group: "coefficients"
 						}, {
 							entity: "$diagnostic_entity",
 							attribute: "history/model/b",
 							label_key: "graphs.model.b",
-							unit: "min⁻¹",
+							unit: "h⁻¹",
+							value_multiplier: 60,
 							scale_group: "coefficients"
 						}],
 						options: {
@@ -16561,6 +16612,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.intro",
+						details_key: "notes.room.intro.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -16933,6 +16985,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.waiting",
+						details_key: "notes.room.waiting.details",
 						tone: "info",
 						icon: "mdi:information-outline",
 						visible_if: { and: [{ "!=": [{ var: "diagnostic/live/room_model/status" }, "identified"] }, { "!=": [{ var: "diagnostic/live/room_model/status" }, "simple model"] }] }
@@ -17032,6 +17085,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.quiet",
+						details_key: "notes.room.quiet.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -17109,29 +17163,33 @@ var vl = {
 								source: "diagnostic",
 								path: "live/room_model/a",
 								label_key: "metrics.room.a",
-								digits: 5,
-								unit: "°C/min"
+								value_multiplier: 60,
+								significant_digits: 4,
+								unit: "°C/h"
 							},
 							{
 								source: "diagnostic",
 								path: "live/model/a",
 								label_key: "metrics.room.learned_a",
-								digits: 5,
-								unit: "°C/min"
+								value_multiplier: 60,
+								significant_digits: 4,
+								unit: "°C/h"
 							},
 							{
 								source: "diagnostic",
 								path: "live/room_model/b_eq",
 								label_key: "metrics.room.b",
-								digits: 5,
-								unit: "min⁻¹"
+								value_multiplier: 60,
+								significant_digits: 4,
+								unit: "h⁻¹"
 							},
 							{
 								source: "diagnostic",
 								path: "live/model/b",
 								label_key: "metrics.room.learned_b",
-								digits: 5,
-								unit: "min⁻¹"
+								value_multiplier: 60,
+								significant_digits: 4,
+								unit: "h⁻¹"
 							},
 							{
 								source: "diagnostic",
@@ -17162,6 +17220,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.ratio",
+						details_key: "notes.room.ratio.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -17173,20 +17232,22 @@ var vl = {
 							source: "diagnostic",
 							path: "live/room_model/b_air",
 							label_key: "metrics.room.b_air",
-							digits: 5,
-							unit: "min⁻¹"
+							value_multiplier: 60,
+							significant_digits: 4,
+							unit: "h⁻¹"
 						}, {
 							source: "diagnostic",
 							path: "live/room_model/b_wall",
 							label_key: "metrics.room.b_wall",
-							digits: 5,
-							unit: "min⁻¹"
+							value_multiplier: 60,
+							significant_digits: 4,
+							unit: "h⁻¹"
 						}]
 					},
 					{
 						type: "metric_grid",
 						title_key: "groups.room.forecasts",
-						columns: 2,
+						columns: 4,
 						metrics: [
 							{
 								source: "diagnostic",
@@ -17227,6 +17288,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.accuracy",
+						details_key: "notes.room.accuracy.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -17356,6 +17418,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.wall_power",
+						details_key: "notes.room.wall_power.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
@@ -17369,28 +17432,32 @@ var vl = {
 								attribute: "history/model/a",
 								label_key: "graphs.model.a",
 								scale_group: "room_coefficients",
-								unit: "°C/min"
+								unit: "°C/h",
+								value_multiplier: 60
 							},
 							{
 								entity: "$diagnostic_entity",
 								attribute: "history/room_model/a",
 								label_key: "graphs.room.a",
 								scale_group: "room_coefficients",
-								unit: "°C/min"
+								unit: "°C/h",
+								value_multiplier: 60
 							},
 							{
 								entity: "$diagnostic_entity",
 								attribute: "history/model/b",
 								label_key: "graphs.model.b",
 								scale_group: "room_coefficients",
-								unit: "min⁻¹"
+								unit: "h⁻¹",
+								value_multiplier: 60
 							},
 							{
 								entity: "$diagnostic_entity",
 								attribute: "history/room_model/b_eq",
 								label_key: "graphs.room.b",
 								scale_group: "room_coefficients",
-								unit: "min⁻¹"
+								unit: "h⁻¹",
+								value_multiplier: 60
 							}
 						],
 						options: {
@@ -17433,6 +17500,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.room.history",
+						details_key: "notes.room.history.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					}
@@ -17452,104 +17520,110 @@ var vl = {
 						tone: "info"
 					},
 					{
-						type: "status",
-						label_key: "metrics.learning_stage",
-						source: "diagnostic",
-						path: "live/learning/stage",
-						align: "center",
-						map: {
-							bootstrap: {
-								label_key: "status.learning.stage.bootstrap",
-								tone: "info",
-								icon: "mdi:information-outline"
+						type: "layout_grid",
+						min_width: 180,
+						items: [
+							{
+								type: "status",
+								label_key: "metrics.learning_stage",
+								source: "diagnostic",
+								path: "live/learning/stage",
+								align: "center",
+								map: {
+									bootstrap: {
+										label_key: "status.learning.stage.bootstrap",
+										tone: "info",
+										icon: "mdi:information-outline"
+									},
+									learning: {
+										label_key: "status.learning.stage.learning",
+										tone: "info",
+										icon: "mdi:information-outline"
+									},
+									monitoring: {
+										label_key: "status.learning.stage.monitoring",
+										tone: "ok",
+										icon: "mdi:information-outline"
+									},
+									degraded: {
+										label_key: "status.learning.stage.degraded",
+										tone: "warning",
+										icon: "mdi:information-outline"
+									},
+									"measurement pulses": {
+										label_key: "status.learning.stage.measurement_pulses",
+										tone: "info",
+										icon: "mdi:information-outline"
+									}
+								},
+								fallback: {
+									label_key: "fallback.unknown_code",
+									tone: "muted",
+									icon: "mdi:help-circle-outline"
+								},
+								fallback_show_value: !0
 							},
-							learning: {
-								label_key: "status.learning.stage.learning",
-								tone: "info",
-								icon: "mdi:information-outline"
+							{
+								type: "status",
+								label_key: "metrics.learning_enabled",
+								source: "diagnostic",
+								path: "live/learning/enabled",
+								align: "center",
+								map: {
+									true: {
+										label_key: "status.learning.enabled",
+										tone: "ok",
+										icon: "mdi:school-outline"
+									},
+									false: {
+										label_key: "status.learning.paused",
+										tone: "warning",
+										icon: "mdi:pause-circle-outline"
+									}
+								},
+								fallback: {
+									tone: "muted",
+									icon: "mdi:help-circle-outline"
+								},
+								fallback_show_value: !0
 							},
-							monitoring: {
-								label_key: "status.learning.stage.monitoring",
-								tone: "ok",
-								icon: "mdi:information-outline"
-							},
-							degraded: {
-								label_key: "status.learning.stage.degraded",
-								tone: "warning",
-								icon: "mdi:information-outline"
-							},
-							"measurement pulses": {
-								label_key: "status.learning.stage.measurement_pulses",
-								tone: "info",
-								icon: "mdi:information-outline"
+							{
+								type: "status",
+								label_key: "metrics.learning_block_reason",
+								source: "diagnostic",
+								path: "live/learning/block_reason",
+								align: "center",
+								map: {
+									"heating unavailable": {
+										label_key: "status.learning.block.heating_unavailable",
+										tone: "warning",
+										icon: "mdi:radiator-off"
+									},
+									disturbance: {
+										label_key: "status.learning.block.disturbance",
+										tone: "warning",
+										icon: "mdi:alert-outline"
+									},
+									paused: {
+										label_key: "status.learning.block.paused",
+										tone: "warning",
+										icon: "mdi:pause-circle-outline"
+									},
+									"water temperature missing": {
+										label_key: "status.learning.block.water_missing",
+										tone: "warning",
+										icon: "mdi:thermometer-off"
+									}
+								},
+								fallback: {
+									label_key: "fallback.unknown_code",
+									tone: "muted",
+									icon: "mdi:help-circle-outline"
+								},
+								fallback_show_value: !0,
+								visible_if: { var: "diagnostic/live/learning/block_reason" }
 							}
-						},
-						fallback: {
-							label_key: "fallback.unknown_code",
-							tone: "muted",
-							icon: "mdi:help-circle-outline"
-						},
-						fallback_show_value: !0
-					},
-					{
-						type: "status",
-						label_key: "metrics.learning_enabled",
-						source: "diagnostic",
-						path: "live/learning/enabled",
-						align: "center",
-						map: {
-							true: {
-								label_key: "status.learning.enabled",
-								tone: "ok",
-								icon: "mdi:school-outline"
-							},
-							false: {
-								label_key: "status.learning.paused",
-								tone: "warning",
-								icon: "mdi:pause-circle-outline"
-							}
-						},
-						fallback: {
-							tone: "muted",
-							icon: "mdi:help-circle-outline"
-						},
-						fallback_show_value: !0
-					},
-					{
-						type: "status",
-						label_key: "metrics.learning_block_reason",
-						source: "diagnostic",
-						path: "live/learning/block_reason",
-						align: "center",
-						map: {
-							"heating unavailable": {
-								label_key: "status.learning.block.heating_unavailable",
-								tone: "warning",
-								icon: "mdi:radiator-off"
-							},
-							disturbance: {
-								label_key: "status.learning.block.disturbance",
-								tone: "warning",
-								icon: "mdi:alert-outline"
-							},
-							paused: {
-								label_key: "status.learning.block.paused",
-								tone: "warning",
-								icon: "mdi:pause-circle-outline"
-							},
-							"water temperature missing": {
-								label_key: "status.learning.block.water_missing",
-								tone: "warning",
-								icon: "mdi:thermometer-off"
-							}
-						},
-						fallback: {
-							label_key: "fallback.unknown_code",
-							tone: "muted",
-							icon: "mdi:help-circle-outline"
-						},
-						fallback_show_value: !0,
-						visible_if: { var: "diagnostic/live/learning/block_reason" }
+						]
 					},
 					{
 						type: "section_note",
@@ -17623,6 +17697,7 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.learning.bootstrap",
+						details_key: "notes.learning.bootstrap.details",
 						tone: "info",
 						icon: "mdi:information-outline",
 						visible_if: { "==": [{ var: "diagnostic/live/learning/stage" }, "bootstrap"] }
@@ -17689,7 +17764,7 @@ var vl = {
 					{
 						type: "layout_grid",
 						title_key: "groups.learning.drift",
-						min_width: 160,
+						min_width: 130,
 						stretch_items: !1,
 						items: [
 							{
@@ -17823,14 +17898,16 @@ var vl = {
 								entity: "$diagnostic_entity",
 								attribute: "history/model/a",
 								label_key: "graphs.model.a",
-								unit: "°C/min",
+								unit: "°C/h",
+								value_multiplier: 60,
 								scale_group: "coefficients"
 							},
 							{
 								entity: "$diagnostic_entity",
 								attribute: "history/model/b",
 								label_key: "graphs.model.b",
-								unit: "min⁻¹",
+								unit: "h⁻¹",
+								value_multiplier: 60,
 								scale_group: "coefficients"
 							},
 							{
@@ -17871,12 +17948,14 @@ var vl = {
 					{
 						type: "section_note",
 						text_key: "notes.learning.history",
+						details_key: "notes.learning.history.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					},
 					{
 						type: "section_note",
 						text_key: "notes.learning",
+						details_key: "notes.learning.details",
 						tone: "info",
 						icon: "mdi:information-outline"
 					}
@@ -17985,7 +18064,7 @@ var vl = {
 					{
 						type: "layout_grid",
 						title_key: "groups.health.protections",
-						min_width: 160,
+						min_width: 130,
 						stretch_items: !1,
 						items: [
 							{
@@ -18278,270 +18357,275 @@ var vl = {
 					{
 						type: "layout_grid",
 						title_key: "groups.health.calibration",
-						min_width: 180,
+						columns: 1,
 						items: [
 							{
-								type: "status",
-								label_key: "metrics.calibration_state",
-								source: "diagnostic",
-								path: "live/calibration/state",
-								align: "center",
-								map: {
-									idle: {
-										label_key: "status.calibration.state.idle",
-										tone: "muted",
-										icon: "mdi:sleep"
+								type: "layout_grid",
+								min_width: 180,
+								items: [
+									{
+										type: "status",
+										label_key: "metrics.calibration_state",
+										source: "diagnostic",
+										path: "live/calibration/state",
+										align: "center",
+										map: {
+											idle: {
+												label_key: "status.calibration.state.idle",
+												tone: "muted",
+												icon: "mdi:sleep"
+											},
+											waiting: {
+												label_key: "status.calibration.state.waiting",
+												tone: "info",
+												icon: "mdi:timer-sand"
+											},
+											rest: {
+												label_key: "status.calibration.state.rest",
+												tone: "info",
+												icon: "mdi:tune-variant"
+											},
+											"full power": {
+												label_key: "status.calibration.state.full_power",
+												tone: "info",
+												icon: "mdi:tune-variant"
+											},
+											stop: {
+												label_key: "status.calibration.state.stop",
+												tone: "info",
+												icon: "mdi:tune-variant"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0
 									},
-									waiting: {
-										label_key: "status.calibration.state.waiting",
-										tone: "info",
-										icon: "mdi:timer-sand"
+									{
+										type: "status",
+										label_key: "metrics.calibration_result",
+										source: "diagnostic",
+										path: "live/calibration/result",
+										align: "center",
+										map: {
+											"in progress": {
+												label_key: "status.calibration.result.in_progress",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"readings agree": {
+												label_key: "status.calibration.result.agree",
+												tone: "ok",
+												icon: "mdi:check-circle-outline"
+											},
+											"pulses done": {
+												label_key: "status.calibration.result.pulses_done",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"time limit": {
+												label_key: "status.calibration.result.time_limit",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											cancelled: {
+												label_key: "status.calibration.result.cancelled",
+												tone: "muted",
+												icon: "mdi:information-outline"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0
 									},
-									rest: {
-										label_key: "status.calibration.state.rest",
-										tone: "info",
-										icon: "mdi:tune-variant"
+									{
+										type: "status",
+										label_key: "metrics.calibration_last_request",
+										source: "diagnostic",
+										path: "live/calibration/last_request",
+										align: "center",
+										map: {
+											started: {
+												label_key: "status.calibration.request.started",
+												tone: "ok",
+												icon: "mdi:check-circle-outline"
+											},
+											"started: measurement pulse": {
+												label_key: "status.calibration.request.started_pulse",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"refused: learning stage": {
+												label_key: "status.calibration.request.learning_stage",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"refused: learning paused": {
+												label_key: "status.calibration.request.paused",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"refused: thermostat off": {
+												label_key: "status.calibration.request.off",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"ignored: in progress": {
+												label_key: "status.calibration.request.in_progress",
+												tone: "info",
+												icon: "mdi:information-outline"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0
 									},
-									"full power": {
-										label_key: "status.calibration.state.full_power",
-										tone: "info",
-										icon: "mdi:tune-variant"
+									{
+										type: "status",
+										label_key: "metrics.calibration_origin",
+										source: "diagnostic",
+										path: "live/calibration/automatic",
+										align: "center",
+										map: {
+											true: {
+												label_key: "status.calibration.origin.automatic",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											false: {
+												label_key: "status.calibration.origin.requested",
+												tone: "info",
+												icon: "mdi:information-outline"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0,
+										visible_if: { var: "diagnostic/live/calibration/result" }
 									},
-									stop: {
-										label_key: "status.calibration.state.stop",
-										tone: "info",
-										icon: "mdi:tune-variant"
+									{
+										type: "status",
+										label_key: "metrics.calibration_automatic_status",
+										source: "diagnostic",
+										path: "live/calibration/automatic_status",
+										align: "center",
+										map: {
+											"not needed": {
+												label_key: "status.calibration.automatic.not_needed",
+												tone: "muted",
+												icon: "mdi:information-outline"
+											},
+											"waiting: 3 days after the update": {
+												label_key: "status.calibration.automatic.waiting_days",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"waiting: quiet night": {
+												label_key: "status.calibration.automatic.waiting_night",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"waiting: quiet night (first model not measured)": {
+												label_key: "status.calibration.automatic.waiting_night_unmeasured",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"in progress": {
+												label_key: "status.calibration.automatic.in_progress",
+												tone: "info",
+												icon: "mdi:information-outline"
+											},
+											"attempts used": {
+												label_key: "status.calibration.automatic.attempts_used",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"home position unknown": {
+												label_key: "status.calibration.automatic.home_unknown",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0
+									},
+									{
+										type: "status",
+										label_key: "metrics.calibration_interruption",
+										source: "diagnostic",
+										path: "live/calibration/interruptions/0/reason",
+										align: "center",
+										map: {
+											"setpoint change": {
+												label_key: "status.calibration.interruption.setpoint",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"thermostat stopped": {
+												label_key: "status.calibration.interruption.stopped",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"mode change": {
+												label_key: "status.calibration.interruption.mode",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											},
+											"learning paused": {
+												label_key: "status.calibration.interruption.paused",
+												tone: "warning",
+												icon: "mdi:alert-outline"
+											}
+										},
+										fallback: {
+											label_key: "fallback.unknown_code",
+											tone: "muted",
+											icon: "mdi:help-circle-outline"
+										},
+										fallback_show_value: !0,
+										visible_if: { var: "diagnostic/live/calibration/interruptions/0/reason" }
 									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_result",
-								source: "diagnostic",
-								path: "live/calibration/result",
-								align: "center",
-								map: {
-									"in progress": {
-										label_key: "status.calibration.result.in_progress",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"readings agree": {
-										label_key: "status.calibration.result.agree",
-										tone: "ok",
-										icon: "mdi:check-circle-outline"
-									},
-									"pulses done": {
-										label_key: "status.calibration.result.pulses_done",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"time limit": {
-										label_key: "status.calibration.result.time_limit",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									cancelled: {
-										label_key: "status.calibration.result.cancelled",
-										tone: "muted",
-										icon: "mdi:information-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_last_request",
-								source: "diagnostic",
-								path: "live/calibration/last_request",
-								align: "center",
-								map: {
-									started: {
-										label_key: "status.calibration.request.started",
-										tone: "ok",
-										icon: "mdi:check-circle-outline"
-									},
-									"started: measurement pulse": {
-										label_key: "status.calibration.request.started_pulse",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"refused: learning stage": {
-										label_key: "status.calibration.request.learning_stage",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"refused: learning paused": {
-										label_key: "status.calibration.request.paused",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"refused: thermostat off": {
-										label_key: "status.calibration.request.off",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"ignored: in progress": {
-										label_key: "status.calibration.request.in_progress",
-										tone: "info",
-										icon: "mdi:information-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_origin",
-								source: "diagnostic",
-								path: "live/calibration/automatic",
-								align: "center",
-								map: {
-									true: {
-										label_key: "status.calibration.origin.automatic",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									false: {
-										label_key: "status.calibration.origin.requested",
-										tone: "info",
-										icon: "mdi:information-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0,
-								visible_if: { var: "diagnostic/live/calibration/result" }
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_automatic_status",
-								source: "diagnostic",
-								path: "live/calibration/automatic_status",
-								align: "center",
-								map: {
-									"not needed": {
-										label_key: "status.calibration.automatic.not_needed",
-										tone: "muted",
-										icon: "mdi:information-outline"
-									},
-									"waiting: 3 days after the update": {
-										label_key: "status.calibration.automatic.waiting_days",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"waiting: quiet night": {
-										label_key: "status.calibration.automatic.waiting_night",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"waiting: quiet night (first model not measured)": {
-										label_key: "status.calibration.automatic.waiting_night_unmeasured",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"in progress": {
-										label_key: "status.calibration.automatic.in_progress",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"attempts used": {
-										label_key: "status.calibration.automatic.attempts_used",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"home position unknown": {
-										label_key: "status.calibration.automatic.home_unknown",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_interruption",
-								source: "diagnostic",
-								path: "live/calibration/interruptions/0/reason",
-								align: "center",
-								map: {
-									"setpoint change": {
-										label_key: "status.calibration.interruption.setpoint",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"thermostat stopped": {
-										label_key: "status.calibration.interruption.stopped",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"mode change": {
-										label_key: "status.calibration.interruption.mode",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									},
-									"learning paused": {
-										label_key: "status.calibration.interruption.paused",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0,
-								visible_if: { var: "diagnostic/live/calibration/interruptions/0/reason" }
+								]
 							},
 							{
 								type: "metric_grid",
-								columns: 1,
-								metrics: [{
-									label_key: "metrics.calibration_interruption_time",
-									source: "diagnostic",
-									path: "live/calibration/interruptions/0/at",
-									format: "datetime",
-									visible_if: { var: "diagnostic/live/calibration/interruptions/0/reason" }
-								}]
-							},
-							{
-								type: "metric_grid",
-								columns: 2,
-								metrics: [{
-									label_key: "metrics.calibration_pulses",
-									source: "diagnostic",
-									path: "live/calibration/pulses_done",
-									digits: 0
-								}, {
-									label_key: "metrics.calibration_last_time",
-									source: "diagnostic",
-									path: "live/calibration/last_time",
-									format: "datetime"
-								}]
+								columns: 3,
+								metrics: [
+									{
+										label_key: "metrics.calibration_interruption_time",
+										source: "diagnostic",
+										path: "live/calibration/interruptions/0/at",
+										format: "datetime",
+										visible_if: { var: "diagnostic/live/calibration/interruptions/0/reason" }
+									},
+									{
+										label_key: "metrics.calibration_pulses",
+										source: "diagnostic",
+										path: "live/calibration/pulses_done",
+										digits: 0
+									},
+									{
+										label_key: "metrics.calibration_last_time",
+										source: "diagnostic",
+										path: "live/calibration/last_time",
+										format: "datetime"
+									}
+								]
 							},
 							{
 								type: "metric_grid",
@@ -18551,29 +18635,33 @@ var vl = {
 										label_key: "metrics.calibration_reading_a",
 										source: "diagnostic",
 										path: "live/calibration/reading_a",
-										unit: "°C/min",
-										digits: 5
+										unit: "°C/h",
+										value_multiplier: 60,
+										significant_digits: 4
 									},
 									{
 										label_key: "metrics.calibration_in_force_a",
 										source: "diagnostic",
 										path: "live/calibration/in_force_a",
-										unit: "°C/min",
-										digits: 5
+										unit: "°C/h",
+										value_multiplier: 60,
+										significant_digits: 4
 									},
 									{
 										label_key: "metrics.calibration_reading_b",
 										source: "diagnostic",
 										path: "live/calibration/reading_b",
-										unit: "min⁻¹",
-										digits: 6
+										unit: "h⁻¹",
+										value_multiplier: 60,
+										significant_digits: 4
 									},
 									{
 										label_key: "metrics.calibration_in_force_b",
 										source: "diagnostic",
 										path: "live/calibration/in_force_b",
-										unit: "min⁻¹",
-										digits: 6
+										unit: "h⁻¹",
+										value_multiplier: 60,
+										significant_digits: 4
 									},
 									{
 										label_key: "metrics.calibration_reading_lag",
@@ -18592,72 +18680,76 @@ var vl = {
 								]
 							},
 							{
-								type: "status",
-								label_key: "metrics.calibration_corrected",
-								source: "diagnostic",
-								path: "live/calibration/corrected",
-								align: "center",
-								map: {
-									"": {
-										label_key: "status.calibration.corrected.none",
+								type: "layout_grid",
+								min_width: 180,
+								items: [{
+									type: "status",
+									label_key: "metrics.calibration_corrected",
+									source: "diagnostic",
+									path: "live/calibration/corrected",
+									align: "center",
+									map: {
+										"": {
+											label_key: "status.calibration.corrected.none",
+											tone: "muted",
+											icon: "mdi:information-outline"
+										},
+										"heating rate": {
+											label_key: "status.calibration.corrected.heating_rate",
+											tone: "info",
+											icon: "mdi:information-outline"
+										}
+									},
+									fallback: {
+										label_key: "fallback.unknown_code",
 										tone: "muted",
-										icon: "mdi:information-outline"
+										icon: "mdi:help-circle-outline"
 									},
-									"heating rate": {
-										label_key: "status.calibration.corrected.heating_rate",
-										tone: "info",
-										icon: "mdi:information-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0,
-								visible_if: { var: "diagnostic/live/calibration/result" }
-							},
-							{
-								type: "status",
-								label_key: "metrics.calibration_heating_rate_decision",
-								source: "diagnostic",
-								path: "live/calibration/heating_rate_decision",
-								align: "center",
-								map: {
-									"kept: close to the reading": {
-										label_key: "status.calibration.decision.close",
+									fallback_show_value: !0,
+									visible_if: { var: "diagnostic/live/calibration/result" }
+								}, {
+									type: "status",
+									label_key: "metrics.calibration_heating_rate_decision",
+									source: "diagnostic",
+									path: "live/calibration/heating_rate_decision",
+									align: "center",
+									map: {
+										"kept: close to the reading": {
+											label_key: "status.calibration.decision.close",
+											tone: "muted",
+											icon: "mdi:information-outline"
+										},
+										"corrected: no learned value yet": {
+											label_key: "status.calibration.decision.stands",
+											tone: "info",
+											icon: "mdi:information-outline"
+										},
+										"moving: confirmed by the learning": {
+											label_key: "status.calibration.decision.moving",
+											tone: "info",
+											icon: "mdi:trending-up"
+										},
+										"kept: not confirmed by the learning": {
+											label_key: "status.calibration.decision.not_confirmed",
+											tone: "warning",
+											icon: "mdi:alert-outline"
+										}
+									},
+									fallback: {
+										label_key: "fallback.unknown_code",
 										tone: "muted",
-										icon: "mdi:information-outline"
+										icon: "mdi:help-circle-outline"
 									},
-									"corrected: no learned value yet": {
-										label_key: "status.calibration.decision.stands",
-										tone: "info",
-										icon: "mdi:information-outline"
-									},
-									"moving: confirmed by the learning": {
-										label_key: "status.calibration.decision.moving",
-										tone: "info",
-										icon: "mdi:trending-up"
-									},
-									"kept: not confirmed by the learning": {
-										label_key: "status.calibration.decision.not_confirmed",
-										tone: "warning",
-										icon: "mdi:alert-outline"
-									}
-								},
-								fallback: {
-									label_key: "fallback.unknown_code",
-									tone: "muted",
-									icon: "mdi:help-circle-outline"
-								},
-								fallback_show_value: !0,
-								visible_if: { var: "diagnostic/live/calibration/heating_rate_decision" }
+									fallback_show_value: !0,
+									visible_if: { var: "diagnostic/live/calibration/heating_rate_decision" }
+								}]
 							},
 							{
 								type: "section_note",
 								tone: "info",
 								icon: "mdi:information-outline",
-								text_key: "notes.health.calibration"
+								text_key: "notes.health.calibration",
+								details_key: "notes.health.calibration.details"
 							}
 						]
 					}
@@ -18891,7 +18983,7 @@ var vl = {
 				},
 				{
 					type: "layout_grid",
-					min_width: 260,
+					min_width: 200,
 					items: [
 						{
 							type: "status",
@@ -19560,7 +19652,7 @@ var vl = {
 					},
 					{
 						type: "layout_grid",
-						min_width: 240,
+						min_width: 200,
 						visible_if: { var: "diagnostic/entity_id" },
 						items: [
 							{
@@ -21733,7 +21825,7 @@ var Yl = class extends E {
 		this.setAttribute("theme", this.config?.theme ?? "liquid_glow"), this.toggleAttribute("light", !this.hass?.themes?.darkMode);
 	}
 	_getOptions() {
-		return this.viewModel?.vt?.fan.kind === "legacy" ? lc.filter((e) => !Oc(this.config, "fan", e)) : (this.viewModel?.climate.fanModes ?? []).filter((e) => !Oc(this.config, "fan", e));
+		return this.viewModel?.vt?.fan.kind === "legacy" ? uc.filter((e) => !kc(this.config, "fan", e)) : (this.viewModel?.climate.fanModes ?? []).filter((e) => !kc(this.config, "fan", e));
 	}
 	_getActiveMode() {
 		return this.viewModel?.vt?.fan.kind === "legacy" ? this.viewModel.vt.fan.currentAutoFanMode : this.viewModel?.climate.fanMode;
@@ -21743,11 +21835,11 @@ var Yl = class extends E {
 			config: this.config,
 			family: "fan",
 			mode: e,
-			defaultIcon: cc[e] ?? "mdi:fan"
+			defaultIcon: lc[e] ?? "mdi:fan"
 		}) ?? "mdi:fan";
 	}
 	_fanTone(e) {
-		return Ac({
+		return V({
 			config: this.config,
 			family: "fan",
 			mode: e,
@@ -21755,7 +21847,7 @@ var Yl = class extends E {
 		});
 	}
 	_fanLabel(e) {
-		return kc({
+		return Ac({
 			config: this.config,
 			language: this.language,
 			family: "fan",
@@ -22283,15 +22375,15 @@ var Xl = class extends E {
 	}
 	_getOptions() {
 		let e = this.viewModel?.climate.hvacModes ?? [];
-		return V({
+		return H({
 			config: this.config,
 			family: "hvac",
 			modes: e,
-			standardOrder: ec
+			standardOrder: tc
 		});
 	}
 	_modeLabel(e) {
-		return kc({
+		return Ac({
 			config: this.config,
 			language: this.language,
 			family: "hvac",
@@ -22332,17 +22424,17 @@ var Xl = class extends E {
                 title=${this._modeLabel(e)}
                 aria-label=${this._modeLabel(e)}
               >
-                <span class="option-icon" tone=${Ac({
+                <span class="option-icon" tone=${V({
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultTone: nc[e]
+			defaultTone: rc[e]
 		})}>
                   <ha-icon .icon=${B({
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultIcon: tc[e] ?? "mdi:thermostat"
+			defaultIcon: nc[e] ?? "mdi:thermostat"
 		})} style="--mdc-icon-size: 24px;"></ha-icon>
                 </span>
                 <span class="option-label">${this._modeLabel(e)}</span>
@@ -22353,17 +22445,17 @@ var Xl = class extends E {
           <div class="option-list" role="list">
             ${e.map((e) => C`
                 <button class="option-list-item" type="button" ?active=${e === t} @click=${() => this._selectMode(e)}>
-                  <span class="option-icon" tone=${Ac({
+                  <span class="option-icon" tone=${V({
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultTone: nc[e]
+			defaultTone: rc[e]
 		})}>
                     <ha-icon .icon=${B({
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultIcon: tc[e] ?? "mdi:thermostat"
+			defaultIcon: nc[e] ?? "mdi:thermostat"
 		})} style="--mdc-icon-size: 24px;"></ha-icon>
                   </span>
                   <span>${this._modeLabel(e)}</span>
@@ -22625,15 +22717,15 @@ var Zl = class extends E {
 		this.setAttribute("theme", this.config?.theme ?? "liquid_glow"), this.toggleAttribute("light", !this.hass?.themes?.darkMode);
 	}
 	_verticalOptions() {
-		return V({
+		return H({
 			config: this.config,
 			family: "swing",
 			modes: this.viewModel?.climate.swingModes ?? [],
-			standardOrder: ac
+			standardOrder: oc
 		});
 	}
 	_horizontalOptions() {
-		return V({
+		return H({
 			config: this.config,
 			family: "swing_horizontal",
 			modes: this.viewModel?.climate.swingHorizontalModes ?? [],
@@ -22641,7 +22733,7 @@ var Zl = class extends E {
 		});
 	}
 	_swingIcon(e, t = !1) {
-		let n = t ? "swing_horizontal" : "swing", r = t ? sc[e] ?? oc[e] ?? "mdi:arrow-expand-horizontal" : oc[e] ?? "mdi:arrow-oscillating";
+		let n = t ? "swing_horizontal" : "swing", r = t ? cc[e] ?? sc[e] ?? "mdi:arrow-expand-horizontal" : sc[e] ?? "mdi:arrow-oscillating";
 		return B({
 			config: this.config,
 			family: n,
@@ -22650,7 +22742,7 @@ var Zl = class extends E {
 		}) ?? r;
 	}
 	_swingLabel(e, t = !1) {
-		return kc({
+		return Ac({
 			config: this.config,
 			language: this.language,
 			family: t ? "swing_horizontal" : "swing",
@@ -22688,7 +22780,7 @@ var Zl = class extends E {
               title=${this._swingLabel(e, n)}
               aria-label=${this._swingLabel(e, n)}
             >
-              <span class="swing-option-icon" tone=${Ac({
+              <span class="swing-option-icon" tone=${V({
 			config: this.config,
 			family: n ? "swing_horizontal" : "swing",
 			mode: e,
@@ -22707,7 +22799,7 @@ var Zl = class extends E {
       <div class="swing-list" role="list">
         ${e.map((e) => C`
             <button class="option-list-item" type="button" ?active=${e === t} @click=${() => r(e)}>
-              <span class="option-icon" tone=${Ac({
+              <span class="option-icon" tone=${V({
 			config: this.config,
 			family: n ? "swing_horizontal" : "swing",
 			mode: e,
@@ -23191,15 +23283,15 @@ var Ql = class extends E {
 	}
 	_getOptions() {
 		let e = this.viewModel?.climate.presetModes ?? [], t = this.viewModel?.climate.hvacMode;
-		return V({
+		return H({
 			config: this.config,
 			family: "preset",
 			modes: e.filter((e) => e !== "none"),
-			standardOrder: rc
+			standardOrder: ic
 		}).filter((e) => e !== "frost" || t === "heat" || t === "off");
 	}
 	_presetLabel(e) {
-		return kc({
+		return Ac({
 			config: this.config,
 			language: this.language,
 			family: "preset",
@@ -23207,7 +23299,7 @@ var Ql = class extends E {
 		});
 	}
 	_presetTone(e) {
-		return Ac({
+		return V({
 			config: this.config,
 			family: "preset",
 			mode: e,
@@ -23253,7 +23345,7 @@ var Ql = class extends E {
 			config: this.config,
 			family: "preset",
 			mode: e,
-			defaultIcon: ic[e] ?? "mdi:tune-variant"
+			defaultIcon: ac[e] ?? "mdi:tune-variant"
 		})} style="--mdc-icon-size: 24px;"></ha-icon>
                 </span>
                 <span class="option-label">${this._presetLabel(e)}</span>
@@ -23269,7 +23361,7 @@ var Ql = class extends E {
 			config: this.config,
 			family: "preset",
 			mode: e,
-			defaultIcon: ic[e] ?? "mdi:tune-variant"
+			defaultIcon: ac[e] ?? "mdi:tune-variant"
 		})} style="--mdc-icon-size: 24px;"></ha-icon>
                   </span>
                   <span>${this._presetLabel(e)}</span>
@@ -24788,9 +24880,9 @@ var pu = class extends E {
 		let e = this.renderRoot.querySelector(".schedule"), t = this.config?.entity;
 		if (e && this.hass && t) {
 			if (!this._card || this._cardEntity !== t) {
-				let n = document.createElement(fc);
+				let n = document.createElement(pc);
 				try {
-					n.setConfig(gc(t));
+					n.setConfig(_c(t));
 				} catch (t) {
 					this._card = void 0, this._cardEntity = void 0, e.replaceChildren(), this._cardError = t instanceof Error && t.message ? t.message : String(t);
 					return;
@@ -24811,7 +24903,7 @@ var pu = class extends E {
 		}));
 	}
 	_renderContent() {
-		return mc() ? C`
+		return hc() ? C`
       ${this._cardError ? C`<p class="message">${this._cardError}</p>` : T}
       <div class="schedule"></div>
     ` : C`<p class="message">${z(this.language, "dialog.schedule.unavailable")}</p>`;
@@ -25382,11 +25474,15 @@ function Tu(e, t, n, r) {
 	return a?.[i]?.[n] ?? a?.en?.[n] ?? r ?? n;
 }
 // src/components/eq-regulation-renderer.ts
-var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
+var Eu = "--", Du = "min2", Ou = 20, ku = 21, Au = /* @__PURE__ */ new Map(), ju = 1, Mu = 180, Nu = /* @__PURE__ */ new Set([
 	"vtherm_smartpi.reset_smartpi_learning",
 	"vtherm_smartpi.force_smartpi_calibration",
 	"vtherm_smartpi.reset_smartpi_integral"
-]), ku = class extends E {
+]);
+function Pu(e) {
+	return Number.isInteger(e) && e >= 1 && e <= ku;
+}
+var Fu = class extends E {
 	constructor(...e) {
 		super(...e), this._attributeUnitsLoadStarted = !1, this._historyConfigCache = /* @__PURE__ */ new Map();
 	}
@@ -25525,17 +25621,38 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
       justify-content: center;
     }
 
+    /*
+     * At most --metric-columns tiles per row, each at least --metric-min-width wide: a narrow
+     * container drops columns instead of squeezing labels into one word per line, and fewer
+     * tiles than columns share the full width.
+     */
     .metric-grid.grid-layout {
+      --metric-gap: 8px;
       display: grid !important;
-      gap: 8px;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(
+          max(
+            min(100%, var(--metric-min-width, 120px)),
+            calc((100% - (var(--metric-columns, 1) - 1) * var(--metric-gap)) / var(--metric-columns, 1))
+          ),
+          1fr
+        )
+      );
+      gap: var(--metric-gap);
       justify-content: stretch;
       width: 100%;
     }
 
+    /*
+     * Tiles of one row share the row height: the label keeps the spare space under it so the
+     * values of a row line up at the bottom instead of floating in the middle of the tile.
+     */
     .metric {
       display: grid;
+      grid-template-rows: 1fr auto;
       gap: 4px;
-      align-content: center;
+      align-content: start;
       justify-items: center;
       text-align: center;
       min-width: 0;
@@ -25550,6 +25667,10 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
     .metric-grid.grid-layout .metric {
       flex: none !important;
       max-width: none !important;
+    }
+
+    .metric > .label {
+      align-self: start;
     }
 
     .metric .value {
@@ -25627,18 +25748,51 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 
     .note {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 10px;
       align-items: start;
       padding: 8px 10px;
     }
 
+    .note-body {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .note-details > summary {
+      width: fit-content;
+      color: var(--primary-color);
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .note-details > summary:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .note-details > .text {
+      margin-block-start: 4px;
+    }
+
+    /*
+     * Blocks keep their own height: a tall neighbour (or an opened note) never stretches the
+     * other blocks of its row.
+     */
     .layout-grid {
       container-type: inline-size;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-width, 240px)), 1fr));
-      align-items: stretch;
+      align-items: start;
       gap: 10px;
+    }
+
+    /* A note explains its group: it takes a full row below the blocks it follows. */
+    .layout-grid > .note {
+      grid-column: 1 / -1;
     }
 
     .layout-grid[fixed-columns] {
@@ -25656,8 +25810,13 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
       width: min(100%, var(--grid-min-width, 240px));
     }
 
+    .layout-grid[fixed-items] > .note {
+      flex-basis: 100%;
+      width: 100%;
+    }
+
     @container (min-width: 610px) {
-      .layout-grid[center-orphan] > :last-child:nth-child(odd) {
+      .layout-grid[center-orphan] > :last-child:nth-child(odd):not(.note) {
         grid-column: 1 / -1;
         justify-self: center;
         width: min(100%, calc((100% - 10px) / 2));
@@ -25855,12 +26014,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 			case "status": return this._renderStatus(e);
 			case "progress": return this._renderProgress(e);
 			case "text": return C`<article class="block"><p class="text">${this._translate(e.text_key, e.text)}</p></article>`;
-			case "section_note": return C`
-          <aside class="note" tone=${e.tone ?? "muted"}>
-            ${e.icon ? C`<ha-icon icon=${e.icon}></ha-icon>` : C`<ha-icon icon="mdi:note-text-outline"></ha-icon>`}
-            <p class="text">${this._translate(e.text_key, e.text)}</p>
-          </aside>
-        `;
+			case "section_note": return this._renderNote(e);
 			case "history": return this._renderHistory(e);
 			case "action": return this._renderAction(e);
 			case "layout_grid": {
@@ -25880,6 +26034,23 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 			default: return T;
 		}
 	}
+	_renderNote(e) {
+		let t = this._translate(e.details_key, e.details);
+		return C`
+      <aside class="note" tone=${e.tone ?? "muted"}>
+        ${e.icon ? C`<ha-icon icon=${e.icon}></ha-icon>` : C`<ha-icon icon="mdi:note-text-outline"></ha-icon>`}
+        <div class="note-body">
+          <p class="text">${this._translate(e.text_key, e.text)}</p>
+          ${t ? C`
+                <details class="note-details">
+                  <summary>${z(this.language, "dialog.regulation.note_details")}</summary>
+                  <p class="text">${t}</p>
+                </details>
+              ` : T}
+        </div>
+      </aside>
+    `;
+	}
 	_renderValue(e) {
 		let t = this._sourceMissing(e.source);
 		return C`
@@ -25897,11 +26068,16 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 		return t.length === 0 ? T : C`
       <article class="block">
         ${this._translate(e.title_key, e.title) ? C`<h3>${this._translate(e.title_key, e.title)}</h3>` : T}
-        <div class="metric-grid ${e.columns ? "grid-layout" : ""}" style=${e.columns ? `grid-template-columns: repeat(${e.columns}, 1fr);` : ""}>
+        <div class="metric-grid ${e.columns ? "grid-layout" : ""}" style=${this._metricGridStyle(e)}>
           ${t.map((e) => this._renderMetric(e))}
         </div>
       </article>
     `;
+	}
+	_metricGridStyle(e) {
+		if (!e.columns) return T;
+		let t = `--metric-columns: ${Math.max(1, Math.floor(e.columns))};`;
+		return e.min_width ? `${t} --metric-min-width: ${e.min_width}px;` : t;
 	}
 	_renderMetric(e) {
 		return C`
@@ -25913,7 +26089,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
     `;
 	}
 	_renderStatus(e) {
-		let t = Ll(this._context(), e.source, e.path), n = Nl(t), r = n ? "" : String(t), i = e.map[r], a = i ? void 0 : this._prefixStatusMatch(e, t), o = i || a ? void 0 : this._rangeStatusEntry(e, t), s = !n && !i && !a && !o && e.fallback !== void 0, c = n && e.fallback_show_value ? void 0 : i ?? a?.entry ?? o ?? e.fallback, l = (n || s) && e.fallback_show_value ? "muted" : c?.tone ?? "muted", u = a && c === a.entry ? a.label : c ? this._translate(c.label_key, c.label ?? r) : q, d = e.show_value ? this._formatStatusValue(e, t) : "", f = s && e.fallback_show_value === !0, p = f ? this._formatRawStatusValue(t) : "", m = [d, p].filter(Boolean).join(" · "), h = f ? p || q : m && u !== q ? `${u} · ${m}` : u, g = f || !c ? "" : this._translate(c.description_key, c.description);
+		let t = Ll(this._context(), e.source, e.path), n = Nl(t), r = n ? "" : String(t), i = e.map[r], a = i ? void 0 : this._prefixStatusMatch(e, t), o = i || a ? void 0 : this._rangeStatusEntry(e, t), s = !n && !i && !a && !o && e.fallback !== void 0, c = n && e.fallback_show_value ? void 0 : i ?? a?.entry ?? o ?? e.fallback, l = (n || s) && e.fallback_show_value ? "muted" : c?.tone ?? "muted", u = a && c === a.entry ? a.label : c ? this._translate(c.label_key, c.label ?? r) : Eu, d = e.show_value ? this._formatStatusValue(e, t) : "", f = s && e.fallback_show_value === !0, p = f ? this._formatRawStatusValue(t) : "", m = [d, p].filter(Boolean).join(" · "), h = f ? p || Eu : m && u !== Eu ? `${u} · ${m}` : u, g = f || !c ? "" : this._translate(c.description_key, c.description);
 		return C`
       <article class="block status ${e.align === "center" ? "center" : ""}" tone=${l}>
         ${c?.icon ? C`<ha-icon icon=${c.icon}></ha-icon>` : C`<ha-icon icon="mdi:circle-medium"></ha-icon>`}
@@ -25932,7 +26108,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
       <article class="block" tone="info">
         <div class="value-row">
           <span class="label">${this._translate(e.label_key, e.label)}</span>
-          <span class="value">${a === void 0 ? q : `${Math.round(a)}%`}</span>
+          <span class="value">${a === void 0 ? Eu : `${Math.round(a)}%`}</span>
         </div>
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" style=${`--progress:${a ?? 0}%`}></div>
@@ -25953,7 +26129,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
           <p class="text">${z(this.language, "dialog.regulation.source_missing")}</p>
         </aside>
       `;
-		let a = new Set(t.series.map((e) => e.group ?? e.entity)).size, o = a > 2 ? `height: ${a * Du}px;` : "";
+		let a = new Set(t.series.map((e) => e.group ?? e.entity)).size, o = a > 2 ? `height: ${a * Mu}px;` : "";
 		return C`
       <article class="history-block">
         ${this._translate(e.title_key, e.title) ? C`<h3>${this._translate(e.title_key, e.title)}</h3>` : T}
@@ -26055,7 +26231,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 		return this.config?.additional_dashboards === "custom" || this.dashboard?.algorithm === "custom";
 	}
 	_isDestructiveAction(e) {
-		return Ou.has(e.service);
+		return Nu.has(e.service);
 	}
 	_isThermostatLocked() {
 		return this.viewModel?.vt?.lock.isUserLocked === !0 || Ll(this._context(), "climate", "lock_manager/is_locked") === !0;
@@ -26093,6 +26269,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 			unit: this._translate(e.unit_key, e.unit) || void 0,
 			group: e.scale_group,
 			scalePreference: e.scale_preference,
+			...e.value_multiplier === void 0 ? {} : { multiplier: e.value_multiplier },
 			color: e.color,
 			forced: !0
 		}] : e.fallback ? this._betterHistorySeries(e.fallback) : [];
@@ -26110,7 +26287,7 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 	_historyHours(e) {
 		let t = this._historyStartMs(e);
 		if (t === void 0) return this._historyRangeHours(e.range);
-		let n = (Date.now() - t) / 36e5 + Eu, r = e.max_range ? this._historyRangeHours(e.max_range) : void 0;
+		let n = (Date.now() - t) / 36e5 + ju, r = e.max_range ? this._historyRangeHours(e.max_range) : void 0;
 		return r === void 0 ? n : Math.min(n, r);
 	}
 	_historyStartMs(e) {
@@ -26148,25 +26325,45 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 		});
 	}
 	_formatSourceValue(e) {
-		let t = Ll(this._context(), e.source, e.path), n = this._asNumber(t), r = e.divide_by ? this._asNumber(this._readValueRef(e.divide_by)) : void 0, i = e.divide_by ? n !== void 0 && r !== void 0 && r > 0 ? n / r : void 0 : t, a = e.fallback || q, o = e.format === "duration_s" ? this._formatDuration(i, e.digits, e.value_multiplier, a) : e.format === "datetime" ? this._formatDateTime(i, a) : this._formatPrimitive(i, e.digits, a, e.value_multiplier, e.format === "number"), s = this._translate(e.unit_key, e.unit), c = e.format === "duration_s" || e.format === "datetime";
+		let t = Ll(this._context(), e.source, e.path), n = this._asNumber(t), r = e.divide_by ? this._asNumber(this._readValueRef(e.divide_by)) : void 0, i = e.divide_by ? n !== void 0 && r !== void 0 && r > 0 ? n / r : void 0 : t, a = e.fallback || Eu, o = e.format === "duration_s" ? this._formatDuration(i, e.digits, e.value_multiplier, a) : e.format === "datetime" ? this._formatDateTime(i, a) : this._formatPrimitive(i, e.digits, a, e.value_multiplier, e.format === "number", e.significant_digits), s = this._translate(e.unit_key, e.unit), c = e.format === "duration_s" || e.format === "datetime";
 		return o === a || !s || c ? o : `${o} ${s}`;
 	}
-	_formatPrimitive(e, t, n = q, r, i = !1) {
-		if (Nl(e)) return n || q;
+	_formatPrimitive(e, t, n = Eu, r, i = !1, a) {
+		if (Nl(e)) return n || Eu;
 		if (typeof e == "number" || i || r !== void 0) {
-			let a = this._asNumber(e);
-			if (a !== void 0) {
-				let e = a * (r ?? 1);
-				return Number.isFinite(e) ? e.toFixed(Math.max(0, t ?? 0)) : n || q;
+			let o = this._asNumber(e);
+			if (o !== void 0) {
+				let e = o * (r ?? 1);
+				return Number.isFinite(e) ? this._formatNumber(e, t, a) : n || Eu;
 			}
-			if (typeof e == "number" || i) return n || q;
+			if (typeof e == "number" || i) return n || Eu;
 		}
 		return typeof e == "boolean" ? e ? "true" : "false" : String(e);
+	}
+	_formatNumber(e, t, n) {
+		let r = { useGrouping: Du };
+		if (n !== void 0 && Pu(n)) r.maximumSignificantDigits = n;
+		else {
+			let e = Math.max(0, Math.min(Ou, Math.trunc(t ?? 0)));
+			r.minimumFractionDigits = e, r.maximumFractionDigits = e;
+		}
+		return this._numberFormat(r).format(e);
+	}
+	_numberFormat(e) {
+		let t = this._formatLocale(), n = `${t ?? ""}|${JSON.stringify(e)}`, r = Au.get(n);
+		if (r) return r;
+		let i;
+		try {
+			i = new Intl.NumberFormat(t, e);
+		} catch {
+			i = new Intl.NumberFormat(void 0, e);
+		}
+		return Au.set(n, i), i;
 	}
 	_formatStatusValue(e, t) {
 		let n = this._asNumber(t);
 		if (n === void 0) return "";
-		let r = e.value_multiplier ?? 1, i = this._translate(e.value_unit_key, e.value_unit), a = this._formatPrimitive(n, e.value_digits, q, r, !0);
+		let r = e.value_multiplier ?? 1, i = this._translate(e.value_unit_key, e.value_unit), a = this._formatPrimitive(n, e.value_digits, Eu, r, !0);
 		return i ? `${a} ${i}` : a;
 	}
 	_formatRawStatusValue(e) {
@@ -26177,10 +26374,11 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 		if (a === void 0 || !Number.isFinite(a) || a < 0) return r;
 		let [o, s] = a >= 86400 ? [a / 86400, "day"] : a >= 3600 ? [a / 3600, "hour"] : a >= 60 ? [a / 60, "minute"] : [a, "second"];
 		try {
-			return new Intl.NumberFormat(this._formatLocale(), {
+			return this._numberFormat({
 				style: "unit",
 				unit: s,
-				unitDisplay: "narrow",
+				unitDisplay: "short",
+				useGrouping: Du,
 				maximumFractionDigits: Math.max(0, t ?? 1)
 			}).format(o);
 		} catch {
@@ -26316,9 +26514,9 @@ var q = "--", Eu = 1, Du = 180, Ou = /* @__PURE__ */ new Set([
 		return e !== !1 && e != null && e !== "" && e !== 0;
 	}
 };
-customElements.get("eq-regulation-renderer") || customElements.define("eq-regulation-renderer", ku);
+customElements.get("eq-regulation-renderer") || customElements.define("eq-regulation-renderer", Fu);
 // src/components/eq-regulation-dialog.ts
-var Au = class extends E {
+var Iu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.mobileSectionMenuOpen = !1;
 	}
@@ -26770,9 +26968,9 @@ var Au = class extends E {
 		return window.matchMedia("(max-width: 600px)").matches;
 	}
 };
-customElements.get("eq-regulation-dialog") || customElements.define("eq-regulation-dialog", Au);
+customElements.get("eq-regulation-dialog") || customElements.define("eq-regulation-dialog", Iu);
 // src/components/eq-lock-dialog.ts
-var ju = 4, Mu = [
+var Lu = 4, Ru = [
 	"1",
 	"2",
 	"3",
@@ -26785,10 +26983,10 @@ var ju = 4, Mu = [
 	"spacer",
 	"0",
 	"backspace"
-], Nu = class extends E {
+], zu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.entityId = "", this.isLocking = !0, this._code = "", this._error = !1, this._loading = !1, this._onKeyDown = (e) => {
-			this.open && (e.key >= "0" && e.key <= "9" ? this._pressDigit(e.key) : e.key === "Backspace" ? this._pressBackspace() : e.key === "Escape" ? this._cancel() : e.key === "Enter" && this._code.length === ju && this._validate());
+			this.open && (e.key >= "0" && e.key <= "9" ? this._pressDigit(e.key) : e.key === "Backspace" ? this._pressBackspace() : e.key === "Escape" ? this._cancel() : e.key === "Enter" && this._code.length === Lu && this._validate());
 		};
 	}
 	static {
@@ -27009,7 +27207,7 @@ var ju = 4, Mu = [
           <span>${t} — ${n}</span>
         </div>
         <div class="dots" ?error=${this._error}>
-          ${Array.from({ length: ju }, (e, t) => C`
+          ${Array.from({ length: Lu }, (e, t) => C`
             <div
               class="dot"
               ?filled=${t < this._code.length && !this._error}
@@ -27019,7 +27217,7 @@ var ju = 4, Mu = [
         </div>
         <div class="error-msg">${this._error ? r : T}</div>
         <div class="keypad">
-          ${Mu.map((e) => this._renderKey(e))}
+          ${Ru.map((e) => this._renderKey(e))}
         </div>
         <button class="cancel" @click=${this._cancel}>${i}</button>
       </div>
@@ -27037,7 +27235,7 @@ var ju = 4, Mu = [
       ` : e === "spacer" ? C`<div></div>` : C`
       <button
         class="key"
-        ?disabled=${this._loading || this._code.length >= ju}
+        ?disabled=${this._loading || this._code.length >= Lu}
         @click=${() => this._pressDigit(e)}
       >
         ${e}
@@ -27045,13 +27243,13 @@ var ju = 4, Mu = [
     `;
 	}
 	_pressDigit(e) {
-		this._loading || this._code.length >= ju || (this._error = !1, this._code += e, this._code.length === ju && this._validate());
+		this._loading || this._code.length >= Lu || (this._error = !1, this._code += e, this._code.length === Lu && this._validate());
 	}
 	_pressBackspace() {
 		this._loading || this._code.length === 0 || (this._error = !1, this._code = this._code.slice(0, -1));
 	}
 	async _validate() {
-		if (this._loading || !this.hass || this._code.length < ju) return;
+		if (this._loading || !this.hass || this._code.length < Lu) return;
 		this._loading = !0;
 		let e = this.isLocking ? "lock" : "unlock";
 		try {
@@ -27075,9 +27273,9 @@ var ju = 4, Mu = [
 		}));
 	}
 };
-customElements.get("eq-lock-dialog") || customElements.define("eq-lock-dialog", Nu);
+customElements.get("eq-lock-dialog") || customElements.define("eq-lock-dialog", zu);
 // src/components/eq-main-card.ts
-var Pu = "equinox", Fu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent.red.pink.purple.deep-purple.indigo.blue.light-blue.cyan.teal.green.light-green.lime.yellow.amber.orange.deep-orange.brown.light-grey.grey.dark-grey.blue-grey.black.white.primary-text.secondary-text.disabled".split(".")), Iu = [
+var Bu = "equinox", Vu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent.red.pink.purple.deep-purple.indigo.blue.light-blue.cyan.teal.green.light-green.lime.yellow.amber.orange.deep-orange.brown.light-grey.grey.dark-grey.blue-grey.black.white.primary-text.secondary-text.disabled".split(".")), Hu = [
 	{
 		key: "hasOverpowering",
 		icon: "mdi:flash-alert",
@@ -27105,7 +27303,7 @@ var Pu = "equinox", Fu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent
 		tone: "boost",
 		messageKeys: ["target_temp_timed_preset"]
 	}
-], Lu = {
+], Uu = {
 	safety_detected: {
 		icon: "mdi:thermometer-alert",
 		tone: "danger"
@@ -27194,64 +27392,64 @@ var Pu = "equinox", Fu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent
 		icon: "mdi:alert-box-outline",
 		tone: "warning"
 	}
-}, Ru = {
+}, Wu = {
 	preheating: {
 		icon: "mdi:radiator",
-		tone: K("preheating")
+		tone: q("preheating")
 	},
 	heat: {
 		icon: "mdi:radiator",
-		tone: K("heating")
+		tone: q("heating")
 	},
 	heating: {
 		icon: "mdi:radiator",
-		tone: K("heating")
+		tone: q("heating")
 	},
 	cool: {
 		icon: "mdi:hvac",
-		tone: K("cooling")
+		tone: q("cooling")
 	},
 	cooling: {
 		icon: "mdi:hvac",
-		tone: K("cooling")
+		tone: q("cooling")
 	},
 	drying: {
 		icon: "mdi:water-percent",
-		tone: K("drying")
+		tone: q("drying")
 	},
 	fan: {
 		icon: "mdi:fan",
-		tone: K("fan")
+		tone: q("fan")
 	},
-	idle: { tone: K("idle") },
+	idle: { tone: q("idle") },
 	defrosting: {
 		icon: "mdi:snowflake-melt",
-		tone: K("defrosting")
+		tone: q("defrosting")
 	}
 };
 function J(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
-function zu(e) {
+function Gu(e) {
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(255, Math.max(0, Math.round(t)));
 }
-function Bu(e) {
+function Ku(e) {
 	if (typeof e == "string" && e.trim() !== "") {
 		let t = e.trim();
-		return Fu.has(t) ? `var(--${t}-color)` : t;
+		return Vu.has(t) ? `var(--${t}-color)` : t;
 	}
 	if (!Array.isArray(e) || e.length < 3) return;
-	let [t, n, r] = e.map(zu);
+	let [t, n, r] = e.map(Gu);
 	if ([
 		t,
 		n,
 		r
 	].every((e) => e !== void 0)) return `rgb(${t}, ${n}, ${r})`;
 }
-function Vu(e) {
+function qu(e) {
 	if (Array.isArray(e) && e.length >= 3) {
-		let [t, n, r] = e.map(zu);
+		let [t, n, r] = e.map(Gu);
 		return [
 			t,
 			n,
@@ -27279,31 +27477,31 @@ function Vu(e) {
 		i,
 		a,
 		o
-	].map(zu);
+	].map(Gu);
 	if (s.every((e) => e !== void 0)) return {
 		r: s[0],
 		g: s[1],
 		b: s[2]
 	};
 }
-function Hu({ r: e, g: t, b: n }) {
+function Ju({ r: e, g: t, b: n }) {
 	let r = (e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	};
 	return r(e) * .2126 + r(t) * .7152 + r(n) * .0722;
 }
-function Uu(e, t) {
+function Yu(e, t) {
 	if (t !== void 0 && t < 70) return;
-	let n = Vu(e);
-	if (n) return Hu(n) > .42 ? "#111418" : "#ffffff";
+	let n = qu(e);
+	if (n) return Ju(n) > .42 ? "#111418" : "#ffffff";
 }
-function Wu(e) {
+function Xu(e) {
 	if (e == null || e === "") return;
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(100, Math.max(0, t));
 }
-var Gu = class extends E {
+var Zu = class extends E {
 	constructor(...e) {
 		super(...e), this._activeDialog = null, this._lockDialogOpen = !1, this._lockIsLocking = !1, this._regulationLoadKey = "", this._regulationMobileSectionMenuOpen = !1, this._regulationBrowserHistoryDepth = 0, this._browserHistoryInstanceId = `equinox-${Math.random().toString(36).slice(2)}`, this._syncingBrowserHistory = !1, this._handleBrowserPopState = (e) => {
 			let t = this._browserHistoryEntry(e.state);
@@ -29239,7 +29437,7 @@ var Gu = class extends E {
 		].join("|");
 	}
 	_browserHistoryEntry(e = window.history.state) {
-		let t = typeof e == "object" && e ? e[Pu] : void 0;
+		let t = typeof e == "object" && e ? e[Bu] : void 0;
 		if (typeof t != "object" || !t) return;
 		let n = t;
 		if (!(n.instanceId !== this._browserHistoryInstanceId || n.layer !== "history-dialog" && n.layer !== "schedule-dialog" && n.layer !== "regulation-dialog" && n.layer !== "sensor-more-info-dialog")) return {
@@ -29253,7 +29451,7 @@ var Gu = class extends E {
 	_browserHistoryState(e) {
 		return {
 			...typeof window.history.state == "object" && window.history.state !== null ? window.history.state : {},
-			[Pu]: {
+			[Bu]: {
 				instanceId: this._browserHistoryInstanceId,
 				...e
 			}
@@ -29261,7 +29459,7 @@ var Gu = class extends E {
 	}
 	_clearBrowserHistoryState() {
 		let e = typeof window.history.state == "object" && window.history.state !== null ? { ...window.history.state } : {};
-		delete e[Pu], window.history.replaceState(e, "", window.location.href);
+		delete e[Bu], window.history.replaceState(e, "", window.location.href);
 	}
 	_sameBrowserHistoryEntry(e) {
 		let t = this._browserHistoryEntry();
@@ -29301,7 +29499,7 @@ var Gu = class extends E {
 		!this._syncingBrowserHistory && this._browserHistoryEntry()?.layer === "history-dialog" ? (this._activeDialog = null, this._clearBrowserHistoryState()) : this._activeDialog = null;
 	}
 	_scheduleMenuAvailable() {
-		return hc(this.hass, this.config);
+		return gc(this.hass, this.config);
 	}
 	_openScheduleDialog() {
 		this._activeDialog = "schedule", this._activeMessageKey = void 0, this._pushScheduleDialogState();
@@ -29610,7 +29808,7 @@ var Gu = class extends E {
     `;
 	}
 	_cardStyle() {
-		let e = Bu(this.config?.card_background_color), t = Wu(this.config?.card_background_opacity), n = Uu(this.config?.card_background_color, t), r = e && t !== void 0 ? `color-mix(in srgb, ${e} ${t}%, transparent)` : e || (t === void 0 ? void 0 : `color-mix(in srgb, var(--equinox-card-bg) ${t}%, transparent)`), i = [];
+		let e = Ku(this.config?.card_background_color), t = Xu(this.config?.card_background_opacity), n = Yu(this.config?.card_background_color, t), r = e && t !== void 0 ? `color-mix(in srgb, ${e} ${t}%, transparent)` : e || (t === void 0 ? void 0 : `color-mix(in srgb, var(--equinox-card-bg) ${t}%, transparent)`), i = [];
 		return r && (i.push(`--equinox-config-card-bg: ${r}`), i.push(`--equinox-card-surface-bg: ${r}`), i.push(`--equinox-mode-control-bg: ${r}`)), n && i.push(`--equinox-card-surface-text-color: ${n}`), i.length > 0 ? `${i.join("; ")};` : "";
 	}
 	_language() {
@@ -29873,21 +30071,21 @@ var Gu = class extends E {
 		let n = e ?? "";
 		if (n === "preheating" || n === "heat" || n === "heating") return {
 			icon: "mdi:radiator",
-			tone: K(n === "preheating" ? "preheating" : "heating")
+			tone: q(n === "preheating" ? "preheating" : "heating")
 		};
 		if (n === "cool" || n === "cooling") return {
 			icon: "mdi:hvac",
-			tone: K("cooling")
+			tone: q("cooling")
 		};
 		if (t === "heat") return {
 			icon: "mdi:radiator-disabled",
-			tone: K("idle")
+			tone: q("idle")
 		};
 		if (t === "cool") return {
 			icon: "mdi:hvac-off",
-			tone: K("idle")
+			tone: q("idle")
 		};
-		let r = e ? Ru[e] : void 0, i = r?.icon || (t ? this._hvacIcon(t) : "");
+		let r = e ? Wu[e] : void 0, i = r?.icon || (t ? this._hvacIcon(t) : "");
 		return i ? {
 			icon: i,
 			tone: r?.tone ?? this._modeTone(t)
@@ -29896,10 +30094,10 @@ var Gu = class extends E {
 	_renderEvents() {
 		let e = this.viewModel?.vt?.events, t = this.viewModel?.vt?.messages ?? [];
 		if (!e || this.config?.show_events === !1) return [];
-		let n = new Set(Iu.filter((e) => e.key === "hasTimer").flatMap((e) => e.messageKeys ?? [])), r = t.map((e) => {
+		let n = new Set(Hu.filter((e) => e.key === "hasTimer").flatMap((e) => e.messageKeys ?? [])), r = t.map((e) => {
 			let t = n.has(e.key) ? (e) => this._openBoost(e) : void 0;
 			return this._renderMessageIcon(e, t);
-		}), i = Iu.filter((n) => {
+		}), i = Hu.filter((n) => {
 			let r = n.messageKeys ?? [];
 			return e[n.key] && !r.some((e) => t.some((t) => t.key === e));
 		}).map((e) => {
@@ -29954,7 +30152,7 @@ var Gu = class extends E {
     `;
 	}
 	_messageIcon(e) {
-		return Lu[e] ?? {
+		return Uu[e] ?? {
 			icon: "mdi:information-outline",
 			tone: "info"
 		};
@@ -30426,15 +30624,15 @@ var Gu = class extends E {
 		if (e === "cooling" || e === "cool") return "cool";
 	}
 	_modeTone(e) {
-		return e ? Ac({
+		return e ? V({
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultTone: nc[e]
+			defaultTone: rc[e]
 		}) : "";
 	}
 	_presetTone(e) {
-		return this.viewModel?.climate.availability === "available" ? Ac({
+		return this.viewModel?.climate.availability === "available" ? V({
 			config: this.config,
 			family: "preset",
 			mode: e,
@@ -30446,24 +30644,24 @@ var Gu = class extends E {
 		return e === "frost" && t !== "heat" && t !== "off";
 	}
 	_visibleHvacModes() {
-		return V({
+		return H({
 			config: this.config,
 			family: "hvac",
 			modes: this.viewModel?.climate.hvacModes ?? [],
-			standardOrder: ec
+			standardOrder: tc
 		});
 	}
 	_visiblePresetModes() {
-		return V({
+		return H({
 			config: this.config,
 			family: "preset",
 			modes: this.viewModel?.climate.presetModes ?? [],
-			standardOrder: rc
+			standardOrder: ic
 		}).filter((e) => e !== "none" && !this._hidePreset(e));
 	}
 	_visibleFanModes() {
-		let e = this.viewModel?.vt?.fan.kind === "legacy" ? lc : this.viewModel?.climate.fanModes ?? [];
-		return V({
+		let e = this.viewModel?.vt?.fan.kind === "legacy" ? uc : this.viewModel?.climate.fanModes ?? [];
+		return H({
 			config: this.config,
 			family: "fan",
 			modes: e,
@@ -30471,7 +30669,7 @@ var Gu = class extends E {
 		});
 	}
 	_visibleSwingModes() {
-		return V({
+		return H({
 			config: this.config,
 			family: "swing",
 			modes: this.viewModel?.climate.swingModes ?? [],
@@ -30479,7 +30677,7 @@ var Gu = class extends E {
 		});
 	}
 	_visibleSwingHorizontalModes() {
-		return V({
+		return H({
 			config: this.config,
 			family: "swing_horizontal",
 			modes: this.viewModel?.climate.swingHorizontalModes ?? [],
@@ -30496,14 +30694,14 @@ var Gu = class extends E {
 			config: this.config,
 			family: "fan",
 			mode: e,
-			defaultIcon: cc[e] ?? "mdi:fan"
+			defaultIcon: lc[e] ?? "mdi:fan"
 		}) ?? "mdi:fan" : "mdi:fan";
 	}
 	_fanRailTone() {
 		if (this.viewModel?.climate.availability !== "available") return "off";
 		if (this.viewModel?.vt?.fan.kind === "plugin") return this.viewModel.vt.fan.isEnabled ? "fan-auto" : "fan-off";
 		let e = this._activeFanDisplayMode();
-		return e ? Ac({
+		return e ? V({
 			config: this.config,
 			family: "fan",
 			mode: e,
@@ -30513,7 +30711,7 @@ var Gu = class extends E {
 	_swingRailTone() {
 		if (this.viewModel?.climate.availability !== "available") return "off";
 		let e = this.viewModel?.climate.swingMode ?? this.viewModel?.climate.swingHorizontalMode, t = this.viewModel?.climate.swingMode ? "swing" : "swing_horizontal";
-		return e ? Ac({
+		return e ? V({
 			config: this.config,
 			family: t,
 			mode: e,
@@ -30526,7 +30724,7 @@ var Gu = class extends E {
 	}
 	_fanLabel() {
 		let e = this._activeFanDisplayMode();
-		return this.viewModel?.vt?.fan.kind === "plugin" ? e ?? z(this._language(), this.viewModel.vt.fan.isEnabled ? "main.fan.plugin_enabled" : "main.fan.plugin_disabled") : e ? kc({
+		return this.viewModel?.vt?.fan.kind === "plugin" ? e ?? z(this._language(), this.viewModel.vt.fan.isEnabled ? "main.fan.plugin_enabled" : "main.fan.plugin_disabled") : e ? Ac({
 			config: this.config,
 			language: this._language(),
 			family: "fan",
@@ -30539,17 +30737,17 @@ var Gu = class extends E {
 			config: this.config,
 			family: "swing",
 			mode: e,
-			defaultIcon: oc[e] ?? "mdi:arrow-oscillating"
+			defaultIcon: sc[e] ?? "mdi:arrow-oscillating"
 		}) ?? "mdi:arrow-oscillating" : t ? B({
 			config: this.config,
 			family: "swing_horizontal",
 			mode: t,
-			defaultIcon: sc[t] ?? oc[t] ?? "mdi:arrow-expand-horizontal"
+			defaultIcon: cc[t] ?? sc[t] ?? "mdi:arrow-expand-horizontal"
 		}) ?? "mdi:arrow-expand-horizontal" : "mdi:arrow-oscillating";
 	}
 	_swingLabel() {
 		let e = this.viewModel?.climate.swingMode ?? this.viewModel?.climate.swingHorizontalMode, t = this.viewModel?.climate.swingMode ? "swing" : "swing_horizontal";
-		return e ? kc({
+		return e ? Ac({
 			config: this.config,
 			language: this._language(),
 			family: t,
@@ -30557,7 +30755,7 @@ var Gu = class extends E {
 		}) : z(this._language(), "main.swing.unavailable");
 	}
 	_hvacLabel(e) {
-		return !e || this.viewModel?.climate.availability !== "available" ? z(this._language(), "main.status.unavailable") : kc({
+		return !e || this.viewModel?.climate.availability !== "available" ? z(this._language(), "main.status.unavailable") : Ac({
 			config: this.config,
 			language: this._language(),
 			family: "hvac",
@@ -30565,7 +30763,7 @@ var Gu = class extends E {
 		});
 	}
 	_presetLabel(e) {
-		return kc({
+		return Ac({
 			config: this.config,
 			language: this._language(),
 			family: "preset",
@@ -30577,7 +30775,7 @@ var Gu = class extends E {
 			config: this.config,
 			family: "hvac",
 			mode: e,
-			defaultIcon: tc[e] ?? "mdi:thermostat"
+			defaultIcon: nc[e] ?? "mdi:thermostat"
 		}) ?? "mdi:thermostat";
 	}
 	_presetIcon(e) {
@@ -30585,7 +30783,7 @@ var Gu = class extends E {
 			config: this.config,
 			family: "preset",
 			mode: e,
-			defaultIcon: ic[e] ?? "mdi:tune-variant"
+			defaultIcon: ac[e] ?? "mdi:tune-variant"
 		}) ?? "mdi:tune-variant";
 	}
 	_formatCurrentTemp() {
@@ -30807,23 +31005,23 @@ var Gu = class extends E {
 		this.viewModel.vt.lock.isLocked ? ll(e) : cl(e);
 	}
 };
-customElements.get("eq-main-card") || customElements.define("eq-main-card", Gu);
+customElements.get("eq-main-card") || customElements.define("eq-main-card", Zu);
 // src/data/format.ts
-var Ku = /* @__PURE__ */ new Set(["unknown", "unavailable"]);
-function qu(e) {
-	return e == null || typeof e == "string" && Ku.has(e);
+var Qu = /* @__PURE__ */ new Set(["unknown", "unavailable"]);
+function $u(e) {
+	return e == null || typeof e == "string" && Qu.has(e);
 }
 function Y(e) {
-	if (!(qu(e) || typeof e != "string" || e.trim() === "")) return e;
+	if (!($u(e) || typeof e != "string" || e.trim() === "")) return e;
 }
 function X(e) {
-	if (qu(e)) return;
+	if ($u(e)) return;
 	if (typeof e == "number") return Number.isFinite(e) ? e : void 0;
 	if (typeof e != "string" || e.trim() === "") return;
 	let t = Number(e);
 	return Number.isFinite(t) ? t : void 0;
 }
-function Ju(e) {
+function ed(e) {
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string" && e.trim() !== "") : [];
 }
 function Z(...e) {
@@ -30836,57 +31034,57 @@ function Q(e) {
 function $(e, t) {
 	return t.reduce((e, t) => Q(e)?.[t], e);
 }
-function Yu(e) {
+function td(e) {
 	return e === !0;
 }
-function Xu(e) {
+function nd(e) {
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string" && e.trim() !== "") : typeof e == "string" && e.trim() !== "" ? [e] : [];
 }
-function Zu(e) {
+function rd(e) {
 	return e === "safety_detected" || e === "heating_failure" || e === "cooling_failure" ? "danger" : e === "overpowering_detected" || e === "not_initialized" ? "alert" : "info";
 }
-function Qu(e) {
+function id(e) {
 	return {
-		isPresenceConfigured: Yu(e.is_presence_configured),
-		isPowerConfigured: Yu(e.is_power_configured),
-		isMotionConfigured: Yu(e.is_motion_configured),
-		isWindowConfigured: Yu(e.is_window_configured),
-		isWindowAutoConfigured: Yu(e.is_window_auto_configured),
-		isSafetyConfigured: Yu(e.is_safety_configured),
-		isLockConfigured: Yu(e.is_lock_configured),
-		isHeatingFailureDetectionConfigured: Yu(e.is_heating_failure_detection_configured),
-		isRepairIncorrectStateConfigured: Yu(e.is_repair_incorrect_state_configured)
+		isPresenceConfigured: td(e.is_presence_configured),
+		isPowerConfigured: td(e.is_power_configured),
+		isMotionConfigured: td(e.is_motion_configured),
+		isWindowConfigured: td(e.is_window_configured),
+		isWindowAutoConfigured: td(e.is_window_auto_configured),
+		isSafetyConfigured: td(e.is_safety_configured),
+		isLockConfigured: td(e.is_lock_configured),
+		isHeatingFailureDetectionConfigured: td(e.is_heating_failure_detection_configured),
+		isRepairIncorrectStateConfigured: td(e.is_repair_incorrect_state_configured)
 	};
 }
-function $u(e) {
+function ad(e) {
 	let t = Y($(e, ["configuration", "type"])), n = [];
 	return (e.is_over_switch === !0 || t === "over_switch") && n.push("over_switch"), (e.is_over_valve === !0 || t === "over_valve") && n.push("over_valve"), (e.is_over_climate === !0 || t === "over_climate") && n.push("over_climate"), ($(e, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0 || $(e, ["configuration", "have_valve_regulation"]) === !0) && n.push("over_climate_valve"), n;
 }
-var ed = /* @__PURE__ */ new Set([
+var od = /* @__PURE__ */ new Set([
 	"hvac_off_auto_start_stop",
 	"hvac_fan_only_auto_start_stop",
 	"hvac_dry_auto_start_stop"
-]), td = /* @__PURE__ */ new Set([
+]), sd = /* @__PURE__ */ new Set([
 	"off",
 	"fan_only",
 	"dry"
 ]);
-function nd(e, t, n) {
-	let r = Xu($(e, ["specific_states", "messages"]));
-	return n && ed.has(n) && r.push(n), $(e, ["safety_manager", "safety_state"]) === "on" && r.push("safety_detected"), $(e, ["heating_failure_detection_manager", "heating_failure_state"]) === "on" && r.push("heating_failure"), $(e, ["heating_failure_detection_manager", "cooling_failure_state"]) === "on" && r.push("cooling_failure"), $(e, ["power_manager", "overpowering_state"]) === "on" && r.push("overpowering_detected"), id(e, t) && r.push("smartpi_calibration"), [...new Set(r)].map((e) => ({
+function cd(e, t, n) {
+	let r = nd($(e, ["specific_states", "messages"]));
+	return n && od.has(n) && r.push(n), $(e, ["safety_manager", "safety_state"]) === "on" && r.push("safety_detected"), $(e, ["heating_failure_detection_manager", "heating_failure_state"]) === "on" && r.push("heating_failure"), $(e, ["heating_failure_detection_manager", "cooling_failure_state"]) === "on" && r.push("cooling_failure"), $(e, ["power_manager", "overpowering_state"]) === "on" && r.push("overpowering_detected"), ud(e, t) && r.push("smartpi_calibration"), [...new Set(r)].map((e) => ({
 		key: e,
-		severity: Zu(e)
+		severity: rd(e)
 	}));
 }
-function rd(e) {
+function ld(e) {
 	return Z(Y($(e, ["configuration", "proportional_function"])), Y($(e, ["vtherm_over_valve", "function"])), Y($(e, [
 		"vtherm_over_climate_valve",
 		"valve_regulation",
 		"function"
 	])), Y($(e, ["specific_states", "proportional_function"])));
 }
-function id(e, t) {
-	let n = rd(e)?.toLowerCase(), r = Y($(e, ["specific_states", "regulation_diagnostics"])), i = r ? t.states[r]?.attributes : void 0;
+function ud(e, t) {
+	let n = ld(e)?.toLowerCase(), r = Y($(e, ["specific_states", "regulation_diagnostics"])), i = r ? t.states[r]?.attributes : void 0;
 	if (n !== "smartpi" || $(i, ["schema_version"]) !== 2) return !1;
 	let a = Y($(i, [
 		"live",
@@ -30899,13 +31097,13 @@ function id(e, t) {
 	]))?.trim().toLowerCase();
 	return a === "calibration" || o !== void 0 && o !== "idle";
 }
-function ad(e, t) {
-	return e !== void 0 && e.entity_id.startsWith(`${t}.`) && !qu(e.state);
+function dd(e, t) {
+	return e !== void 0 && e.entity_id.startsWith(`${t}.`) && !$u(e.state);
 }
-function od(e, t, n) {
-	let r = n.attributes, i = Q(r.specific_states), a = $u(r);
+function fd(e, t, n) {
+	let r = n.attributes, i = Q(r.specific_states), a = ad(r);
 	if (!(a.length > 0 || i !== void 0 || Q(r.configuration) !== void 0)) return;
-	let o = Qu(r), s = Z(X($(r, ["vtherm_over_switch", "power_percent"])), X($(r, [
+	let o = id(r), s = Z(X($(r, ["vtherm_over_switch", "power_percent"])), X($(r, [
 		"vtherm_over_climate",
 		"valve_regulation",
 		"power_percent"
@@ -30913,13 +31111,13 @@ function od(e, t, n) {
 		"vtherm_over_climate_valve",
 		"valve_regulation",
 		"valve_open_percent"
-	])), X(r.valve_open_percent)), l = $(r, ["timed_preset_manager", "is_active"]) === !0, u = Z($(r, ["lock_manager", "is_locked"]) === !0 || void 0, $(r, ["specific_states", "is_locked"]) === !0 || void 0) === !0, d = Z(Y($(r, ["specific_states", "hvac_mode_reason"])), Y($(r, ["specific_states", "hvac_off_reason"]))), f = nd(r, t, d), p = Y($(r, ["vtherm_over_climate", "auto_fan_mode"])), m = Y($(r, ["vtherm_over_climate", "current_auto_fan_mode"])), h = Array.isArray(r.auto_fan) ? void 0 : Q(r.auto_fan), g = h ? "plugin" : p !== void 0 || m !== void 0 ? "legacy" : "none", _ = e.auto_fan_enable_entity ? t.states[e.auto_fan_enable_entity] : void 0, v = ad(_, "switch"), y = Q(r.auto_start_stop_manager), ee = e.auto_start_stop_enable_entity ? t.states[e.auto_start_stop_enable_entity] : void 0, te = e.auto_start_stop_stop_mode_entity ? t.states[e.auto_start_stop_stop_mode_entity] : void 0, b = Ju(te?.attributes.options).filter((e) => td.has(e)), x = e.power_entity ? t.states[e.power_entity] : void 0, ne = Y($(r, ["requested_state", "hvac_mode"]));
+	])), X(r.valve_open_percent)), l = $(r, ["timed_preset_manager", "is_active"]) === !0, u = Z($(r, ["lock_manager", "is_locked"]) === !0 || void 0, $(r, ["specific_states", "is_locked"]) === !0 || void 0) === !0, d = Z(Y($(r, ["specific_states", "hvac_mode_reason"])), Y($(r, ["specific_states", "hvac_off_reason"]))), f = cd(r, t, d), p = Y($(r, ["vtherm_over_climate", "auto_fan_mode"])), m = Y($(r, ["vtherm_over_climate", "current_auto_fan_mode"])), h = Array.isArray(r.auto_fan) ? void 0 : Q(r.auto_fan), g = h ? "plugin" : p !== void 0 || m !== void 0 ? "legacy" : "none", _ = e.auto_fan_enable_entity ? t.states[e.auto_fan_enable_entity] : void 0, v = dd(_, "switch"), y = Q(r.auto_start_stop_manager), ee = e.auto_start_stop_enable_entity ? t.states[e.auto_start_stop_enable_entity] : void 0, te = e.auto_start_stop_stop_mode_entity ? t.states[e.auto_start_stop_stop_mode_entity] : void 0, b = ed(te?.attributes.options).filter((e) => sd.has(e)), x = e.power_entity ? t.states[e.power_entity] : void 0, ne = Y($(r, ["requested_state", "hvac_mode"]));
 	return {
 		isVt: !0,
 		types: a,
 		configuration: {
 			type: Y($(r, ["configuration", "type"])),
-			proportionalFunction: rd(r),
+			proportionalFunction: ld(r),
 			haveValveRegulation: $(r, ["configuration", "have_valve_regulation"]) === !0 || $(r, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0
 		},
 		flags: o,
@@ -30972,8 +31170,8 @@ function od(e, t, n) {
 			stopMode: Y(y?.auto_start_stop_stop_mode),
 			stopModeOptions: b,
 			hvacModeReason: d,
-			enableEntityAvailable: ad(ee, "switch"),
-			stopModeEntityAvailable: ad(te, "select")
+			enableEntityAvailable: dd(ee, "switch"),
+			stopModeEntityAvailable: dd(te, "select")
 		},
 		specificStates: i,
 		currentState: Q(r.current_state),
@@ -30989,22 +31187,22 @@ function od(e, t, n) {
 	};
 }
 // src/data/climate-state.ts
-function sd(e) {
+function pd(e) {
 	return typeof e == "object" && e ? e : void 0;
 }
-function cd(e, t) {
-	return t.reduce((e, t) => sd(e)?.[t], e);
+function md(e, t) {
+	return t.reduce((e, t) => pd(e)?.[t], e);
 }
-function ld(e) {
+function hd(e) {
 	return e.state === "unavailable" ? "unavailable" : e.state === "unknown" ? "unknown" : "available";
 }
-function ud(e, t, n) {
+function gd(e, t, n) {
 	return Z(X(n.humidity), e.humidity_entity ? X(t.states[e.humidity_entity]?.state) : void 0);
 }
-function dd(e, t) {
+function _d(e, t) {
 	if (!e.temperature_entity) return;
 	let n = t.states[e.temperature_entity]?.state;
-	if (!n || qu(n)) return;
+	if (!n || $u(n)) return;
 	let r = parseFloat(n);
 	if (!Number.isFinite(r)) return;
 	let i = n.indexOf(".");
@@ -31014,7 +31212,7 @@ function dd(e, t) {
 		entityId: e.temperature_entity
 	};
 }
-function fd(e, t) {
+function vd(e, t) {
 	if (!e.power_entity) return {};
 	let n = t.states[e.power_entity];
 	return {
@@ -31022,70 +31220,70 @@ function fd(e, t) {
 		instantPowerUnit: Y(n?.attributes.unit_of_measurement)
 	};
 }
-function pd(e, t, n) {
-	let r = n.attributes, i = dd(e, t), a = Z(qu(n.state) ? void 0 : n.state, Y(r.hvac_mode), Y(cd(r, ["current_state", "hvac_mode"]))), o = Z(Y(r.preset_mode), Y(cd(r, ["current_state", "preset"]))), s = a === "cool" && o === "frost" ? "none" : o;
+function yd(e, t, n) {
+	let r = n.attributes, i = _d(e, t), a = Z($u(n.state) ? void 0 : n.state, Y(r.hvac_mode), Y(md(r, ["current_state", "hvac_mode"]))), o = Z(Y(r.preset_mode), Y(md(r, ["current_state", "preset"]))), s = a === "cool" && o === "frost" ? "none" : o;
 	return {
 		entityId: n.entity_id,
 		name: e.name ?? Y(r.friendly_name),
-		availability: ld(n),
+		availability: hd(n),
 		hvacMode: a,
 		hvacAction: Y(r.hvac_action),
-		targetTemperature: Z(X(r.temperature), X(cd(r, ["current_state", "target_temperature"]))),
+		targetTemperature: Z(X(r.temperature), X(md(r, ["current_state", "target_temperature"]))),
 		currentTemperature: i?.value ?? X(r.current_temperature),
 		currentTemperatureDecimals: i?.decimals,
 		temperatureEntityId: i?.entityId,
-		currentHumidity: ud(e, t, r),
-		hvacModes: Ju(r.hvac_modes),
-		presetModes: Ju(r.preset_modes),
+		currentHumidity: gd(e, t, r),
+		hvacModes: ed(r.hvac_modes),
+		presetModes: ed(r.preset_modes),
 		presetMode: s,
 		fanMode: Y(r.fan_mode),
-		fanModes: Ju(r.fan_modes),
+		fanModes: ed(r.fan_modes),
 		swingMode: Y(r.swing_mode),
-		swingModes: Ju(r.swing_modes),
+		swingModes: ed(r.swing_modes),
 		swingHorizontalMode: Y(r.swing_horizontal_mode),
-		swingHorizontalModes: Ju(r.swing_horizontal_modes),
+		swingHorizontalModes: ed(r.swing_horizontal_modes),
 		minTemp: X(r.min_temp),
 		maxTemp: X(r.max_temp),
-		targetTempStep: Z(X(r.target_temp_step), X(cd(r, ["configuration", "target_temperature_step"])), .5),
+		targetTempStep: Z(X(r.target_temp_step), X(md(r, ["configuration", "target_temperature_step"])), .5),
 		targetTemperatureRange: {
 			low: X(r.target_temp_low),
 			high: X(r.target_temp_high)
 		},
-		...fd(e, t)
+		...vd(e, t)
 	};
 }
-function md(e, t, n) {
+function bd(e, t, n) {
 	return {
-		climate: pd(e, t, n),
-		vt: od(e, t, n)
+		climate: yd(e, t, n),
+		vt: fd(e, t, n)
 	};
 }
 // src/data/config.ts
-function hd(e) {
+function xd(e) {
 	return typeof e == "string";
 }
-function gd(e, t) {
-	return hd(t) && e.includes(t);
+function Sd(e, t) {
+	return xd(t) && e.includes(t);
 }
-function _d(e) {
+function Cd(e) {
 	return e.startsWith("climate.");
 }
-function vd(e) {
+function wd(e) {
 	if (!Array.isArray(e)) return;
-	let t = [...new Set(e.filter(hd).map((e) => e.trim()).filter((e) => e.length > 0))];
+	let t = [...new Set(e.filter(xd).map((e) => e.trim()).filter((e) => e.length > 0))];
 	return t.length > 0 ? t : void 0;
 }
-function yd(e) {
+function Td(e) {
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(255, Math.max(0, Math.round(t)));
 }
-function bd(e) {
+function Ed(e) {
 	if (typeof e == "string") {
 		let t = e.trim();
 		return t.length > 0 ? t : void 0;
 	}
 	if (!Array.isArray(e) || e.length < 3) return;
-	let [t, n, r] = e.map(yd);
+	let [t, n, r] = e.map(Td);
 	return [
 		t,
 		n,
@@ -31096,61 +31294,61 @@ function bd(e) {
 		r
 	] : void 0;
 }
-function xd(e) {
+function Dd(e) {
 	if (e == null || e === "") return;
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(100, Math.max(0, t));
 }
-function Sd(e) {
+function Od(e) {
 	let t = {
 		...Uc,
 		...e,
-		type: Ks
+		type: qs
 	};
-	if (delete t.card_height, !hd(t.entity) || t.entity.trim() === "") return {
+	if (delete t.card_height, !xd(t.entity) || t.entity.trim() === "") return {
 		config: t,
 		error: "missing_entity"
 	};
-	if (t.entity = t.entity.trim(), !_d(t.entity)) return {
+	if (t.entity = t.entity.trim(), !Cd(t.entity)) return {
 		config: t,
 		error: "invalid_entity"
 	};
-	if (!gd(Lc, t.theme)) return {
+	if (!Sd(Lc, t.theme)) return {
 		config: t,
 		error: "invalid_theme"
 	};
-	if (!gd(Rc, t.display_mode)) return {
+	if (!Sd(Rc, t.display_mode)) return {
 		config: t,
 		error: "invalid_display_mode"
 	};
-	if (!gd(zc, t.primary_display)) return {
+	if (!Sd(zc, t.primary_display)) return {
 		config: t,
 		error: "invalid_primary_display"
 	};
-	if (t.setpoint_selector === void 0 && typeof t.use_temperature_popup == "boolean" && (t.setpoint_selector = t.use_temperature_popup ? "slider" : "buttons"), delete t.use_temperature_popup, !gd(Bc, t.setpoint_selector)) return {
+	if (t.setpoint_selector === void 0 && typeof t.use_temperature_popup == "boolean" && (t.setpoint_selector = t.use_temperature_popup ? "slider" : "buttons"), delete t.use_temperature_popup, !Sd(Bc, t.setpoint_selector)) return {
 		config: t,
 		error: "invalid_setpoint_selector"
 	};
-	if (!gd(Vc, t.additional_dashboards)) return {
+	if (!Sd(Vc, t.additional_dashboards)) return {
 		config: t,
 		error: "invalid_additional_dashboards"
 	};
-	if (!gd(Hc, t.state_icons_layout)) return {
+	if (!Sd(Hc, t.state_icons_layout)) return {
 		config: t,
 		error: "invalid_state_icons_layout"
 	};
-	let n = bd(t.card_background_color);
+	let n = Ed(t.card_background_color);
 	n ? t.card_background_color = n : delete t.card_background_color;
-	let r = xd(t.card_background_opacity);
+	let r = Dd(t.card_background_opacity);
 	r === void 0 ? delete t.card_background_opacity : t.card_background_opacity = r;
-	let i = vd(t.hidden_hvac_modes), a = vd(t.hidden_preset_modes);
+	let i = wd(t.hidden_hvac_modes), a = wd(t.hidden_preset_modes);
 	i ? t.hidden_hvac_modes = i : delete t.hidden_hvac_modes, a ? t.hidden_preset_modes = a : delete t.hidden_preset_modes;
 	let o = jc(t.mode_customizations);
 	return o ? t.mode_customizations = o : delete t.mode_customizations, { config: t };
 }
 // src/equinox-card.ts
-Ws(Js);
-var Cd = {
+Gs(Ys);
+var kd = {
 	bg: "Карта на Lovelace за Versatile Thermostat и стандартни климатични елементи.",
 	ca: "Lovelace card for Versatile Thermostat and standard climate entities.",
 	zh: "适用于 Versatile Thermostat 和标准气候实体的 Lovelace 卡片。",
@@ -31172,16 +31370,16 @@ var Cd = {
 	ru: "Карточка Lovelace для Versatile Thermostat и стандартных сущностей климата.",
 	sk: "Karta Lovelace pre Versatile Thermostat a štandardné klimatizačné entity."
 };
-function wd(e) {
-	return Cd[e.toLowerCase().split("-")[0] || "en"] ?? Cd.en;
+function Ad(e) {
+	return kd[e.toLowerCase().split("-")[0] || "en"] ?? kd.en;
 }
-function Td(e, t) {
+function jd(e, t) {
 	return t.split(".")[0] !== "climate" || !e.states[t] ? null : { config: {
-		type: Ks,
+		type: qs,
 		entity: t
 	} };
 }
-var Ed = class extends E {
+var Md = class extends E {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -31214,12 +31412,12 @@ var Ed = class extends E {
 	}
 	static getStubConfig(e) {
 		return {
-			type: Ks,
+			type: qs,
 			entity: Object.keys(e?.states ?? {}).find((e) => e.startsWith("climate.")) ?? "climate.example"
 		};
 	}
 	setConfig(e) {
-		this._validation = Sd(e);
+		this._validation = Od(e);
 	}
 	willUpdate() {
 		this._viewModel = this._buildViewModel();
@@ -31257,7 +31455,7 @@ var Ed = class extends E {
 	_buildViewModel() {
 		if (!this.hass || !this._validation || this._validation.error) return;
 		let e = this._validation.config, t = this.hass.states[e.entity];
-		if (t) return md(e, this.hass, t);
+		if (t) return bd(e, this.hass, t);
 	}
 	_renderMessage(e, t = !1) {
 		return C`
@@ -31267,16 +31465,16 @@ var Ed = class extends E {
     `;
 	}
 };
-customElements.get("equinox-card") || customElements.define(qs, Ed), window.customCards = window.customCards ?? [];
-var Dd = window.customCards;
-Dd.filter((e) => e.type === "equinox-card" || e.type === "custom:equinox-card" || e.name === "Equinox").forEach((e) => {
-	Dd.splice(Dd.indexOf(e), 1);
-}), Dd.push({
-	type: qs,
-	name: Gs,
-	description: wd(navigator.language),
+customElements.get("equinox-card") || customElements.define(Js, Md), window.customCards = window.customCards ?? [];
+var Nd = window.customCards;
+Nd.filter((e) => e.type === "equinox-card" || e.type === "custom:equinox-card" || e.name === "Equinox").forEach((e) => {
+	Nd.splice(Nd.indexOf(e), 1);
+}), Nd.push({
+	type: Js,
+	name: Ks,
+	description: Ad(navigator.language),
 	preview: !0,
 	documentationURL: "https://github.com/KipK/equinox#readme",
-	getEntitySuggestion: Td
+	getEntitySuggestion: jd
 });
-export { Ed as EquinoxCard };
+export { Md as EquinoxCard };

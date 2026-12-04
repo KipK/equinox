@@ -177,6 +177,9 @@
         "hvac_action": "HVAC-toiminta"
       }
     },
+    "regulation": {
+      "note_details": "Lue lisää"
+    },
     "boost": {
       "title": "Väliaikainen tehonkohennos",
       "duration": "Kesto minuutteina",

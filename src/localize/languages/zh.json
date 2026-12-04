@@ -177,6 +177,9 @@
         "hvac_action": "空调动作"
       }
     },
+    "regulation": {
+      "note_details": "了解更多"
+    },
     "boost": {
       "title": "临时加速",
       "duration": "持续时间（分钟）",

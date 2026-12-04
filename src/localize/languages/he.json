@@ -177,6 +177,9 @@
         "hvac_action": "פעולת HVAC"
       }
     },
+    "regulation": {
+      "note_details": "מידע נוסף"
+    },
     "boost": {
       "title": "הגברה זמנית",
       "duration": "משך בדקות",

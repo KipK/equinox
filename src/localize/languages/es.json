@@ -177,6 +177,9 @@
         "hvac_action": "Acción HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Más información"
+    },
     "boost": {
       "title": "Impulso temporal",
       "duration": "Duración en minutos",

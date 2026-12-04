@@ -177,6 +177,9 @@
         "hvac_action": "Azione HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Scopri di più"
+    },
     "boost": {
       "title": "Potenziamento temporaneo",
       "duration": "Durata in minuti",

@@ -177,6 +177,9 @@
         "hvac_action": "HVAC action"
       }
     },
+    "regulation": {
+      "note_details": "Læs mere"
+    },
     "boost": {
       "title": "Temporary boost",
       "duration": "Duration in minutes",

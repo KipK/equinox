@@ -177,6 +177,9 @@
         "hvac_action": "Działanie HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Dowiedz się więcej"
+    },
     "boost": {
       "title": "Tymczasowe przyspieszenie",
       "duration": "Czas trwania w minutach",

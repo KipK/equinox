@@ -177,6 +177,9 @@
         "hvac_action": "Ενέργεια HVAC"
       }
     },
+    "regulation": {
+      "note_details": "Μάθετε περισσότερα"
+    },
     "boost": {
       "title": "Προσωρινή ενίσχυση",
       "duration": "Διάρκεια σε λεπτά",
