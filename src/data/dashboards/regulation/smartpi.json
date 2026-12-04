@@ -74,6 +74,7 @@
       "metrics.deadband_mode": "Mode deadband",
       "metrics.in_deadband": "Dans la bande morte",
       "metrics.deadband_integral_speed": "Vitesse de l'intégrale",
+      "metrics.deadband_proportional": "P dans la bande morte",
       "metrics.in_near_band": "Zone proche",
       "metrics.in_deadtime": "Fenêtre de temps mort",
       "metrics.saturation": "Saturation",
@@ -139,6 +140,8 @@
       "status.deadband.p_mode.deadband_frozen": "P gelée en zone morte",
       "status.deadband.p_mode.off": "P hors zone morte",
       "status.deadband.p_mode.deadzone_edge": "P au bord de la zone proche",
+      "status.deadband.p_mode.deadband_reduced": "P réduit dans la bande morte",
+      "status.deadband.p_mode.deadzone_reduced": "P réduit dans la zone proche",
       "status.saturation.NO_SAT": "Sans saturation",
       "status.saturation.SAT_HI": "Limite haute",
       "status.saturation.SAT_LO": "Limite basse",
@@ -355,7 +358,8 @@
       "status.calibration.result.cancelled": "Annulée",
       "metrics.calibration_last_request": "Dernière demande",
       "status.calibration.request.started": "Lancée",
-      "status.calibration.request.learning_stage": "Refusée : apprentissage initial en cours",
+      "status.calibration.request.started_pulse": "Lancée : impulsion de mesure",
+      "status.calibration.request.learning_stage": "Refusée : premier modèle en cours d'apprentissage",
       "status.calibration.request.paused": "Refusée : apprentissage en pause",
       "status.calibration.request.off": "Refusée : thermostat éteint",
       "status.calibration.request.in_progress": "Ignorée : une calibration est en cours",
@@ -381,6 +385,7 @@
       "status.calibration.automatic.not_needed": "Pas nécessaire",
       "status.calibration.automatic.waiting_days": "En attente : 3 jours après la mise à jour",
       "status.calibration.automatic.waiting_night": "En attente d'une nuit calme",
+      "status.calibration.automatic.waiting_night_unmeasured": "En attente d'une nuit calme (premier modèle non mesuré)",
       "status.calibration.automatic.in_progress": "En cours",
       "status.calibration.automatic.attempts_used": "Tentatives épuisées",
       "status.calibration.automatic.home_unknown": "Position du domicile inconnue",
@@ -532,6 +537,7 @@
       "metrics.deadband_mode": "Deadband mode",
       "metrics.in_deadband": "In dead band",
       "metrics.deadband_integral_speed": "Integral speed",
+      "metrics.deadband_proportional": "P in the deadband",
       "metrics.in_near_band": "Near band",
       "metrics.in_deadtime": "Dead time window",
       "metrics.saturation": "Saturation",
@@ -597,6 +603,8 @@
       "status.deadband.p_mode.deadband_frozen": "P frozen in deadband",
       "status.deadband.p_mode.off": "P outside deadband",
       "status.deadband.p_mode.deadzone_edge": "P at near-band edge",
+      "status.deadband.p_mode.deadband_reduced": "Reduced P in the deadband",
+      "status.deadband.p_mode.deadzone_reduced": "Reduced P in the near band",
       "status.saturation.NO_SAT": "No saturation",
       "status.saturation.SAT_HI": "Upper limit",
       "status.saturation.SAT_LO": "Lower limit",
@@ -813,7 +821,8 @@
       "status.calibration.result.cancelled": "Cancelled",
       "metrics.calibration_last_request": "Last request",
       "status.calibration.request.started": "Started",
-      "status.calibration.request.learning_stage": "Refused: initial learning in progress",
+      "status.calibration.request.started_pulse": "Started: measurement pulse",
+      "status.calibration.request.learning_stage": "Refused: first model being learned",
       "status.calibration.request.paused": "Refused: learning paused",
       "status.calibration.request.off": "Refused: thermostat off",
       "status.calibration.request.in_progress": "Ignored: a calibration is in progress",
@@ -839,6 +848,7 @@
       "status.calibration.automatic.not_needed": "Not needed",
       "status.calibration.automatic.waiting_days": "Waiting: 3 days after the update",
       "status.calibration.automatic.waiting_night": "Waiting for a quiet night",
+      "status.calibration.automatic.waiting_night_unmeasured": "Waiting for a quiet night (first model not measured)",
       "status.calibration.automatic.in_progress": "In progress",
       "status.calibration.automatic.attempts_used": "Attempts used",
       "status.calibration.automatic.home_unknown": "Home position unknown",
@@ -2973,6 +2983,16 @@
                   "tone": "muted",
                   "icon": "mdi:power"
                 },
+                "deadband_reduced": {
+                  "label_key": "status.deadband.p_mode.deadband_reduced",
+                  "tone": "info",
+                  "icon": "mdi:arrow-collapse-vertical"
+                },
+                "deadzone_reduced": {
+                  "label_key": "status.deadband.p_mode.deadzone_reduced",
+                  "tone": "info",
+                  "icon": "mdi:arrow-collapse-vertical"
+                },
                 "deadzone_edge": {
                   "label_key": "status.deadband.p_mode.deadzone_edge",
                   "tone": "info",
@@ -2993,6 +3013,31 @@
               "path": "live/analysis/control/deadband_integral_percent",
               "unit": "%",
               "digits": 0
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.deadband_proportional",
+              "source": "diagnostic",
+              "path": "live/analysis/control/deadband_proportional",
+              "align": "center",
+              "map": {
+                "true": {
+                  "label_key": "status.boolean.true",
+                  "tone": "info",
+                  "icon": "mdi:check-circle-outline"
+                },
+                "false": {
+                  "label_key": "status.boolean.false",
+                  "tone": "muted",
+                  "icon": "mdi:minus-circle-outline"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
             }
           ]
         },
@@ -4943,6 +4988,11 @@
                   "tone": "ok",
                   "icon": "mdi:check-circle-outline"
                 },
+                "started: measurement pulse": {
+                  "label_key": "status.calibration.request.started_pulse",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                },
                 "refused: learning stage": {
                   "label_key": "status.calibration.request.learning_stage",
                   "tone": "warning",
@@ -5018,6 +5068,11 @@
                 },
                 "waiting: quiet night": {
                   "label_key": "status.calibration.automatic.waiting_night",
+                  "tone": "info",
+                  "icon": "mdi:information-outline"
+                },
+                "waiting: quiet night (first model not measured)": {
+                  "label_key": "status.calibration.automatic.waiting_night_unmeasured",
                   "tone": "info",
                   "icon": "mdi:information-outline"
                 },

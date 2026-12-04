@@ -364,9 +364,9 @@ It also shows `live/analysis/control/near_band_source`, where the near band come
 (computed from the model, no response model, no outdoor temperature, heating model not
 reliable yet, heating slope too low, reset); an unknown code stays visible with neutral styling.
 The Calibration group reads
-`live/calibration/{state,pulses_done,result,last_request,last_time}`, the origin
+`live/calibration/{state,pulses_done,result,last_request,last_time}` (a request during the learning stage of the direct start reads **Started: measurement pulse**: one measurement pulse of the learning, not a calibration), the origin
 (`automatic`, shown once a result exists), the automatic calibration status
-(`automatic_status`), the interruptions (`interruptions`: the reason and time of the
+(`automatic_status`, including the wait for a quiet night while the first model of the mode is not measured), the interruptions (`interruptions`: the reason and time of the
 first one are shown), the reading
 against the values in use (`reading_a`/`in_force_a`, `reading_b`/`in_force_b`,
 `reading_lag_s`/`in_force_lag_s`, the latter being the anticipation horizon in use) and `corrected`
