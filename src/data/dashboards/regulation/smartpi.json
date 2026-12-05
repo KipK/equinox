@@ -212,6 +212,8 @@
       "status.learning.transient_b": "Stabilisation avant une mesure de B",
       "status.learning.water_too_cold": "Eau trop froide : mesure ignorée",
       "status.learning.water_output_limited": "Puissance de l'émetteur limitée : mesure ignorée",
+      "status.learning.b_late": "Refroidissement trop avancé : fin des mesures de B jusqu'à la prochaine coupure",
+      "status.learning.b_unobserved": "Refroidissement commencé pendant un arrêt : mesures de B à la prochaine coupure",
       "notes.command.integral": "L'intégrale corrige les écarts persistants à l'échelle de quelques heures.",
       "notes.command.integral.details": "Sa correction est conservée pendant les reprises tant que la température progresse. Si la reprise ne rapproche plus la température de la consigne, elle reprend progressivement son action ; près de la consigne, elle peut se décharger malgré une saturation due au terme proportionnel.",
       "graphs.command.integral": "Évolution de l'intégrale",
@@ -694,6 +696,8 @@
       "status.learning.transient_b": "Settling before a B measurement",
       "status.learning.water_too_cold": "Water too cold: measure skipped",
       "status.learning.water_output_limited": "Emitter output limited: measure skipped",
+      "status.learning.b_late": "Cooling too far along: no more B measurements until the next heater stop",
+      "status.learning.b_unobserved": "Cooling started during a stop: B measurements resume at the next heater stop",
       "notes.command.integral": "The integral corrects persistent errors over a few hours.",
       "notes.command.integral.details": "Its correction is preserved during recoveries while temperature progresses. If recovery stops moving temperature toward the setpoint, it resumes its action gradually; near the setpoint, it can unwind despite saturation caused by the proportional term.",
       "graphs.command.integral": "Integral history",
@@ -4487,6 +4491,16 @@
                 },
                 "skip: water output limited": {
                   "label_key": "status.learning.water_output_limited",
+                  "tone": "muted",
+                  "icon": "mdi:information-outline"
+                },
+                "skip: b low late in passive period": {
+                  "label_key": "status.learning.b_late",
+                  "tone": "muted",
+                  "icon": "mdi:information-outline"
+                },
+                "skip: b passive period not observed": {
+                  "label_key": "status.learning.b_unobserved",
                   "tone": "muted",
                   "icon": "mdi:information-outline"
                 }

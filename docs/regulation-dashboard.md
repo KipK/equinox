@@ -167,7 +167,8 @@ emitter delivers; the command is divided by it) and `live/water/water_too_cold`,
 during which the learning of the heating rate is skipped. The group is hidden
 when the mode is `off` or absent. Learning translates the reasons
 `skip: water too cold`, `skip: water output limited` and the block reason
-`water temperature missing`. While the mode is on, a **Hot water** graph below the group
+`water temperature missing`, and the reasons of the learning of the losses in a
+cooling, `skip: b low late in passive period` and `skip: b passive period not observed`. While the mode is on, a **Hot water** graph below the group
 draws `history/water/water_temperature` (°C), `history/water/heat_output_factor` (secondary
 axis, as published: 1 is full output) and the calculated command (%).
 

@@ -631,6 +631,8 @@ test("hot-water heating shows its group in Command only when the option is on, a
   for (const [item, live, english, french] of [
     [lastReason, { learning: { last_reason: "skip: water too cold" } }, /Water too cold: measure skipped/, /Eau trop froide : mesure ignorée/],
     [lastReason, { learning: { last_reason: "skip: water output limited" } }, /Emitter output limited/, /Puissance de l'émetteur limitée/],
+    [lastReason, { learning: { last_reason: "skip: b low late in passive period" } }, /Cooling too far along/, /Refroidissement trop avancé/],
+    [lastReason, { learning: { last_reason: "skip: b passive period not observed" } }, /Cooling started during a stop/, /Refroidissement commencé pendant un arrêt/],
     [blockReason, { learning: { block_reason: "water temperature missing" } }, /Water temperature missing/, /Température de l'eau manquante/]
   ]) {
     const view = renderer(live);
