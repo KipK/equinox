@@ -3131,6 +3131,9 @@
       "id": "room_model",
       "title_key": "sections.room_model.title",
       "icon": "mdi:home-thermometer-outline",
+      "visible_if": {
+        "var": "diagnostic/live/room_model"
+      },
       "items": [
         {
           "type": "section_note",

@@ -9,6 +9,7 @@ import {
   resolveRegulationDiagnosticEntity,
   type RegulationDashboardValueContext
 } from "../data/regulation-dashboard-values";
+import { regulationConditionMatches, resolveActiveRegulationSection, visibleRegulationSections } from "../data/regulation-dashboard-conditions";
 import { equinoxAttributeUnits, loadEquinoxStaticAttributeUnits } from "../data/attribute-units";
 import type { EquinoxCardConfig } from "../types/config";
 import type { HomeAssistant } from "../types/ha";
@@ -582,10 +583,7 @@ export class EquinoxRegulationRenderer extends LitElement {
   }
 
   private _activeSection(): RegulationDashboardSection | undefined {
-    return (
-      this.dashboard?.sections.find((section) => section.id === this.activeSectionId) ??
-      this.dashboard?.sections[0]
-    );
+    return resolveActiveRegulationSection(visibleRegulationSections(this.dashboard, this._context()), this.activeSectionId);
   }
 
   private _context(): RegulationDashboardValueContext {
@@ -1392,93 +1390,7 @@ export class EquinoxRegulationRenderer extends LitElement {
   }
 
   private _conditionMatches(condition: RegulationDashboardCondition | undefined): boolean {
-    if (!condition) {
-      return true;
-    }
-
-    return this._truthy(this._evaluateCondition(condition));
-  }
-
-  private _evaluateCondition(expression: unknown): unknown {
-    if (Array.isArray(expression)) {
-      return expression.map((entry) => this._evaluateCondition(entry));
-    }
-
-    if (!expression || typeof expression !== "object") {
-      return expression;
-    }
-
-    const record = expression as Record<string, unknown>;
-    if ("var" in record) {
-      return this._readConditionVariable(record.var);
-    }
-
-    if ("!" in record) {
-      return !this._truthy(this._evaluateCondition(record["!"]));
-    }
-
-    if ("lower" in record) {
-      const value = this._evaluateCondition(record.lower);
-      return typeof value === "string" ? value.toLowerCase() : value;
-    }
-
-    if ("and" in record) {
-      const values = Array.isArray(record.and) ? record.and : [record.and];
-      return values.every((value) => this._truthy(this._evaluateCondition(value)));
-    }
-
-    if ("or" in record) {
-      const values = Array.isArray(record.or) ? record.or : [record.or];
-      return values.some((value) => this._truthy(this._evaluateCondition(value)));
-    }
-
-    for (const operator of ["==", "!=", ">", ">=", "<", "<="] as const) {
-      if (operator in record) {
-        const operands = Array.isArray(record[operator]) ? record[operator] : [];
-        const left = this._evaluateCondition(operands[0]);
-        const right = this._evaluateCondition(operands[1]);
-        return this._compareCondition(operator, left, right);
-      }
-    }
-
-    return true;
-  }
-
-  private _readConditionVariable(value: unknown): unknown {
-    if (typeof value !== "string") {
-      return undefined;
-    }
-
-    const path = normalizeRegulationPath(value);
-    const source = path[0] as RegulationDashboardSource | undefined;
-    if (!source || !["climate", "diagnostic", "power", "humidity", "temperature", "config"].includes(source)) {
-      return undefined;
-    }
-
-    return readRegulationSourceValue(this._context(), source, path.slice(1));
-  }
-
-  private _compareCondition(operator: string, left: unknown, right: unknown): boolean {
-    switch (operator) {
-      case "==":
-        return left === right;
-      case "!=":
-        return left !== right;
-      case ">":
-        return Number(left) > Number(right);
-      case ">=":
-        return Number(left) >= Number(right);
-      case "<":
-        return Number(left) < Number(right);
-      case "<=":
-        return Number(left) <= Number(right);
-      default:
-        return false;
-    }
-  }
-
-  private _truthy(value: unknown): boolean {
-    return value !== false && value !== undefined && value !== null && value !== "" && value !== 0;
+    return regulationConditionMatches(this._context(), condition);
   }
 }
 

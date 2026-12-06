@@ -56,7 +56,7 @@ The SmartPI dashboard uses these eight sections in this order:
 | Command / Commande | `command` | Requested, limited and applied command, actuator constraints and PI/FF contributions |
 | Target approach / Approche de consigne | `anticipation` | User setpoint, temperature anticipation and command history |
 | Model and prediction / Modèle et prévision | `model` | A/B, confidence, dead time and response model |
-| Room model / Modèle de pièce | `room_model` | Daily identification, wall tracking, quiet periods and data quality, model comparison, forecasts and forecast accuracy |
+| Room model / Modèle de pièce | `room_model` | Daily identification, wall tracking, quiet periods and data quality, model comparison, forecasts and forecast accuracy; shown only while the diagnostics publish the `room_model` block |
 | Learning / Apprentissage | `learning` | A/B acquisition, admission and freezes |
 | Protections / Protections | `health` | Guards, holds, governance and calibration |
 | Actions / Actions | `actions` | Existing confirmed maintenance commands |
@@ -174,8 +174,12 @@ axis, as published: 1 is full output) and the calculated command (%).
 
 #### Room model / Modèle de pièce
 
-The tab opens with a warning note: the room model is experimental and for
-observation only; its values are for study and do not drive the heating.
+The tab is shown only while the diagnostics contain the `live/room_model`
+block (the section's `visible_if` is `{ "var": "diagnostic/live/room_model" }`);
+without it the tab is absent from the section menu, and a user on the tab is
+moved to the first section. The tab opens with a warning note: the room model is
+experimental and for observation only; its values are for study and do not drive
+the heating.
 
 The `room_model` section displays `live/room_model/status`, tracking, wall
 identification, whether the regulation uses the model
@@ -532,6 +536,7 @@ Each dashboard contains one or more sections.
 | `icon` | no | string | Home Assistant icon id, for example `mdi:view-dashboard-outline`. |
 | `summary` | no | string | Direct section summary fallback. |
 | `summary_key` | no | string | Translation key for section summary. |
+| `visible_if` | no | object | Optional condition (see [Conditions](#conditions-visible_if)). If false, the section is left out of the section menu and cannot be selected. A selection of a hidden section falls back to the first visible one. |
 | `items` | yes | array | Dashboard blocks rendered in order. |
 
 Desktop dashboards use a side section menu inside the dialog when they contain

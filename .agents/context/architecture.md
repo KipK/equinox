@@ -19,9 +19,10 @@
 | `src/components/eq-dialog.ts` | Reusable dialog shell (native popover top layer when available, fixed-position fallback, full screen on mobile) used by the hvac, preset, fan, swing, boost, temperature, auto start/stop, menu, sensor more-info and regulation dialogs |
 | `src/components/eq-{hvac,preset,fan,swing,boost,temperature,auto-start-stop,lock,menu,sensor-more-info}-dialog.ts` | One dialog each. `eq-menu-dialog.ts` is the entry menu (history, schedule, boost, Regulation sections); `eq-lock-dialog.ts` draws its own overlay without `eq-dialog` |
 | `src/components/eq-history-dialog.ts`, `eq-schedule-dialog.ts` | Use `ha-dialog`: history wraps `<equinox-better-history>`; schedule embeds the ha-chauffage card (`src/data/chauffage-schedule.ts`) |
-| `src/components/eq-regulation-dialog.ts` | Regulation dialog: desktop side navigation, mobile full-screen section menu; single-section dashboards collapse to one column |
+| `src/components/eq-regulation-dialog.ts` | Regulation dialog: desktop side navigation, mobile full-screen section menu (both list only the visible sections); single-section dashboards collapse to one column |
 | `src/components/eq-regulation-renderer.ts` | Renders one section of a `RegulationDashboard`: block types, formatting, `visible_if`, history graphs, action buttons |
 | `src/data/regulation-dashboard-{resolver,loader,values,i18n}.ts` | Choose the dashboard, load and validate it (cached per `source:algorithm`), read values by path, translate its texts |
+| `src/data/regulation-dashboard-conditions.ts` | The one `visible_if` evaluator, shared by the renderer (blocks) and the dialog (sections); lists the visible sections and resolves the active one |
 | `src/data/dashboards/index.ts` + `dashboards/regulation/*.json` | Built-in dashboards by algorithm name |
 | `src/types/regulation-dashboard.ts` | Dashboard schema types (version 1) |
 | `src/data/{actions,climate-modes,mode-customizations,colors,format,css-length,navigation,fan}.ts` | Services, mode order/icons/tones, per-mode label/icon/tone/visibility overrides, tone names, number/string coercion, theme length normalization |

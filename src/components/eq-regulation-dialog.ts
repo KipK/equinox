@@ -1,10 +1,11 @@
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import { localize } from "../localize/localize";
 import { translateRegulationDashboardText } from "../data/regulation-dashboard-i18n";
+import { resolveActiveRegulationSection, visibleRegulationSections } from "../data/regulation-dashboard-conditions";
 import type { RegulationDashboardLoadResult } from "../data/regulation-dashboard-loader";
 import type { EquinoxCardConfig } from "../types/config";
 import type { HomeAssistant } from "../types/ha";
-import type { RegulationDashboard } from "../types/regulation-dashboard";
+import type { RegulationDashboard, RegulationDashboardSection } from "../types/regulation-dashboard";
 import type { EquinoxViewModel } from "../types/view-model";
 import "./eq-dialog";
 import "./eq-regulation-renderer";
@@ -346,18 +347,19 @@ export class EquinoxRegulationDialog extends LitElement {
       return html`<div class="state" role="alert">${localize(this.language, "dialog.regulation.invalid")}</div>`;
     }
 
+    const sections = this._visibleSections();
     const activeSectionId = this._activeSectionId();
 
-    if (this._isMobile() && this.dashboard.sections.length > 1) {
+    if (this._isMobile() && sections.length > 1) {
       return this._renderMobileSectionSheet(activeSectionId);
     }
 
     return html`
-      <div class="layout" ?single-section=${this.dashboard.sections.length === 1}>
-        ${this.dashboard.sections.length > 1
+      <div class="layout" ?single-section=${sections.length === 1}>
+        ${sections.length > 1
           ? html`
               <nav class="section-nav" aria-label=${localize(this.language, "dialog.regulation.sections")}>
-                ${this.dashboard.sections.map((section) => {
+                ${sections.map((section) => {
                   const title = translateRegulationDashboardText(this.dashboard!, this.language, section.title_key, section.title || section.id);
                   return html`
                     <button
@@ -389,7 +391,7 @@ export class EquinoxRegulationDialog extends LitElement {
   private _renderMobileSectionMenu(activeSectionId: string | undefined): TemplateResult {
     return html`
       <nav class="mobile-section-list" aria-label=${localize(this.language, "dialog.regulation.sections")}>
-        ${this.dashboard!.sections.map((section) => {
+        ${this._visibleSections().map((section) => {
           const title = translateRegulationDashboardText(this.dashboard!, this.language, section.title_key, section.title || section.id);
           return html`
             <button
@@ -449,7 +451,7 @@ export class EquinoxRegulationDialog extends LitElement {
 
     const dashboardTitle = translateRegulationDashboardText(this.dashboard, this.language, this.dashboard.title_key, this.dashboard.title);
     if (this._isMobile()) {
-      const activeSection = this.dashboard.sections.find((section) => section.id === this._activeSectionId());
+      const activeSection = resolveActiveRegulationSection(this._visibleSections(), this.activeSectionId);
       const sectionTitle = activeSection
         ? translateRegulationDashboardText(this.dashboard, this.language, activeSection.title_key, activeSection.title || activeSection.id)
         : "";
@@ -459,11 +461,18 @@ export class EquinoxRegulationDialog extends LitElement {
     return dashboardTitle ? `${baseTitle} - ${dashboardTitle}` : baseTitle;
   }
 
+  /** Sections to offer: those whose `visible_if` holds for the current entities. */
+  private _visibleSections(): RegulationDashboardSection[] {
+    if (!this.hass || !this.config) {
+      return [];
+    }
+
+    return visibleRegulationSections(this.dashboard, { hass: this.hass, config: this.config });
+  }
+
+  /** The requested section when visible, otherwise the first visible one. */
   private _activeSectionId(): string | undefined {
-    return (
-      this.dashboard?.sections.find((section) => section.id === this.activeSectionId)?.id ??
-      this.dashboard?.sections[0]?.id
-    );
+    return resolveActiveRegulationSection(this._visibleSections(), this.activeSectionId)?.id;
   }
 
   private _selectSection(sectionId: string): void {

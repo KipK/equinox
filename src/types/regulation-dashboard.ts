@@ -23,6 +23,7 @@ export interface RegulationDashboardSection {
   icon?: string;
   summary?: string;
   summary_key?: string;
+  visible_if?: RegulationDashboardCondition;
   items: RegulationDashboardItem[];
 }
 

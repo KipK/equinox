@@ -13959,15 +13959,15 @@ function B({ config: e, family: t, mode: n, defaultIcon: r }) {
 	let i = Oc(e, t, n)?.icon;
 	return i?.startsWith("mdi:") ? i : r;
 }
-function V({ config: e, family: t, mode: n, defaultTone: r }) {
+function jc({ config: e, family: t, mode: n, defaultTone: r }) {
 	let i = Oc(e, t, n)?.tone;
 	return i && Tc[t].includes(i) ? i : r ?? "";
 }
-function H({ config: e, family: t, modes: n, standardOrder: r }) {
+function V({ config: e, family: t, modes: n, standardOrder: r }) {
 	let i = [...new Set(n)], a = new Set(i);
 	return [...r.filter((e) => a.has(e)), ...i.filter((e) => !r.includes(e))].filter((n) => !kc(e, t, n));
 }
-function jc(e) {
+function Mc(e) {
 	if (!e || typeof e != "object" || Array.isArray(e)) return;
 	let t = e, n = {};
 	for (let e of Ec) {
@@ -13989,7 +13989,7 @@ function jc(e) {
 	return Object.keys(n).length > 0 ? n : void 0;
 }
 // src/ha/load-components.ts
-var Mc = [
+var Nc = [
 	"ha-form",
 	"ha-icon",
 	"ha-entity-picker",
@@ -14000,27 +14000,27 @@ var Mc = [
 	"ha-icon-picker",
 	"ha-color-picker",
 	"ha-input-chip"
-], Nc, Pc = !1;
-function Fc() {
-	return Mc.every((e) => customElements.get(e)) ? Promise.resolve() : (Nc ??= Ic(), Nc);
+], Pc, Fc = !1;
+function Ic() {
+	return Nc.every((e) => customElements.get(e)) ? Promise.resolve() : (Pc ??= Lc(), Pc);
 }
-async function Ic() {
+async function Lc() {
 	try {
-		await _t(Mc);
+		await _t(Nc);
 	} catch (e) {
-		throw Nc = void 0, Pc || (Pc = !0, e instanceof We ? console.warn(`[equinox-card] Failed to load Home Assistant UI components. Missing: ${e.result.missing.join(", ") || "unknown"}.`, e.cause ?? e) : console.warn("[equinox-card] Failed to load Home Assistant UI components.", e)), e;
+		throw Pc = void 0, Fc || (Fc = !0, e instanceof We ? console.warn(`[equinox-card] Failed to load Home Assistant UI components. Missing: ${e.result.missing.join(", ") || "unknown"}.`, e.cause ?? e) : console.warn("[equinox-card] Failed to load Home Assistant UI components.", e)), e;
 	}
 }
 // src/types/config.ts
-var Lc = ["flat", "liquid_glow"], Rc = [
+var Rc = ["flat", "liquid_glow"], zc = [
 	"classic",
 	"compact",
 	"thin"
-], zc = ["setpoint", "sensors"], Bc = ["slider", "buttons"], Vc = [
+], Bc = ["setpoint", "sensors"], Vc = ["slider", "buttons"], Hc = [
 	"auto",
 	"custom",
 	"disabled"
-], Hc = ["horizontal", "vertical"], Uc = {
+], Uc = ["horizontal", "vertical"], Wc = {
 	theme: Zs,
 	display_mode: Qs,
 	primary_display: $s,
@@ -14046,27 +14046,27 @@ var Lc = ["flat", "liquid_glow"], Rc = [
 	border_glow_on_action: !0
 };
 // src/equinox-card-editor.ts
-function Wc(e) {
+function Gc(e) {
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(255, Math.max(0, Math.round(t)));
 }
-function Gc(e) {
+function Kc(e) {
 	if (typeof e == "string" && e.trim() !== "") return e.trim();
 	if (!Array.isArray(e) || e.length < 3) return;
-	let [t, n, r] = e.map(Wc);
+	let [t, n, r] = e.map(Gc);
 	if ([
 		t,
 		n,
 		r
 	].every((e) => e !== void 0)) return `rgb(${t}, ${n}, ${r})`;
 }
-function Kc(e) {
+function qc(e) {
 	let t = { ...e };
 	delete t.card_height, delete t.diagnostic_entity, t.setpoint_selector === void 0 && typeof t.use_temperature_popup == "boolean" && (t.setpoint_selector = t.use_temperature_popup ? "slider" : "buttons"), delete t.use_temperature_popup, Array.isArray(t.hidden_hvac_modes) && t.hidden_hvac_modes.length !== 0 || delete t.hidden_hvac_modes, Array.isArray(t.hidden_preset_modes) && t.hidden_preset_modes.length !== 0 || delete t.hidden_preset_modes;
-	let n = jc(t.mode_customizations);
+	let n = Mc(t.mode_customizations);
 	return n ? t.mode_customizations = n : delete t.mode_customizations, t;
 }
-var qc = class extends E {
+var Jc = class extends E {
 	constructor(...e) {
 		super(...e), this._config = {}, this._activeTab = "general", this._pendingModeCustomizations = /* @__PURE__ */ new Map();
 	}
@@ -14169,14 +14169,14 @@ var qc = class extends E {
   `;
 	}
 	connectedCallback() {
-		super.connectedCallback(), Fc().catch(() => void 0);
+		super.connectedCallback(), Ic().catch(() => void 0);
 	}
 	setConfig(e) {
-		this._config = Kc(e);
+		this._config = qc(e);
 	}
 	render() {
 		let e = this.hass?.locale?.language ?? this.hass?.language, t = {
-			...Uc,
+			...Wc,
 			...this._config
 		};
 		return C`
@@ -14475,11 +14475,11 @@ var qc = class extends E {
 	}
 	_colorValue(e) {
 		let t = this._config[e];
-		return Gc(t);
+		return Kc(t);
 	}
 	_colorChanged(e, t) {
-		let n = { ...this._config }, r = Gc(t.detail.value);
-		r === void 0 || r === "" ? delete n[e] : n[e] = r, this._config = Kc(n), this._emitConfigChanged();
+		let n = { ...this._config }, r = Kc(t.detail.value);
+		r === void 0 || r === "" ? delete n[e] : n[e] = r, this._config = qc(n), this._emitConfigChanged();
 	}
 	_climateEntity() {
 		let e = this._config.entity;
@@ -14499,7 +14499,7 @@ var qc = class extends E {
 	_supportedModes(e) {
 		if (e === "fan") {
 			let t = this._climateEntity()?.attributes.vtherm_over_climate;
-			return H({
+			return V({
 				family: e,
 				modes: typeof t?.auto_fan_mode == "string" || typeof t?.current_auto_fan_mode == "string" ? uc : this._attributeModes("fan_modes"),
 				standardOrder: dc
@@ -14516,7 +14516,7 @@ var qc = class extends E {
 			swing: oc,
 			swing_horizontal: ["off", "on"]
 		};
-		return H({
+		return V({
 			family: e,
 			modes: this._attributeModes(t[e]).filter((t) => e !== "preset" || t !== "none"),
 			standardOrder: n[e]
@@ -14567,7 +14567,7 @@ var qc = class extends E {
 				}
 			};
 		}
-		this._pendingModeCustomizations.clear(), this._config = Kc(e), this._emitConfigChanged();
+		this._pendingModeCustomizations.clear(), this._config = qc(e), this._emitConfigChanged();
 	}
 	_computeLabel(e) {
 		return (t) => z(e, `editor.${t.name}`);
@@ -14580,43 +14580,43 @@ var qc = class extends E {
 		}));
 	}
 	_valueChanged(e) {
-		this._config = Kc({
+		this._config = qc({
 			...this._config,
 			...e.detail.value
 		}), this._emitConfigChanged();
 	}
 };
-customElements.get("equinox-card-editor") || customElements.define(Xs, qc);
+customElements.get("equinox-card-editor") || customElements.define(Xs, Jc);
 // src/data/actions.ts
-var Jc = {
+var Yc = {
 	auto_fan_none: "None",
 	auto_fan_low: "Low",
 	auto_fan_medium: "Medium",
 	auto_fan_high: "High",
 	auto_fan_turbo: "Turbo"
 };
-function U(e) {
+function H(e) {
 	return e.viewModel?.vt?.lock.isUserLocked === !0;
 }
-function W() {
+function U() {
 	return {
 		ok: !1,
 		error: "locked"
 	};
 }
-function G() {
+function W() {
 	return {
 		ok: !1,
 		error: "unsupported"
 	};
 }
-function Yc() {
+function Xc() {
 	return {
 		ok: !1,
 		error: "invalid_payload"
 	};
 }
-async function K(e, t, n, r) {
+async function G(e, t, n, r) {
 	try {
 		return await e.hass.callService(t, n, r), { ok: !0 };
 	} catch (e) {
@@ -14627,101 +14627,101 @@ async function K(e, t, n, r) {
 		};
 	}
 }
-function Xc(e) {
+function Zc(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
-async function Zc(e, t) {
-	return U(e) ? W() : Xc(t.targetTempLow) && Xc(t.targetTempHigh) ? K(e, "climate", "set_temperature", {
+async function Qc(e, t) {
+	return H(e) ? U() : Zc(t.targetTempLow) && Zc(t.targetTempHigh) ? G(e, "climate", "set_temperature", {
 		entity_id: e.entityId,
 		target_temp_low: t.targetTempLow,
 		target_temp_high: t.targetTempHigh
-	}) : Xc(t.temperature) ? K(e, "climate", "set_temperature", {
+	}) : Zc(t.temperature) ? G(e, "climate", "set_temperature", {
 		entity_id: e.entityId,
 		temperature: t.temperature
-	}) : Yc();
-}
-async function Qc(e, t) {
-	return U(e) ? W() : e.viewModel?.climate.hvacModes.includes(t) ? K(e, "climate", "set_hvac_mode", {
-		entity_id: e.entityId,
-		hvac_mode: t
-	}) : G();
+	}) : Xc();
 }
 async function $c(e, t) {
-	return U(e) ? W() : e.viewModel?.climate.presetModes.includes(t) ? K(e, "climate", "set_preset_mode", {
+	return H(e) ? U() : e.viewModel?.climate.hvacModes.includes(t) ? G(e, "climate", "set_hvac_mode", {
 		entity_id: e.entityId,
-		preset_mode: t
-	}) : G();
+		hvac_mode: t
+	}) : W();
 }
 async function el(e, t) {
-	return U(e) ? W() : e.viewModel?.climate.fanModes.includes(t) ? K(e, "climate", "set_fan_mode", {
+	return H(e) ? U() : e.viewModel?.climate.presetModes.includes(t) ? G(e, "climate", "set_preset_mode", {
 		entity_id: e.entityId,
-		fan_mode: t
-	}) : G();
+		preset_mode: t
+	}) : W();
 }
 async function tl(e, t) {
-	return U(e) ? W() : e.viewModel?.climate.swingModes.includes(t) ? K(e, "climate", "set_swing_mode", {
+	return H(e) ? U() : e.viewModel?.climate.fanModes.includes(t) ? G(e, "climate", "set_fan_mode", {
 		entity_id: e.entityId,
-		swing_mode: t
-	}) : G();
+		fan_mode: t
+	}) : W();
 }
 async function nl(e, t) {
-	return U(e) ? W() : e.viewModel?.climate.swingHorizontalModes.includes(t) ? K(e, "climate", "set_swing_horizontal_mode", {
+	return H(e) ? U() : e.viewModel?.climate.swingModes.includes(t) ? G(e, "climate", "set_swing_mode", {
+		entity_id: e.entityId,
+		swing_mode: t
+	}) : W();
+}
+async function rl(e, t) {
+	return H(e) ? U() : e.viewModel?.climate.swingHorizontalModes.includes(t) ? G(e, "climate", "set_swing_horizontal_mode", {
 		entity_id: e.entityId,
 		swing_horizontal_mode: t
-	}) : G();
+	}) : W();
 }
-async function rl(e, t, n) {
-	return U(e) ? W() : !e.viewModel?.vt?.isVt || !e.viewModel.vt.timedPresetManager ? G() : !Number.isInteger(n) || n < 1 || n > 1440 || t.trim() === "" ? Yc() : K(e, "versatile_thermostat", "set_timed_preset", {
+async function il(e, t, n) {
+	return H(e) ? U() : !e.viewModel?.vt?.isVt || !e.viewModel.vt.timedPresetManager ? W() : !Number.isInteger(n) || n < 1 || n > 1440 || t.trim() === "" ? Xc() : G(e, "versatile_thermostat", "set_timed_preset", {
 		entity_id: e.entityId,
 		preset: t,
 		duration_minutes: n
 	});
 }
-async function il(e) {
-	return U(e) ? W() : e.viewModel?.vt?.timedPreset.isActive ? K(e, "versatile_thermostat", "cancel_timed_preset", { entity_id: e.entityId }) : G();
-}
-async function al(e, t) {
-	if (U(e)) return W();
-	if (e.viewModel?.vt?.fan.kind !== "legacy") return G();
-	let n = Jc[t];
-	return n ? K(e, "versatile_thermostat", "set_auto_fan_mode", {
-		entity_id: e.entityId,
-		auto_fan_mode: n
-	}) : Yc();
+async function al(e) {
+	return H(e) ? U() : e.viewModel?.vt?.timedPreset.isActive ? G(e, "versatile_thermostat", "cancel_timed_preset", { entity_id: e.entityId }) : W();
 }
 async function ol(e, t) {
-	if (U(e)) return W();
-	let n = e.config?.auto_fan_enable_entity;
-	return e.viewModel?.vt?.fan.kind !== "plugin" || !e.viewModel.vt.fan.pluginSwitchAvailable || !n ? G() : n.startsWith("switch.") ? K(e, "switch", t ? "turn_on" : "turn_off", { entity_id: n }) : Yc();
+	if (H(e)) return U();
+	if (e.viewModel?.vt?.fan.kind !== "legacy") return W();
+	let n = Yc[t];
+	return n ? G(e, "versatile_thermostat", "set_auto_fan_mode", {
+		entity_id: e.entityId,
+		auto_fan_mode: n
+	}) : Xc();
 }
 async function sl(e, t) {
-	if (U(e)) return W();
+	if (H(e)) return U();
+	let n = e.config?.auto_fan_enable_entity;
+	return e.viewModel?.vt?.fan.kind !== "plugin" || !e.viewModel.vt.fan.pluginSwitchAvailable || !n ? W() : n.startsWith("switch.") ? G(e, "switch", t ? "turn_on" : "turn_off", { entity_id: n }) : Xc();
+}
+async function cl(e, t) {
+	if (H(e)) return U();
 	let n = e.viewModel?.vt?.autoStartStop, r = e.config?.auto_start_stop_enable_entity, i = e.config?.auto_start_stop_stop_mode_entity;
-	if (!n?.isConfigured || !n.enableEntityAvailable || !n.stopModeEntityAvailable || !r || !i) return G();
-	if (!r.startsWith("switch.") || !i.startsWith("select.")) return Yc();
-	if (t === "disabled") return K(e, "switch", "turn_off", { entity_id: r });
-	if (!n.stopModeOptions.includes(t)) return Yc();
+	if (!n?.isConfigured || !n.enableEntityAvailable || !n.stopModeEntityAvailable || !r || !i) return W();
+	if (!r.startsWith("switch.") || !i.startsWith("select.")) return Xc();
+	if (t === "disabled") return G(e, "switch", "turn_off", { entity_id: r });
+	if (!n.stopModeOptions.includes(t)) return Xc();
 	if (!n.isEnabled) {
-		let t = await K(e, "switch", "turn_on", { entity_id: r });
+		let t = await G(e, "switch", "turn_on", { entity_id: r });
 		if (!t.ok) return t;
 	}
-	return K(e, "select", "select_option", {
+	return G(e, "select", "select_option", {
 		entity_id: i,
 		option: t
 	});
 }
-async function cl(e, t) {
-	if (!e.viewModel?.vt?.lock.isConfigured) return G();
-	let n = { entity_id: e.entityId };
-	return t && (n.code = t), K(e, "versatile_thermostat", "lock", n);
-}
 async function ll(e, t) {
-	if (!e.viewModel?.vt?.lock.isConfigured) return G();
+	if (!e.viewModel?.vt?.lock.isConfigured) return W();
 	let n = { entity_id: e.entityId };
-	return t && (n.code = t), K(e, "versatile_thermostat", "unlock", n);
+	return t && (n.code = t), G(e, "versatile_thermostat", "lock", n);
+}
+async function ul(e, t) {
+	if (!e.viewModel?.vt?.lock.isConfigured) return W();
+	let n = { entity_id: e.entityId };
+	return t && (n.code = t), G(e, "versatile_thermostat", "unlock", n);
 }
 // src/data/colors.ts
-var ul = {
+var dl = {
 	cooling: "cool",
 	defrosting: "heat",
 	drying: "dry",
@@ -14730,7 +14730,7 @@ var ul = {
 	idle: "off",
 	off: "off",
 	preheating: "heat"
-}, dl = {
+}, fl = {
 	heat: "heat",
 	cool: "cool",
 	heat_cool: "heat-cool",
@@ -14739,10 +14739,10 @@ var ul = {
 	fan_only: "fan-only",
 	off: "off"
 };
-function q(e) {
-	return e ? e === "idle" ? "muted" : e === "off" ? "off" : dl[ul[e] ?? e] ?? "" : "";
+function K(e) {
+	return e ? e === "idle" ? "muted" : e === "off" ? "off" : fl[dl[e] ?? e] ?? "" : "";
 }
-function fl(e, t) {
+function pl(e, t) {
 	switch (e) {
 		case "frost": return "preset-frost";
 		case "eco": return "preset-eco";
@@ -14755,7 +14755,7 @@ function fl(e, t) {
 		default: return "";
 	}
 }
-function pl(e) {
+function ml(e) {
 	if (!e) return "";
 	switch (e.toLowerCase().replace(/^fan_/, "").replace(/^auto_fan_/, "")) {
 		case "off":
@@ -14773,7 +14773,7 @@ function pl(e) {
 		default: return "";
 	}
 }
-function ml(e) {
+function hl(e) {
 	if (!e) return "";
 	switch (e.toLowerCase().replace(/^swing_/, "")) {
 		case "off": return "swing-off";
@@ -14784,19 +14784,19 @@ function ml(e) {
 		default: return "";
 	}
 }
-function hl(e) {
+function gl(e) {
 	return e ? "lock-locked" : "lock-unlocked";
 }
 // src/data/css-length.ts
-function gl(e, t = _l) {
+function _l(e, t = vl) {
 	let n = e?.trim();
 	if (n) return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(n) ? `${Number(n)}px` : t(n) ? n : void 0;
 }
-function _l(e) {
+function vl(e) {
 	return typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("width", e);
 }
 // src/data/dashboards/index.ts
-var vl = {
+var yl = {
 	smartpi: {
 		schema_version: 1,
 		kind: "regulation-dashboard",
@@ -16602,6 +16602,7 @@ var vl = {
 				id: "room_model",
 				title_key: "sections.room_model.title",
 				icon: "mdi:home-thermometer-outline",
+				visible_if: { var: "diagnostic/live/room_model" },
 				items: [
 					{
 						type: "section_note",
@@ -20093,33 +20094,33 @@ var vl = {
 		]
 	}
 };
-function yl(e) {
-	return vl[e];
-}
 function bl(e) {
-	return e in vl;
+	return yl[e];
+}
+function xl(e) {
+	return e in yl;
 }
 // src/data/regulation-dashboard-loader.ts
-var xl = /* @__PURE__ */ new Map();
-function Sl(e) {
+var Sl = /* @__PURE__ */ new Map();
+function Cl(e) {
 	if (!e.available) return Promise.resolve({
 		status: "unavailable",
 		reason: e.reason,
 		algorithm: e.algorithm
 	});
-	let t = `${e.source}:${e.algorithm}`, n = xl.get(t);
+	let t = `${e.source}:${e.algorithm}`, n = Sl.get(t);
 	if (n) return n;
-	let r = e.source === "custom" ? Tl(e.algorithm) : Promise.resolve(wl(e.algorithm));
-	return xl.set(t, r), r;
-}
-function Cl(e) {
-	if (!El(e) || e.schema_version !== 1 || e.kind !== "regulation-dashboard" || !Array.isArray(e.sections) || e.sections.length === 0) return !1;
-	let t = /* @__PURE__ */ new Set();
-	return e.sections.every((e) => !El(e) || typeof e.id != "string" || !Dl(e.id) || !Array.isArray(e.items) || t.has(e.id) ? !1 : (t.add(e.id), e.items.every(Ol)));
+	let r = e.source === "custom" ? El(e.algorithm) : Promise.resolve(Tl(e.algorithm));
+	return Sl.set(t, r), r;
 }
 function wl(e) {
-	let t = yl(e);
-	return t ? Cl(t) ? {
+	if (!Dl(e) || e.schema_version !== 1 || e.kind !== "regulation-dashboard" || !Array.isArray(e.sections) || e.sections.length === 0) return !1;
+	let t = /* @__PURE__ */ new Set();
+	return e.sections.every((e) => !Dl(e) || typeof e.id != "string" || !Ol(e.id) || !Array.isArray(e.items) || t.has(e.id) ? !1 : (t.add(e.id), e.items.every(kl)));
+}
+function Tl(e) {
+	let t = bl(e);
+	return t ? wl(t) ? {
 		status: "loaded",
 		dashboard: t,
 		algorithm: e
@@ -20134,14 +20135,14 @@ function wl(e) {
 		algorithm: e
 	});
 }
-async function Tl(e) {
+async function El(e) {
 	try {
 		window.EquinoxRegulationDashboard = void 0;
 		let t = await import(
 			/* @vite-ignore */
 			"/local/equinox/dash/custom.js"
 ), n = t.default ?? t.dashboard ?? window.EquinoxRegulationDashboard;
-		return Cl(n) ? {
+		return wl(n) ? {
 			status: "loaded",
 			dashboard: n,
 			algorithm: e
@@ -20160,14 +20161,14 @@ async function Tl(e) {
 		};
 	}
 }
-function El(e) {
+function Dl(e) {
 	return typeof e == "object" && !!e;
 }
-function Dl(e) {
+function Ol(e) {
 	return /^[a-z0-9_-]+$/u.test(e);
 }
-function Ol(e) {
-	return !El(e) || typeof e.type != "string" ? !1 : e.type === "layout_grid" ? Array.isArray(e.items) && e.items.every(Ol) : [
+function kl(e) {
+	return !Dl(e) || typeof e.type != "string" ? !1 : e.type === "layout_grid" ? Array.isArray(e.items) && e.items.every(kl) : [
 		"hero_status",
 		"value",
 		"metric_grid",
@@ -20180,15 +20181,15 @@ function Ol(e) {
 	].includes(e.type);
 }
 // src/data/regulation-dashboard-values.ts
-var kl = "specific_states/regulation_diagnostics";
-function Al(e) {
+var Al = "specific_states/regulation_diagnostics";
+function jl(e) {
 	return typeof e == "string" && e.trim().length > 0 ? e.trim() : void 0;
 }
-function jl(e) {
+function Ml(e) {
 	return e ? typeof e == "string" ? e.split(/[/.]/u).map((e) => e.trim()).filter((e) => e.length > 0) : e.map((e) => String(e)).filter((e) => e.length > 0) : [];
 }
-function Ml(e, t) {
-	let n = jl(t), r = e;
+function Nl(e, t) {
+	let n = Ml(t), r = e;
 	for (let e of n) {
 		if (r == null) return;
 		if (Array.isArray(r)) {
@@ -20202,15 +20203,15 @@ function Ml(e, t) {
 	}
 	return r;
 }
-function Nl(e) {
+function Pl(e) {
 	return e == null || e === "" || e === "unknown" || e === "unavailable";
 }
-function Pl(e, t) {
-	let n = e.states[t.entity]?.attributes;
-	return Al(Ml(n, kl)) ?? Al(t.diagnostic_entity);
-}
 function Fl(e, t) {
-	let n = Pl(e, t);
+	let n = e.states[t.entity]?.attributes;
+	return jl(Nl(n, Al)) ?? jl(t.diagnostic_entity);
+}
+function Il(e, t) {
+	let n = Fl(e, t);
 	return {
 		climate: e.states[t.entity],
 		diagnostic: n ? e.states[n] : void 0,
@@ -20220,41 +20221,41 @@ function Fl(e, t) {
 		config: t
 	};
 }
-function Il(e, t) {
-	return Fl(e.hass, e.config)[t];
+function Ll(e, t) {
+	return Il(e.hass, e.config)[t];
 }
-function Ll(e, t, n) {
-	let r = Il(e, t);
+function Rl(e, t, n) {
+	let r = Ll(e, t);
 	if (!r) return;
-	if (t === "config") return Ml(r, n);
-	let i = jl(n);
+	if (t === "config") return Nl(r, n);
+	let i = Ml(n);
 	if (i.length === 0) return r;
 	let a = i[0];
-	if (a === "state" || a === "attributes" || a === "entity_id") return Ml(r, i);
-	let o = Ml(r.attributes, i);
-	return o === void 0 ? Ml(r, i) : o;
+	if (a === "state" || a === "attributes" || a === "entity_id") return Nl(r, i);
+	let o = Nl(r.attributes, i);
+	return o === void 0 ? Nl(r, i) : o;
 }
 // src/data/regulation-dashboard-resolver.ts
-var Rl = [
+var zl = [
 	"configuration/proportional_function",
 	"vtherm_over_valve/function",
 	"vtherm_over_climate_valve/valve_regulation/function",
 	"vtherm_over_switch/function",
 	"specific_states/proportional_function"
 ];
-function zl(e) {
+function Bl(e) {
 	if (typeof e != "string") return;
 	let t = e.trim().toLowerCase();
 	if (t && /^[a-z0-9_-]+$/u.test(t)) return t;
 }
-function Bl(e, t) {
+function Vl(e, t) {
 	let n = e.states[t.entity]?.attributes;
-	if (n) for (let e of Rl) {
-		let t = zl(Ml(n, e));
+	if (n) for (let e of zl) {
+		let t = Bl(Nl(n, e));
 		if (t) return t;
 	}
 }
-function Vl(e, t) {
+function Hl(e, t) {
 	let n = t.additional_dashboards ?? "auto";
 	if (n === "disabled") return {
 		available: !1,
@@ -20265,10 +20266,10 @@ function Vl(e, t) {
 		available: !0,
 		mode: n,
 		source: "custom",
-		algorithm: Bl(e, t) ?? ""
+		algorithm: Vl(e, t) ?? ""
 	};
-	let r = Hl(e, t), i = zl(r);
-	return i ? bl(i) ? {
+	let r = Ul(e, t), i = Bl(r);
+	return i ? xl(i) ? {
 		available: !0,
 		mode: n,
 		source: "builtin",
@@ -20285,15 +20286,15 @@ function Vl(e, t) {
 		algorithm: typeof r == "string" ? r : void 0
 	};
 }
-function Hl(e, t) {
+function Ul(e, t) {
 	let n = e.states[t.entity]?.attributes;
-	if (n) for (let e of Rl) {
-		let t = Ml(n, e);
+	if (n) for (let e of zl) {
+		let t = Nl(n, e);
 		if (t != null && t !== "") return t;
 	}
 }
 // src/styles/base.ts
-var Ul = o`
+var Wl = o`
   :host {
     display: block;
     color: var(--equinox-text-color);
@@ -20310,7 +20311,7 @@ var Ul = o`
     width: 22px;
     height: 22px;
   }
-`, Wl = o`
+`, Gl = o`
   :host {
     --equinox-card-bg: var(--ha-card-background, var(--card-background-color));
     --equinox-dialog-opaque-base: #1c1c1c;
@@ -20375,7 +20376,7 @@ var Ul = o`
     --equinox-panel-bg: var(--equinox-card-bg);
     --equinox-control-bg: var(--equinox-card-bg);
   }
-`, Gl = o`
+`, Kl = o`
   :host([theme="liquid_glow"]) {
     --equinox-card-bg: var(--ha-card-background, var(--card-background-color));
     --equinox-panel-bg: var(--secondary-background-color);
@@ -20971,7 +20972,7 @@ var Ul = o`
     background: transparent;
     color: var(--equinox-liquid-active-tone);
   }
-`, Kl = class extends E {
+`, ql = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.title = "", this.showBack = !1, this.floating = !1, this.centered = !1, this.closeOnLeave = !1, this.closeStart = !1, this._handleKeyDown = (e) => {
 			e.key === "Escape" && this.open && this._dispatchClose();
@@ -21353,9 +21354,9 @@ var Ul = o`
     `;
 	}
 };
-customElements.get("eq-dialog") || customElements.define("eq-dialog", Kl);
+customElements.get("eq-dialog") || customElements.define("eq-dialog", ql);
 // src/components/eq-auto-start-stop-dialog.ts
-var ql = "disabled", Jl = class extends E {
+var Jl = "disabled", Yl = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1, this._pending = !1;
 	}
@@ -21469,18 +21470,18 @@ var ql = "disabled", Jl = class extends E {
 	}
 	_currentMode() {
 		let e = this._state();
-		return e?.isEnabled ? e.stopMode ?? "off" : ql;
+		return e?.isEnabled ? e.stopMode ?? "off" : Jl;
 	}
 	_modeLabel(e) {
 		return z(this.language, `dialog.auto_start_stop.mode.${e}`);
 	}
 	_modeIcon(e) {
-		return e === ql ? "mdi:power-off" : e === "fan_only" ? "mdi:fan" : e === "dry" ? "mdi:water-percent" : "mdi:power";
+		return e === Jl ? "mdi:power-off" : e === "fan_only" ? "mdi:fan" : e === "dry" ? "mdi:water-percent" : "mdi:power";
 	}
 	async _selectMode(e) {
 		if (!this.hass || !this.config || this._isDisabled()) return;
 		this._pending = !0, this._error = void 0;
-		let t = await sl({
+		let t = await cl({
 			hass: this.hass,
 			entityId: this.config.entity,
 			config: this.config,
@@ -21489,7 +21490,7 @@ var ql = "disabled", Jl = class extends E {
 		this._pending = !1, t.ok ? this._dispatchClose() : this._error = t.error;
 	}
 	render() {
-		let e = this._state(), t = this._currentMode(), n = [ql, ...e?.stopModeOptions ?? []], r = this._isDisabled();
+		let e = this._state(), t = this._currentMode(), n = [Jl, ...e?.stopModeOptions ?? []], r = this._isDisabled();
 		return C`
       <eq-dialog
         .open=${this.open}
@@ -21509,7 +21510,7 @@ var ql = "disabled", Jl = class extends E {
               ?disabled=${r}
               @click=${() => this._selectMode(e)}
             >
-              <span class="mode-icon" ?disabled=${e === ql}>
+              <span class="mode-icon" ?disabled=${e === Jl}>
                 <ha-icon .icon=${this._modeIcon(e)}></ha-icon>
               </span>
               <span>${this._modeLabel(e)}</span>
@@ -21523,9 +21524,9 @@ var ql = "disabled", Jl = class extends E {
     `;
 	}
 };
-customElements.get("eq-auto-start-stop-dialog") || customElements.define("eq-auto-start-stop-dialog", Jl);
+customElements.get("eq-auto-start-stop-dialog") || customElements.define("eq-auto-start-stop-dialog", Yl);
 // src/components/eq-fan-dialog.ts
-var Yl = class extends E {
+var Xl = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -21849,11 +21850,11 @@ var Yl = class extends E {
 		}) ?? "mdi:fan";
 	}
 	_fanTone(e) {
-		return V({
+		return jc({
 			config: this.config,
 			family: "fan",
 			mode: e,
-			defaultTone: pl(e)
+			defaultTone: ml(e)
 		});
 	}
 	_fanLabel(e) {
@@ -21879,14 +21880,14 @@ var Yl = class extends E {
 			viewModel: this.viewModel
 		};
 		this._error = void 0;
-		let n = this.viewModel?.vt?.fan.kind === "legacy" ? await al(t, e) : await el(t, e);
+		let n = this.viewModel?.vt?.fan.kind === "legacy" ? await ol(t, e) : await tl(t, e);
 		n.ok ? this._dispatchClose() : this._error = n.error;
 	}
 	async _togglePlugin() {
 		let e = this.viewModel?.vt?.fan;
 		if (!this.hass || !this.config || e?.kind !== "plugin" || !e.pluginSwitchAvailable) return;
 		this._error = void 0;
-		let t = await ol({
+		let t = await sl({
 			hass: this.hass,
 			entityId: this.config.entity,
 			config: this.config,
@@ -21975,9 +21976,9 @@ var Yl = class extends E {
     `;
 	}
 };
-customElements.get("eq-fan-dialog") || customElements.define("eq-fan-dialog", Yl);
+customElements.get("eq-fan-dialog") || customElements.define("eq-fan-dialog", Xl);
 // src/components/eq-hvac-dialog.ts
-var Xl = class extends E {
+var Zl = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -22385,7 +22386,7 @@ var Xl = class extends E {
 	}
 	_getOptions() {
 		let e = this.viewModel?.climate.hvacModes ?? [];
-		return H({
+		return V({
 			config: this.config,
 			family: "hvac",
 			modes: e,
@@ -22407,7 +22408,7 @@ var Xl = class extends E {
 		}));
 	}
 	async _selectMode(e) {
-		this.hass && this.config && (await Qc({
+		this.hass && this.config && (await $c({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -22434,7 +22435,7 @@ var Xl = class extends E {
                 title=${this._modeLabel(e)}
                 aria-label=${this._modeLabel(e)}
               >
-                <span class="option-icon" tone=${V({
+                <span class="option-icon" tone=${jc({
 			config: this.config,
 			family: "hvac",
 			mode: e,
@@ -22455,7 +22456,7 @@ var Xl = class extends E {
           <div class="option-list" role="list">
             ${e.map((e) => C`
                 <button class="option-list-item" type="button" ?active=${e === t} @click=${() => this._selectMode(e)}>
-                  <span class="option-icon" tone=${V({
+                  <span class="option-icon" tone=${jc({
 			config: this.config,
 			family: "hvac",
 			mode: e,
@@ -22478,9 +22479,9 @@ var Xl = class extends E {
     `;
 	}
 };
-customElements.get("eq-hvac-dialog") || customElements.define("eq-hvac-dialog", Xl);
+customElements.get("eq-hvac-dialog") || customElements.define("eq-hvac-dialog", Zl);
 // src/components/eq-swing-dialog.ts
-var Zl = class extends E {
+var Ql = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -22727,7 +22728,7 @@ var Zl = class extends E {
 		this.setAttribute("theme", this.config?.theme ?? "liquid_glow"), this.toggleAttribute("light", !this.hass?.themes?.darkMode);
 	}
 	_verticalOptions() {
-		return H({
+		return V({
 			config: this.config,
 			family: "swing",
 			modes: this.viewModel?.climate.swingModes ?? [],
@@ -22735,7 +22736,7 @@ var Zl = class extends E {
 		});
 	}
 	_horizontalOptions() {
-		return H({
+		return V({
 			config: this.config,
 			family: "swing_horizontal",
 			modes: this.viewModel?.climate.swingHorizontalModes ?? [],
@@ -22766,14 +22767,14 @@ var Zl = class extends E {
 		}));
 	}
 	async _selectVerticalMode(e) {
-		this.hass && this.config && (await tl({
+		this.hass && this.config && (await nl({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
 		}, e), this._dispatchClose());
 	}
 	async _selectHorizontalMode(e) {
-		this.hass && this.config && (await nl({
+		this.hass && this.config && (await rl({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -22790,11 +22791,11 @@ var Zl = class extends E {
               title=${this._swingLabel(e, n)}
               aria-label=${this._swingLabel(e, n)}
             >
-              <span class="swing-option-icon" tone=${V({
+              <span class="swing-option-icon" tone=${jc({
 			config: this.config,
 			family: n ? "swing_horizontal" : "swing",
 			mode: e,
-			defaultTone: ml(e)
+			defaultTone: hl(e)
 		})}>
                 <ha-icon .icon=${this._swingIcon(e, n)} style="--mdc-icon-size: 24px;"></ha-icon>
               </span>
@@ -22809,11 +22810,11 @@ var Zl = class extends E {
       <div class="swing-list" role="list">
         ${e.map((e) => C`
             <button class="option-list-item" type="button" ?active=${e === t} @click=${() => r(e)}>
-              <span class="option-icon" tone=${V({
+              <span class="option-icon" tone=${jc({
 			config: this.config,
 			family: n ? "swing_horizontal" : "swing",
 			mode: e,
-			defaultTone: ml(e)
+			defaultTone: hl(e)
 		})}>
                 <ha-icon .icon=${this._swingIcon(e, n)} style="--mdc-icon-size: 24px;"></ha-icon>
               </span>
@@ -22870,9 +22871,9 @@ var Zl = class extends E {
     `;
 	}
 };
-customElements.get("eq-swing-dialog") || customElements.define("eq-swing-dialog", Zl);
+customElements.get("eq-swing-dialog") || customElements.define("eq-swing-dialog", Ql);
 // src/components/eq-preset-dialog.ts
-var Ql = class extends E {
+var $l = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -23293,7 +23294,7 @@ var Ql = class extends E {
 	}
 	_getOptions() {
 		let e = this.viewModel?.climate.presetModes ?? [], t = this.viewModel?.climate.hvacMode;
-		return H({
+		return V({
 			config: this.config,
 			family: "preset",
 			modes: e.filter((e) => e !== "none"),
@@ -23309,11 +23310,11 @@ var Ql = class extends E {
 		});
 	}
 	_presetTone(e) {
-		return V({
+		return jc({
 			config: this.config,
 			family: "preset",
 			mode: e,
-			defaultTone: fl(e, this.viewModel?.climate.hvacMode)
+			defaultTone: pl(e, this.viewModel?.climate.hvacMode)
 		});
 	}
 	_dispatchClose() {
@@ -23323,7 +23324,7 @@ var Ql = class extends E {
 		}));
 	}
 	async _selectPreset(e) {
-		this.hass && this.config && (await $c({
+		this.hass && this.config && (await el({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -23384,15 +23385,15 @@ var Ql = class extends E {
     `;
 	}
 };
-customElements.get("eq-preset-dialog") || customElements.define("eq-preset-dialog", Ql);
+customElements.get("eq-preset-dialog") || customElements.define("eq-preset-dialog", $l);
 // src/components/eq-temperature-dialog.ts
-function $l(e) {
+function eu(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
-function eu(e, t, n) {
+function tu(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
-var tu = class extends E {
+var nu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -23667,13 +23668,13 @@ var tu = class extends E {
 		return !this.hass || this.viewModel?.climate.availability !== "available" || this.viewModel?.vt?.lock.isUserLocked === !0;
 	}
 	_min() {
-		return $l(this.viewModel?.climate.minTemp) ? this.viewModel.climate.minTemp : 7;
+		return eu(this.viewModel?.climate.minTemp) ? this.viewModel.climate.minTemp : 7;
 	}
 	_max() {
-		return $l(this.viewModel?.climate.maxTemp) ? this.viewModel.climate.maxTemp : 35;
+		return eu(this.viewModel?.climate.maxTemp) ? this.viewModel.climate.maxTemp : 35;
 	}
 	_step() {
-		return $l(this.viewModel?.climate.targetTempStep) && this.viewModel.climate.targetTempStep > 0 ? this.viewModel.climate.targetTempStep : .5;
+		return eu(this.viewModel?.climate.targetTempStep) && this.viewModel.climate.targetTempStep > 0 ? this.viewModel.climate.targetTempStep : .5;
 	}
 	_stepDecimals() {
 		let e = String(this._step());
@@ -23681,10 +23682,10 @@ var tu = class extends E {
 	}
 	_snap(e) {
 		let t = this._step(), n = this._min(), r = Math.round((e - n) / t) * t + n;
-		return Number(eu(r, n, this._max()).toFixed(this._stepDecimals()));
+		return Number(tu(r, n, this._max()).toFixed(this._stepDecimals()));
 	}
 	_format(e) {
-		if (!$l(e)) return "--.-°";
+		if (!eu(e)) return "--.-°";
 		let t = this._stepDecimals();
 		return `${new Intl.NumberFormat(this.language, {
 			minimumFractionDigits: t,
@@ -23692,7 +23693,7 @@ var tu = class extends E {
 		}).format(e)}°`;
 	}
 	_formatInput(e) {
-		if (!$l(e)) return "";
+		if (!eu(e)) return "";
 		let t = this._stepDecimals();
 		return new Intl.NumberFormat(this.language, {
 			minimumFractionDigits: t,
@@ -23705,16 +23706,16 @@ var tu = class extends E {
 	}
 	_hasRangeControl() {
 		let e = this.viewModel?.climate.hvacMode, t = this.viewModel?.climate.targetTemperatureRange;
-		return (e === "heat_cool" || e === "auto") && ($l(t?.low) || $l(t?.high));
+		return (e === "heat_cool" || e === "auto") && (eu(t?.low) || eu(t?.high));
 	}
 	_singleValue() {
-		return this._snap($l(this._temperature) ? this._temperature : this.viewModel?.climate.targetTemperature ?? this._min());
+		return this._snap(eu(this._temperature) ? this._temperature : this.viewModel?.climate.targetTemperature ?? this._min());
 	}
 	_lowValue() {
-		return this._snap($l(this._low) ? this._low : this.viewModel?.climate.targetTemperatureRange?.low ?? this._min());
+		return this._snap(eu(this._low) ? this._low : this.viewModel?.climate.targetTemperatureRange?.low ?? this._min());
 	}
 	_highValue() {
-		return this._snap($l(this._high) ? this._high : this.viewModel?.climate.targetTemperatureRange?.high ?? this._max());
+		return this._snap(eu(this._high) ? this._high : this.viewModel?.climate.targetTemperatureRange?.high ?? this._max());
 	}
 	_rangePercent(e) {
 		let t = this._min(), n = this._max() - t;
@@ -23737,7 +23738,7 @@ var tu = class extends E {
 		n === void 0 || this._isDisabled() ? t.value = this._formatInput(this._singleValue()) : (this._temperature = this._snap(n), t.value = this._formatInput(this._singleValue()), await this._commitSingle());
 	}
 	async _commitSingle() {
-		this.hass && this.config && this.viewModel && !this._isDisabled() && await Zc({
+		this.hass && this.config && this.viewModel && !this._isDisabled() && await Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -23750,7 +23751,7 @@ var tu = class extends E {
 	_rangePointerValue(e) {
 		let t = e.currentTarget.closest(".range-slider"), n = (t?.querySelector(".range-track") ?? t)?.getBoundingClientRect();
 		if (!n || n.width <= 0) return this._min();
-		let r = eu((e.clientX - n.left) / n.width, 0, 1);
+		let r = tu((e.clientX - n.left) / n.width, 0, 1);
 		return this._min() + r * (this._max() - this._min());
 	}
 	_onRangePointerDown(e, t) {
@@ -23813,7 +23814,7 @@ var tu = class extends E {
 		}
 	}
 	async _commitRange() {
-		this.hass && this.config && this.viewModel && !this._isDisabled() && await Zc({
+		this.hass && this.config && this.viewModel && !this._isDisabled() && await Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -23959,9 +23960,9 @@ var tu = class extends E {
     `;
 	}
 };
-customElements.get("eq-temperature-dialog") || customElements.define("eq-temperature-dialog", tu);
+customElements.get("eq-temperature-dialog") || customElements.define("eq-temperature-dialog", nu);
 // src/components/eq-menu-dialog.ts
-var nu = class extends E {
+var ru = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.regulationAvailable = !1, this.scheduleAvailable = !1, this.floating = !1, this.closeOnLeave = !1;
 	}
@@ -24162,9 +24163,9 @@ var nu = class extends E {
 		this._dispatchAndClose("equinox-open-regulation", e.length > 0 ? { sectionId: e[0].id } : void 0);
 	}
 };
-customElements.get("eq-menu-dialog") || customElements.define("eq-menu-dialog", nu);
+customElements.get("eq-menu-dialog") || customElements.define("eq-menu-dialog", ru);
 // src/components/eq-boost-dialog.ts
-var ru = 60, iu = [
+var iu = 60, au = [
 	15,
 	30,
 	45,
@@ -24186,9 +24187,9 @@ var ru = 60, iu = [
 	960,
 	1200,
 	1440
-], au = class extends E {
+], ou = class extends E {
 	constructor(...e) {
-		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1, this._durationMinutes = ru;
+		super(...e), this.open = !1, this.floating = !1, this.closeOnLeave = !1, this._durationMinutes = iu;
 	}
 	static {
 		this.properties = {
@@ -24467,11 +24468,11 @@ var ru = 60, iu = [
 		return !this.hass || !this.config || this.viewModel?.climate.availability !== "available" || this.viewModel?.vt?.lock.isUserLocked === !0;
 	}
 	_setDuration(e) {
-		iu.includes(e) && (this._durationMinutes = e);
+		au.includes(e) && (this._durationMinutes = e);
 	}
 	_onDurationInput(e) {
 		let t = Number(e.target.value);
-		Number.isFinite(t) && this._setDuration(iu[Math.round(t)] ?? ru);
+		Number.isFinite(t) && this._setDuration(au[Math.round(t)] ?? iu);
 	}
 	async _startBoost() {
 		if (!this.hass || !this.config) return;
@@ -24480,21 +24481,21 @@ var ru = 60, iu = [
 			entityId: this.config.entity,
 			viewModel: this.viewModel
 		};
-		(this._hasTimedPreset() ? await rl(e, "boost", this._durationMinutes) : await $c(e, "boost")).ok && this._dispatchClose();
+		(this._hasTimedPreset() ? await il(e, "boost", this._durationMinutes) : await el(e, "boost")).ok && this._dispatchClose();
 	}
 	async _stopBoost() {
-		this.hass && this.config && (await il({
+		this.hass && this.config && (await al({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
 		})).ok && this._dispatchClose();
 	}
 	_durationIndex(e) {
-		let t = iu.indexOf(e);
-		return t >= 0 ? t : iu.reduce((t, n, r) => Math.abs(n - e) < Math.abs(iu[t] - e) ? r : t, 0);
+		let t = au.indexOf(e);
+		return t >= 0 ? t : au.reduce((t, n, r) => Math.abs(n - e) < Math.abs(au[t] - e) ? r : t, 0);
 	}
 	_durationPercent(e) {
-		let t = iu.length - 1, n = this._durationIndex(e);
+		let t = au.length - 1, n = this._durationIndex(e);
 		return t > 0 ? `${n / t * 100}%` : "0%";
 	}
 	_formatDuration(e) {
@@ -24535,7 +24536,7 @@ var ru = 60, iu = [
                     <input
                       type="range"
                       min="0"
-                      max=${iu.length - 1}
+                      max=${au.length - 1}
                       step="1"
                       .value=${String(this._durationIndex(a))}
                       ?disabled=${r || n}
@@ -24543,8 +24544,8 @@ var ru = 60, iu = [
                     >
                   </div>
                   <div class="duration-slider-labels">
-                    <span>${this._formatDuration(iu[0]).value}</span>
-                    <span>${this._formatDuration(iu[iu.length - 1]).value}</span>
+                    <span>${this._formatDuration(au[0]).value}</span>
+                    <span>${this._formatDuration(au[au.length - 1]).value}</span>
                   </div>
                 </div>
               ` : T}
@@ -24558,8 +24559,8 @@ var ru = 60, iu = [
     `;
 	}
 };
-customElements.get("eq-boost-dialog") || customElements.define("eq-boost-dialog", au);
-var ou = {
+customElements.get("eq-boost-dialog") || customElements.define("eq-boost-dialog", ou);
+var su = {
 	ema_temp: "temperature",
 	on_percent: "%",
 	power_percent: "%",
@@ -24639,22 +24640,22 @@ var ou = {
 	"window_manager.window_auto_max_duration": "min",
 	"window_manager.window_delay_sec": "s",
 	"window_manager.window_off_delay_sec": "s"
-}, su = {};
-function cu(e) {
-	if (typeof e != "object" || !e || Array.isArray(e)) return su;
+}, cu = {};
+function lu(e) {
+	if (typeof e != "object" || !e || Array.isArray(e)) return cu;
 	let t = {};
 	for (let [n, r] of Object.entries(e)) n !== "" && typeof r == "string" && r !== "" && (t[n] = r);
 	return t;
 }
-var lu = cu(ou);
-function uu() {
-	return Promise.resolve(lu);
+var uu = lu(su);
+function du() {
+	return Promise.resolve(uu);
 }
-function du(e) {
-	return e ?? su;
+function fu(e) {
+	return e ?? cu;
 }
 // src/components/eq-history-dialog.ts
-var fu = class extends E {
+var pu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this._fullscreen = !1, this._controlsVisible = !0, this._toolsOpen = !1, this._attributeUnitsLoadStarted = !1, this._historyPickerOverlayOpen = !1, this._suppressNextDialogClose = !1, this._handleDocumentPointerDown = () => {
 			this.open && this._historyPickerOverlayOpen && (this._suppressNextDialogClose = !0, this._suppressCloseTimer !== void 0 && clearTimeout(this._suppressCloseTimer), this._suppressCloseTimer = setTimeout(() => {
@@ -24751,7 +24752,7 @@ var fu = class extends E {
 		this._fullscreen = !this._fullscreen;
 	}
 	_loadAttributeUnits() {
-		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, uu().then((e) => {
+		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, du().then((e) => {
 			this._staticAttributeUnits = e, this.requestUpdate();
 		}));
 	}
@@ -24762,7 +24763,7 @@ var fu = class extends E {
 		t.dataset.equinoxHistoryHeader = "true", t.textContent = "\n      .mdc-dialog__title,\n      .header-title,\n      .title {\n        min-width: 0;\n        overflow: hidden;\n        text-overflow: ellipsis;\n        white-space: nowrap;\n      }\n\n      .header,\n      .dialog-header,\n      .mdc-dialog__header {\n        gap: 12px;\n      }\n\n      [name=\"headerActionItems\"],\n      slot[name=\"headerActionItems\"] {\n        flex: 0 0 auto;\n      }\n    ", e.appendChild(t);
 	}
 	_betterHistoryConfig() {
-		let e = this.config?.entity, t = (e ? this.hass?.states[e] : void 0)?.attributes.current_humidity !== void 0, n = t ? void 0 : this.config?.humidity_entity, r = this.language ?? this.hass?.locale?.language, i = this.config && this.hass ? Pl(this.hass, this.config) : void 0, a = `${e ?? ""}|${r ?? ""}|${i ?? ""}|${this.config?.power_entity ?? ""}|${n ?? ""}|${this.config?.temperature_entity ?? ""}|${t ? "climate-humidity" : "external-humidity"}`;
+		let e = this.config?.entity, t = (e ? this.hass?.states[e] : void 0)?.attributes.current_humidity !== void 0, n = t ? void 0 : this.config?.humidity_entity, r = this.language ?? this.hass?.locale?.language, i = this.config && this.hass ? Fl(this.hass, this.config) : void 0, a = `${e ?? ""}|${r ?? ""}|${i ?? ""}|${this.config?.power_entity ?? ""}|${n ?? ""}|${this.config?.temperature_entity ?? ""}|${t ? "climate-humidity" : "external-humidity"}`;
 		if (a === this._configCacheKey && this._configCache) return this._configCache;
 		this._configCacheKey = a;
 		let o = [
@@ -24828,7 +24829,7 @@ var fu = class extends E {
         ${this.open ? C`<equinox-better-history
               .hass=${this.hass}
               .config=${this._betterHistoryConfig()}
-              .attributeUnits=${du(this._staticAttributeUnits)}
+              .attributeUnits=${fu(this._staticAttributeUnits)}
               .language=${this.language}
               .showControls=${this._controlsVisible}
               .toolsOpen=${this._toolsOpen}
@@ -24839,9 +24840,9 @@ var fu = class extends E {
     `;
 	}
 };
-customElements.get("eq-history-dialog") || customElements.define("eq-history-dialog", fu);
+customElements.get("eq-history-dialog") || customElements.define("eq-history-dialog", pu);
 // src/components/eq-schedule-dialog.ts
-var pu = class extends E {
+var mu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1;
 	}
@@ -24931,33 +24932,33 @@ var pu = class extends E {
     `;
 	}
 };
-customElements.get("eq-schedule-dialog") || customElements.define("eq-schedule-dialog", pu);
+customElements.get("eq-schedule-dialog") || customElements.define("eq-schedule-dialog", mu);
 // src/components/eq-sensor-more-info-dialog.ts
-var mu = "var(--primary-color, #03a9f4)", hu = "var(--equinox-boost-color, var(--accent-color, #b06cff))";
-function gu(e) {
+var hu = "var(--primary-color, #03a9f4)", gu = "var(--equinox-boost-color, var(--accent-color, #b06cff))";
+function _u(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
-function _u(e) {
+function vu(e) {
 	return typeof e == "object" && e ? e : void 0;
 }
-function vu(e, t) {
-	return t.reduce((e, t) => _u(e)?.[t], e);
+function yu(e, t) {
+	return t.reduce((e, t) => vu(e)?.[t], e);
 }
-function yu(e) {
+function bu(e) {
 	if (Array.isArray(e)) return e;
 	if (typeof e == "string" && e !== "") return [e];
 }
-function bu(e) {
-	return yu(e)?.join(".") ?? "state";
-}
 function xu(e) {
+	return bu(e)?.join(".") ?? "state";
+}
+function Su(e) {
 	let t = e;
 	return t?.last_updated ?? t?.last_changed;
 }
-function Su(e, t) {
-	return vu(e, t) !== void 0;
+function Cu(e, t) {
+	return yu(e, t) !== void 0;
 }
-var Cu = class extends E {
+var wu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this._controlsVisible = !1, this._toolsOpen = !1, this._historyPickerOverlayOpen = !1, this._attributeUnitsLoadStarted = !1, this._configCacheKey = "";
 	}
@@ -25195,7 +25196,7 @@ var Cu = class extends E {
 		super.connectedCallback(), this._loadAttributeUnits();
 	}
 	_loadAttributeUnits() {
-		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, uu().then((e) => {
+		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, du().then((e) => {
 			this._staticAttributeUnits = e, this.requestUpdate();
 		}));
 	}
@@ -25244,7 +25245,7 @@ var Cu = class extends E {
 		}).format(e);
 	}
 	_formatPercent(e) {
-		return gu(e) ? `${this._formatNumber(e, 0)}%` : "--%";
+		return _u(e) ? `${this._formatNumber(e, 0)}%` : "--%";
 	}
 	_formatStateValue(e, t, n) {
 		if (e == null || e === "") return "--";
@@ -25262,13 +25263,13 @@ var Cu = class extends E {
 		return r < 60 ? i.format(n, "second") : r < 3600 ? i.format(Math.round(n / 60), "minute") : r < 86400 ? i.format(Math.round(n / 3600), "hour") : i.format(Math.round(n / 86400), "day");
 	}
 	_metricValueFromAttribute(e, t) {
-		let n = yu(t);
-		return n ? vu(e?.attributes, n) : e?.state;
+		let n = bu(t);
+		return n ? yu(e?.attributes, n) : e?.state;
 	}
 	_entityMetrics(e) {
 		let t = this.hass?.states[e.entityId], n = e.attribute, r = this._metricValueFromAttribute(t, n), i = typeof t?.attributes.unit_of_measurement == "string" ? t.attributes.unit_of_measurement : void 0, a = e.unit === "temperature" ? this._temperatureUnit() : e.unit ?? (n ? void 0 : i), o = e.unit === "temperature" ? "temperature" : a, s = e.label ?? this._friendlyName(t) ?? e.entityId;
 		return [{
-			id: `${e.entityId}:${bu(n)}`,
+			id: `${e.entityId}:${xu(n)}`,
 			icon: e.icon ?? this._entityIcon(t, e.entityId),
 			entityId: e.entityId,
 			attribute: n,
@@ -25277,8 +25278,8 @@ var Cu = class extends E {
 			unit: a,
 			displayUnit: o,
 			scaleGroup: "sensor",
-			color: mu,
-			lastChanged: xu(t)
+			color: hu,
+			lastChanged: Su(t)
 		}];
 	}
 	_powerAttributeMetric() {
@@ -25287,7 +25288,7 @@ var Cu = class extends E {
 		if (!e || !t) return;
 		let n = t.attributes;
 		if (e.types.includes("over_valve") || e.types.includes("over_climate_valve")) {
-			let r = Su(n, ["valve_open_percent"]) ? "valve_open_percent" : Su(n, ["vtherm_over_valve", "valve_open_percent"]) ? ["vtherm_over_valve", "valve_open_percent"] : Su(n, [
+			let r = Cu(n, ["valve_open_percent"]) ? "valve_open_percent" : Cu(n, ["vtherm_over_valve", "valve_open_percent"]) ? ["vtherm_over_valve", "valve_open_percent"] : Cu(n, [
 				"vtherm_over_climate_valve",
 				"valve_regulation",
 				"valve_open_percent"
@@ -25296,7 +25297,7 @@ var Cu = class extends E {
 				"valve_regulation",
 				"valve_open_percent"
 			] : "valve_open_percent";
-			return gu(e.powerValve.valveOpenPercent) ? {
+			return _u(e.powerValve.valveOpenPercent) ? {
 				id: "valve-open-percent",
 				icon: "mdi:pipe-valve",
 				entityId: this.config.entity,
@@ -25307,12 +25308,12 @@ var Cu = class extends E {
 				displayUnit: "%",
 				scaleGroup: "power-popup",
 				scalePreference: "secondary",
-				color: mu,
-				lastChanged: xu(t)
+				color: hu,
+				lastChanged: Su(t)
 			} : void 0;
 		}
 		if (e.types.includes("over_switch")) {
-			let r = Su(n, ["power_percent"]) ? "power_percent" : Su(n, ["vtherm_over_switch", "power_percent"]) ? ["vtherm_over_switch", "power_percent"] : Su(n, [
+			let r = Cu(n, ["power_percent"]) ? "power_percent" : Cu(n, ["vtherm_over_switch", "power_percent"]) ? ["vtherm_over_switch", "power_percent"] : Cu(n, [
 				"vtherm_over_climate",
 				"valve_regulation",
 				"power_percent"
@@ -25321,7 +25322,7 @@ var Cu = class extends E {
 				"valve_regulation",
 				"power_percent"
 			] : "power_percent";
-			return gu(e.powerValve.powerPercent) ? {
+			return _u(e.powerValve.powerPercent) ? {
 				id: "power-percent",
 				icon: "mdi:meter-electric",
 				entityId: this.config.entity,
@@ -25332,8 +25333,8 @@ var Cu = class extends E {
 				displayUnit: "%",
 				scaleGroup: "power-popup",
 				scalePreference: "secondary",
-				color: mu,
-				lastChanged: xu(t)
+				color: hu,
+				lastChanged: Su(t)
 			} : void 0;
 		}
 	}
@@ -25350,9 +25351,9 @@ var Cu = class extends E {
 			displayUnit: r,
 			scaleGroup: "power-popup",
 			scalePreference: "primary",
-			color: hu,
-			valueColor: hu,
-			lastChanged: xu(n)
+			color: gu,
+			valueColor: gu,
+			lastChanged: Su(n)
 		});
 		let i = this._powerAttributeMetric();
 		return i && e.push({
@@ -25364,7 +25365,7 @@ var Cu = class extends E {
 		return this.target ? this.target.kind === "power" ? this._powerMetrics() : this._entityMetrics(this.target) : [];
 	}
 	_betterHistoryConfig(e) {
-		let t = e.map((e) => `${e.id}|${e.entityId}|${bu(e.attribute)}|${e.unit ?? ""}|${e.scaleGroup}|${e.scalePreference ?? ""}|${e.color ?? ""}`).join(";");
+		let t = e.map((e) => `${e.id}|${e.entityId}|${xu(e.attribute)}|${e.unit ?? ""}|${e.scaleGroup}|${e.scalePreference ?? ""}|${e.color ?? ""}`).join(";");
 		return t === this._configCacheKey && this._configCache || (this._configCacheKey = t, this._configCache = {
 			hours: 24,
 			showDatePicker: !0,
@@ -25460,7 +25461,7 @@ var Cu = class extends E {
                 <equinox-better-history
                   .hass=${this.hass}
                   .config=${this._betterHistoryConfig(e)}
-                  .attributeUnits=${du(this._staticAttributeUnits)}
+                  .attributeUnits=${fu(this._staticAttributeUnits)}
                   .language=${this.language}
                   .showControls=${this._controlsVisible}
                   .toolsOpen=${this._toolsOpen}
@@ -25473,26 +25474,88 @@ var Cu = class extends E {
     `;
 	}
 };
-customElements.get("eq-sensor-more-info-dialog") || customElements.define("eq-sensor-more-info-dialog", Cu);
+customElements.get("eq-sensor-more-info-dialog") || customElements.define("eq-sensor-more-info-dialog", wu);
 // src/data/regulation-dashboard-i18n.ts
-function wu(e) {
+function Tu(e) {
 	return (e?.trim().toLowerCase().replace("_", "-"))?.split("-")[0] || "en";
 }
-function Tu(e, t, n, r) {
+function Eu(e, t, n, r) {
 	if (!n) return r ?? "";
-	let i = wu(t), a = e.translations;
+	let i = Tu(t), a = e.translations;
 	return a?.[i]?.[n] ?? a?.en?.[n] ?? r ?? n;
 }
+// src/data/regulation-dashboard-conditions.ts
+var Du = [
+	"climate",
+	"diagnostic",
+	"power",
+	"humidity",
+	"temperature",
+	"config"
+];
+function Ou(e, t) {
+	return !t || Pu(ju(e, t));
+}
+function ku(e, t) {
+	return (e?.sections ?? []).filter((e) => Ou(t, e.visible_if));
+}
+function Au(e, t) {
+	return e.find((e) => e.id === t) ?? e[0];
+}
+function ju(e, t) {
+	if (Array.isArray(t)) return t.map((t) => ju(e, t));
+	if (!t || typeof t != "object") return t;
+	let n = t;
+	if ("var" in n) return Mu(e, n.var);
+	if ("!" in n) return !Pu(ju(e, n["!"]));
+	if ("lower" in n) {
+		let t = ju(e, n.lower);
+		return typeof t == "string" ? t.toLowerCase() : t;
+	}
+	if ("and" in n) return (Array.isArray(n.and) ? n.and : [n.and]).every((t) => Pu(ju(e, t)));
+	if ("or" in n) return (Array.isArray(n.or) ? n.or : [n.or]).some((t) => Pu(ju(e, t)));
+	for (let t of [
+		"==",
+		"!=",
+		">",
+		">=",
+		"<",
+		"<="
+	]) if (t in n) {
+		let r = Array.isArray(n[t]) ? n[t] : [];
+		return Nu(t, ju(e, r[0]), ju(e, r[1]));
+	}
+	return !0;
+}
+function Mu(e, t) {
+	if (typeof t != "string") return;
+	let n = Ml(t), r = n[0];
+	if (r && Du.includes(r)) return Rl(e, r, n.slice(1));
+}
+function Nu(e, t, n) {
+	switch (e) {
+		case "==": return t === n;
+		case "!=": return t !== n;
+		case ">": return Number(t) > Number(n);
+		case ">=": return Number(t) >= Number(n);
+		case "<": return Number(t) < Number(n);
+		case "<=": return Number(t) <= Number(n);
+		default: return !1;
+	}
+}
+function Pu(e) {
+	return e !== !1 && e != null && e !== "" && e !== 0;
+}
 // src/components/eq-regulation-renderer.ts
-var Eu = "--", Du = "min2", Ou = 20, ku = 21, Au = /* @__PURE__ */ new Map(), ju = 1, Mu = 180, Nu = /* @__PURE__ */ new Set([
+var q = "--", Fu = "min2", Iu = 20, Lu = 21, Ru = /* @__PURE__ */ new Map(), zu = 1, Bu = 180, Vu = /* @__PURE__ */ new Set([
 	"vtherm_smartpi.reset_smartpi_learning",
 	"vtherm_smartpi.force_smartpi_calibration",
 	"vtherm_smartpi.reset_smartpi_integral"
 ]);
-function Pu(e) {
-	return Number.isInteger(e) && e >= 1 && e <= ku;
+function Hu(e) {
+	return Number.isInteger(e) && e >= 1 && e <= Lu;
 }
-var Fu = class extends E {
+var Uu = class extends E {
 	constructor(...e) {
 		super(...e), this._attributeUnitsLoadStarted = !1, this._historyConfigCache = /* @__PURE__ */ new Map();
 	}
@@ -25969,7 +26032,7 @@ var Fu = class extends E {
 		super.connectedCallback(), this._loadAttributeUnits();
 	}
 	_loadAttributeUnits() {
-		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, uu().then((e) => {
+		this._attributeUnitsLoadStarted || (this._attributeUnitsLoadStarted = !0, du().then((e) => {
 			this._staticAttributeUnits = e, this.requestUpdate();
 		}));
 	}
@@ -25990,7 +26053,7 @@ var Fu = class extends E {
 		return C`<div class="state" role="status">${e}</div>`;
 	}
 	_activeSection() {
-		return this.dashboard?.sections.find((e) => e.id === this.activeSectionId) ?? this.dashboard?.sections[0];
+		return Au(ku(this.dashboard, this._context()), this.activeSectionId);
 	}
 	_context() {
 		return {
@@ -26005,7 +26068,7 @@ var Fu = class extends E {
 		return this._translate(e.summary_key, e.summary);
 	}
 	_translate(e, t) {
-		return this.dashboard ? Tu(this.dashboard, this.language, e, t) : t ?? "";
+		return this.dashboard ? Eu(this.dashboard, this.language, e, t) : t ?? "";
 	}
 	_renderItem(e) {
 		if (!this._conditionMatches(e.visible_if)) return T;
@@ -26099,7 +26162,7 @@ var Fu = class extends E {
     `;
 	}
 	_renderStatus(e) {
-		let t = Ll(this._context(), e.source, e.path), n = Nl(t), r = n ? "" : String(t), i = e.map[r], a = i ? void 0 : this._prefixStatusMatch(e, t), o = i || a ? void 0 : this._rangeStatusEntry(e, t), s = !n && !i && !a && !o && e.fallback !== void 0, c = n && e.fallback_show_value ? void 0 : i ?? a?.entry ?? o ?? e.fallback, l = (n || s) && e.fallback_show_value ? "muted" : c?.tone ?? "muted", u = a && c === a.entry ? a.label : c ? this._translate(c.label_key, c.label ?? r) : Eu, d = e.show_value ? this._formatStatusValue(e, t) : "", f = s && e.fallback_show_value === !0, p = f ? this._formatRawStatusValue(t) : "", m = [d, p].filter(Boolean).join(" · "), h = f ? p || Eu : m && u !== Eu ? `${u} · ${m}` : u, g = f || !c ? "" : this._translate(c.description_key, c.description);
+		let t = Rl(this._context(), e.source, e.path), n = Pl(t), r = n ? "" : String(t), i = e.map[r], a = i ? void 0 : this._prefixStatusMatch(e, t), o = i || a ? void 0 : this._rangeStatusEntry(e, t), s = !n && !i && !a && !o && e.fallback !== void 0, c = n && e.fallback_show_value ? void 0 : i ?? a?.entry ?? o ?? e.fallback, l = (n || s) && e.fallback_show_value ? "muted" : c?.tone ?? "muted", u = a && c === a.entry ? a.label : c ? this._translate(c.label_key, c.label ?? r) : q, d = e.show_value ? this._formatStatusValue(e, t) : "", f = s && e.fallback_show_value === !0, p = f ? this._formatRawStatusValue(t) : "", m = [d, p].filter(Boolean).join(" · "), h = f ? p || q : m && u !== q ? `${u} · ${m}` : u, g = f || !c ? "" : this._translate(c.description_key, c.description);
 		return C`
       <article class="block status ${e.align === "center" ? "center" : ""}" tone=${l}>
         ${c?.icon ? C`<ha-icon icon=${c.icon}></ha-icon>` : C`<ha-icon icon="mdi:circle-medium"></ha-icon>`}
@@ -26118,7 +26181,7 @@ var Fu = class extends E {
       <article class="block" tone="info">
         <div class="value-row">
           <span class="label">${this._translate(e.label_key, e.label)}</span>
-          <span class="value">${a === void 0 ? Eu : `${Math.round(a)}%`}</span>
+          <span class="value">${a === void 0 ? q : `${Math.round(a)}%`}</span>
         </div>
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" style=${`--progress:${a ?? 0}%`}></div>
@@ -26139,7 +26202,7 @@ var Fu = class extends E {
           <p class="text">${z(this.language, "dialog.regulation.source_missing")}</p>
         </aside>
       `;
-		let a = new Set(t.series.map((e) => e.group ?? e.entity)).size, o = a > 2 ? `height: ${a * Mu}px;` : "";
+		let a = new Set(t.series.map((e) => e.group ?? e.entity)).size, o = a > 2 ? `height: ${a * Bu}px;` : "";
 		return C`
       <article class="history-block">
         ${this._translate(e.title_key, e.title) ? C`<h3>${this._translate(e.title_key, e.title)}</h3>` : T}
@@ -26148,7 +26211,7 @@ var Fu = class extends E {
           style=${o}
           .hass=${this.hass}
           .config=${t}
-          .attributeUnits=${du(this._staticAttributeUnits)}
+          .attributeUnits=${fu(this._staticAttributeUnits)}
           .language=${this.language}
           .showControls=${r}
           .toolsOpen=${i}
@@ -26223,7 +26286,7 @@ var Fu = class extends E {
 		if (typeof e != "string") return e;
 		switch (e) {
 			case "$climate_entity": return this.config?.entity;
-			case "$diagnostic_entity": return this.config && this.hass ? Pl(this.hass, this.config) : void 0;
+			case "$diagnostic_entity": return this.config && this.hass ? Fl(this.hass, this.config) : void 0;
 			case "$power_entity": return this.config?.power_entity;
 			case "$humidity_entity": return this.config?.humidity_entity;
 			case "$temperature_entity": return this.config?.temperature_entity;
@@ -26241,10 +26304,10 @@ var Fu = class extends E {
 		return this.config?.additional_dashboards === "custom" || this.dashboard?.algorithm === "custom";
 	}
 	_isDestructiveAction(e) {
-		return Nu.has(e.service);
+		return Vu.has(e.service);
 	}
 	_isThermostatLocked() {
-		return this.viewModel?.vt?.lock.isUserLocked === !0 || Ll(this._context(), "climate", "lock_manager/is_locked") === !0;
+		return this.viewModel?.vt?.lock.isUserLocked === !0 || Rl(this._context(), "climate", "lock_manager/is_locked") === !0;
 	}
 	_actionKey(e) {
 		return e.id || e.service;
@@ -26274,7 +26337,7 @@ var Fu = class extends E {
 		let t = this._resolveHistoryEntity(e.entity);
 		return t ? [{
 			entity: t,
-			attribute: e.attribute ? jl(e.attribute) : void 0,
+			attribute: e.attribute ? Ml(e.attribute) : void 0,
 			label: this._translate(e.label_key, e.label),
 			unit: this._translate(e.unit_key, e.unit) || void 0,
 			group: e.scale_group,
@@ -26287,7 +26350,7 @@ var Fu = class extends E {
 	_resolveHistoryEntity(e) {
 		switch (e) {
 			case "$climate_entity": return this.config?.entity || void 0;
-			case "$diagnostic_entity": return this.config && this.hass ? Pl(this.hass, this.config) : void 0;
+			case "$diagnostic_entity": return this.config && this.hass ? Fl(this.hass, this.config) : void 0;
 			case "$power_entity": return this.config?.power_entity || void 0;
 			case "$humidity_entity": return this.config?.humidity_entity || void 0;
 			case "$temperature_entity": return this.config?.temperature_entity || void 0;
@@ -26297,12 +26360,12 @@ var Fu = class extends E {
 	_historyHours(e) {
 		let t = this._historyStartMs(e);
 		if (t === void 0) return this._historyRangeHours(e.range);
-		let n = (Date.now() - t) / 36e5 + ju, r = e.max_range ? this._historyRangeHours(e.max_range) : void 0;
+		let n = (Date.now() - t) / 36e5 + zu, r = e.max_range ? this._historyRangeHours(e.max_range) : void 0;
 		return r === void 0 ? n : Math.min(n, r);
 	}
 	_historyStartMs(e) {
 		if (!e.start) return;
-		let t = Ll(this._context(), e.start.source, e.start.path), n = typeof t == "string" || typeof t == "number" ? new Date(t).getTime() : NaN;
+		let t = Rl(this._context(), e.start.source, e.start.path), n = typeof t == "string" || typeof t == "number" ? new Date(t).getTime() : NaN;
 		return Number.isFinite(n) && n < Date.now() ? n : void 0;
 	}
 	_historyRangeHours(e) {
@@ -26325,7 +26388,7 @@ var Fu = class extends E {
 		return JSON.stringify({
 			language: this.language ?? this.hass?.locale?.language ?? "",
 			climate: this.config?.entity ?? "",
-			diagnostic: this.config && this.hass ? Pl(this.hass, this.config) ?? "" : "",
+			diagnostic: this.config && this.hass ? Fl(this.hass, this.config) ?? "" : "",
 			power: this.config?.power_entity ?? "",
 			humidity: this.config?.humidity_entity ?? "",
 			temperature: this.config?.temperature_entity ?? "",
@@ -26335,32 +26398,32 @@ var Fu = class extends E {
 		});
 	}
 	_formatSourceValue(e) {
-		let t = Ll(this._context(), e.source, e.path), n = this._asNumber(t), r = e.divide_by ? this._asNumber(this._readValueRef(e.divide_by)) : void 0, i = e.divide_by ? n !== void 0 && r !== void 0 && r > 0 ? n / r : void 0 : t, a = e.fallback || Eu, o = e.format === "duration_s" ? this._formatDuration(i, e.digits, e.value_multiplier, a) : e.format === "datetime" ? this._formatDateTime(i, a) : this._formatPrimitive(i, e.digits, a, e.value_multiplier, e.format === "number", e.significant_digits), s = this._translate(e.unit_key, e.unit), c = e.format === "duration_s" || e.format === "datetime";
+		let t = Rl(this._context(), e.source, e.path), n = this._asNumber(t), r = e.divide_by ? this._asNumber(this._readValueRef(e.divide_by)) : void 0, i = e.divide_by ? n !== void 0 && r !== void 0 && r > 0 ? n / r : void 0 : t, a = e.fallback || q, o = e.format === "duration_s" ? this._formatDuration(i, e.digits, e.value_multiplier, a) : e.format === "datetime" ? this._formatDateTime(i, a) : this._formatPrimitive(i, e.digits, a, e.value_multiplier, e.format === "number", e.significant_digits), s = this._translate(e.unit_key, e.unit), c = e.format === "duration_s" || e.format === "datetime";
 		return o === a || !s || c ? o : `${o} ${s}`;
 	}
-	_formatPrimitive(e, t, n = Eu, r, i = !1, a) {
-		if (Nl(e)) return n || Eu;
+	_formatPrimitive(e, t, n = q, r, i = !1, a) {
+		if (Pl(e)) return n || q;
 		if (typeof e == "number" || i || r !== void 0) {
 			let o = this._asNumber(e);
 			if (o !== void 0) {
 				let e = o * (r ?? 1);
-				return Number.isFinite(e) ? this._formatNumber(e, t, a) : n || Eu;
+				return Number.isFinite(e) ? this._formatNumber(e, t, a) : n || q;
 			}
-			if (typeof e == "number" || i) return n || Eu;
+			if (typeof e == "number" || i) return n || q;
 		}
 		return typeof e == "boolean" ? e ? "true" : "false" : String(e);
 	}
 	_formatNumber(e, t, n) {
-		let r = { useGrouping: Du };
-		if (n !== void 0 && Pu(n)) r.maximumSignificantDigits = n;
+		let r = { useGrouping: Fu };
+		if (n !== void 0 && Hu(n)) r.maximumSignificantDigits = n;
 		else {
-			let e = Math.max(0, Math.min(Ou, Math.trunc(t ?? 0)));
+			let e = Math.max(0, Math.min(Iu, Math.trunc(t ?? 0)));
 			r.minimumFractionDigits = e, r.maximumFractionDigits = e;
 		}
 		return this._numberFormat(r).format(e);
 	}
 	_numberFormat(e) {
-		let t = this._formatLocale(), n = `${t ?? ""}|${JSON.stringify(e)}`, r = Au.get(n);
+		let t = this._formatLocale(), n = `${t ?? ""}|${JSON.stringify(e)}`, r = Ru.get(n);
 		if (r) return r;
 		let i;
 		try {
@@ -26368,16 +26431,16 @@ var Fu = class extends E {
 		} catch {
 			i = new Intl.NumberFormat(void 0, e);
 		}
-		return Au.set(n, i), i;
+		return Ru.set(n, i), i;
 	}
 	_formatStatusValue(e, t) {
 		let n = this._asNumber(t);
 		if (n === void 0) return "";
-		let r = e.value_multiplier ?? 1, i = this._translate(e.value_unit_key, e.value_unit), a = this._formatPrimitive(n, e.value_digits, Eu, r, !0);
+		let r = e.value_multiplier ?? 1, i = this._translate(e.value_unit_key, e.value_unit), a = this._formatPrimitive(n, e.value_digits, q, r, !0);
 		return i ? `${a} ${i}` : a;
 	}
 	_formatRawStatusValue(e) {
-		return Nl(e) ? "" : typeof e == "string" || typeof e == "boolean" ? String(e) : this._formatPrimitive(e);
+		return Pl(e) ? "" : typeof e == "string" || typeof e == "boolean" ? String(e) : this._formatPrimitive(e);
 	}
 	_formatDuration(e, t, n, r) {
 		let i = this._asNumber(e), a = i === void 0 ? void 0 : i * (n ?? 1);
@@ -26388,7 +26451,7 @@ var Fu = class extends E {
 				style: "unit",
 				unit: s,
 				unitDisplay: "short",
-				useGrouping: Du,
+				useGrouping: Fu,
 				maximumFractionDigits: Math.max(0, t ?? 1)
 			}).format(o);
 		} catch {
@@ -26454,11 +26517,11 @@ var Fu = class extends E {
 		});
 	}
 	_toneForValue(e) {
-		let t = Ll(this._context(), e.source, e.path);
+		let t = Rl(this._context(), e.source, e.path);
 		return e.tone_map?.[String(t)] ?? "muted";
 	}
 	_readValueRef(e) {
-		return Ll(this._context(), e.source, e.path);
+		return Rl(this._context(), e.source, e.path);
 	}
 	_asNumber(e) {
 		if (typeof e == "number") return Number.isFinite(e) ? e : void 0;
@@ -26467,66 +26530,15 @@ var Fu = class extends E {
 		return Number.isFinite(t) ? t : void 0;
 	}
 	_sourceMissing(e) {
-		return !this.hass || !this.config || Fl(this.hass, this.config)[e] === void 0;
+		return !this.hass || !this.config || Il(this.hass, this.config)[e] === void 0;
 	}
 	_conditionMatches(e) {
-		return !e || this._truthy(this._evaluateCondition(e));
-	}
-	_evaluateCondition(e) {
-		if (Array.isArray(e)) return e.map((e) => this._evaluateCondition(e));
-		if (!e || typeof e != "object") return e;
-		let t = e;
-		if ("var" in t) return this._readConditionVariable(t.var);
-		if ("!" in t) return !this._truthy(this._evaluateCondition(t["!"]));
-		if ("lower" in t) {
-			let e = this._evaluateCondition(t.lower);
-			return typeof e == "string" ? e.toLowerCase() : e;
-		}
-		if ("and" in t) return (Array.isArray(t.and) ? t.and : [t.and]).every((e) => this._truthy(this._evaluateCondition(e)));
-		if ("or" in t) return (Array.isArray(t.or) ? t.or : [t.or]).some((e) => this._truthy(this._evaluateCondition(e)));
-		for (let e of [
-			"==",
-			"!=",
-			">",
-			">=",
-			"<",
-			"<="
-		]) if (e in t) {
-			let n = Array.isArray(t[e]) ? t[e] : [], r = this._evaluateCondition(n[0]), i = this._evaluateCondition(n[1]);
-			return this._compareCondition(e, r, i);
-		}
-		return !0;
-	}
-	_readConditionVariable(e) {
-		if (typeof e != "string") return;
-		let t = jl(e), n = t[0];
-		if (n && [
-			"climate",
-			"diagnostic",
-			"power",
-			"humidity",
-			"temperature",
-			"config"
-		].includes(n)) return Ll(this._context(), n, t.slice(1));
-	}
-	_compareCondition(e, t, n) {
-		switch (e) {
-			case "==": return t === n;
-			case "!=": return t !== n;
-			case ">": return Number(t) > Number(n);
-			case ">=": return Number(t) >= Number(n);
-			case "<": return Number(t) < Number(n);
-			case "<=": return Number(t) <= Number(n);
-			default: return !1;
-		}
-	}
-	_truthy(e) {
-		return e !== !1 && e != null && e !== "" && e !== 0;
+		return Ou(this._context(), e);
 	}
 };
-customElements.get("eq-regulation-renderer") || customElements.define("eq-regulation-renderer", Fu);
+customElements.get("eq-regulation-renderer") || customElements.define("eq-regulation-renderer", Uu);
 // src/components/eq-regulation-dialog.ts
-var Iu = class extends E {
+var Wu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.mobileSectionMenuOpen = !1;
 	}
@@ -26850,21 +26862,21 @@ var Iu = class extends E {
 			return C`<div class="state" role="alert">${z(this.language, e)}</div>`;
 		}
 		if (!this.dashboard || this.dashboard.kind !== "regulation-dashboard" || this.dashboard.sections.length === 0) return C`<div class="state" role="alert">${z(this.language, "dialog.regulation.invalid")}</div>`;
-		let e = this._activeSectionId();
-		return this._isMobile() && this.dashboard.sections.length > 1 ? this._renderMobileSectionSheet(e) : C`
-      <div class="layout" ?single-section=${this.dashboard.sections.length === 1}>
-        ${this.dashboard.sections.length > 1 ? C`
+		let e = this._visibleSections(), t = this._activeSectionId();
+		return this._isMobile() && e.length > 1 ? this._renderMobileSectionSheet(t) : C`
+      <div class="layout" ?single-section=${e.length === 1}>
+        ${e.length > 1 ? C`
               <nav class="section-nav" aria-label=${z(this.language, "dialog.regulation.sections")}>
-                ${this.dashboard.sections.map((t) => {
-			let n = Tu(this.dashboard, this.language, t.title_key, t.title || t.id);
+                ${e.map((e) => {
+			let n = Eu(this.dashboard, this.language, e.title_key, e.title || e.id);
 			return C`
                     <button
                       class="section-button"
                       type="button"
-                      aria-current=${t.id === e ? "true" : "false"}
-                      @click=${() => this._selectSection(t.id)}
+                      aria-current=${e.id === t ? "true" : "false"}
+                      @click=${() => this._selectSection(e.id)}
                     >
-                      ${t.icon ? C`<ha-icon icon=${t.icon}></ha-icon>` : T}
+                      ${e.icon ? C`<ha-icon icon=${e.icon}></ha-icon>` : T}
                       <span>${n}</span>
                     </button>
                   `;
@@ -26876,7 +26888,7 @@ var Iu = class extends E {
           .config=${this.config}
           .viewModel=${this.viewModel}
           .dashboard=${this.dashboard}
-          .activeSectionId=${e}
+          .activeSectionId=${t}
           .language=${this.language}
         ></eq-regulation-renderer>
       </div>
@@ -26885,8 +26897,8 @@ var Iu = class extends E {
 	_renderMobileSectionMenu(e) {
 		return C`
       <nav class="mobile-section-list" aria-label=${z(this.language, "dialog.regulation.sections")}>
-        ${this.dashboard.sections.map((t) => {
-			let n = Tu(this.dashboard, this.language, t.title_key, t.title || t.id);
+        ${this._visibleSections().map((t) => {
+			let n = Eu(this.dashboard, this.language, t.title_key, t.title || t.id);
 			return C`
             <button
               class="mobile-section-button"
@@ -26938,15 +26950,21 @@ var Iu = class extends E {
 	_dialogTitle() {
 		let e = z(this.language, "dialog.regulation.title");
 		if (!this.dashboard) return e;
-		let t = Tu(this.dashboard, this.language, this.dashboard.title_key, this.dashboard.title);
+		let t = Eu(this.dashboard, this.language, this.dashboard.title_key, this.dashboard.title);
 		if (this._isMobile()) {
-			let n = this.dashboard.sections.find((e) => e.id === this._activeSectionId());
-			return (n ? Tu(this.dashboard, this.language, n.title_key, n.title || n.id) : "") || (t ? `${e} - ${t}` : e);
+			let n = Au(this._visibleSections(), this.activeSectionId);
+			return (n ? Eu(this.dashboard, this.language, n.title_key, n.title || n.id) : "") || (t ? `${e} - ${t}` : e);
 		}
 		return t ? `${e} - ${t}` : e;
 	}
+	_visibleSections() {
+		return !this.hass || !this.config ? [] : ku(this.dashboard, {
+			hass: this.hass,
+			config: this.config
+		});
+	}
 	_activeSectionId() {
-		return this.dashboard?.sections.find((e) => e.id === this.activeSectionId)?.id ?? this.dashboard?.sections[0]?.id;
+		return Au(this._visibleSections(), this.activeSectionId)?.id;
 	}
 	_selectSection(e) {
 		this.renderRoot.querySelector(".mobile-navigation-shell")?.removeAttribute("sheet-open"), window.requestAnimationFrame(() => this._dispatchSectionSelected(e));
@@ -26978,9 +26996,9 @@ var Iu = class extends E {
 		return window.matchMedia("(max-width: 600px)").matches;
 	}
 };
-customElements.get("eq-regulation-dialog") || customElements.define("eq-regulation-dialog", Iu);
+customElements.get("eq-regulation-dialog") || customElements.define("eq-regulation-dialog", Wu);
 // src/components/eq-lock-dialog.ts
-var Lu = 4, Ru = [
+var Gu = 4, Ku = [
 	"1",
 	"2",
 	"3",
@@ -26993,10 +27011,10 @@ var Lu = 4, Ru = [
 	"spacer",
 	"0",
 	"backspace"
-], zu = class extends E {
+], qu = class extends E {
 	constructor(...e) {
 		super(...e), this.open = !1, this.entityId = "", this.isLocking = !0, this._code = "", this._error = !1, this._loading = !1, this._onKeyDown = (e) => {
-			this.open && (e.key >= "0" && e.key <= "9" ? this._pressDigit(e.key) : e.key === "Backspace" ? this._pressBackspace() : e.key === "Escape" ? this._cancel() : e.key === "Enter" && this._code.length === Lu && this._validate());
+			this.open && (e.key >= "0" && e.key <= "9" ? this._pressDigit(e.key) : e.key === "Backspace" ? this._pressBackspace() : e.key === "Escape" ? this._cancel() : e.key === "Enter" && this._code.length === Gu && this._validate());
 		};
 	}
 	static {
@@ -27217,7 +27235,7 @@ var Lu = 4, Ru = [
           <span>${t} — ${n}</span>
         </div>
         <div class="dots" ?error=${this._error}>
-          ${Array.from({ length: Lu }, (e, t) => C`
+          ${Array.from({ length: Gu }, (e, t) => C`
             <div
               class="dot"
               ?filled=${t < this._code.length && !this._error}
@@ -27227,7 +27245,7 @@ var Lu = 4, Ru = [
         </div>
         <div class="error-msg">${this._error ? r : T}</div>
         <div class="keypad">
-          ${Ru.map((e) => this._renderKey(e))}
+          ${Ku.map((e) => this._renderKey(e))}
         </div>
         <button class="cancel" @click=${this._cancel}>${i}</button>
       </div>
@@ -27245,7 +27263,7 @@ var Lu = 4, Ru = [
       ` : e === "spacer" ? C`<div></div>` : C`
       <button
         class="key"
-        ?disabled=${this._loading || this._code.length >= Lu}
+        ?disabled=${this._loading || this._code.length >= Gu}
         @click=${() => this._pressDigit(e)}
       >
         ${e}
@@ -27253,13 +27271,13 @@ var Lu = 4, Ru = [
     `;
 	}
 	_pressDigit(e) {
-		this._loading || this._code.length >= Lu || (this._error = !1, this._code += e, this._code.length === Lu && this._validate());
+		this._loading || this._code.length >= Gu || (this._error = !1, this._code += e, this._code.length === Gu && this._validate());
 	}
 	_pressBackspace() {
 		this._loading || this._code.length === 0 || (this._error = !1, this._code = this._code.slice(0, -1));
 	}
 	async _validate() {
-		if (this._loading || !this.hass || this._code.length < Lu) return;
+		if (this._loading || !this.hass || this._code.length < Gu) return;
 		this._loading = !0;
 		let e = this.isLocking ? "lock" : "unlock";
 		try {
@@ -27283,9 +27301,9 @@ var Lu = 4, Ru = [
 		}));
 	}
 };
-customElements.get("eq-lock-dialog") || customElements.define("eq-lock-dialog", zu);
+customElements.get("eq-lock-dialog") || customElements.define("eq-lock-dialog", qu);
 // src/components/eq-main-card.ts
-var Bu = "equinox", Vu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent.red.pink.purple.deep-purple.indigo.blue.light-blue.cyan.teal.green.light-green.lime.yellow.amber.orange.deep-orange.brown.light-grey.grey.dark-grey.blue-grey.black.white.primary-text.secondary-text.disabled".split(".")), Hu = [
+var Ju = "equinox", Yu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent.red.pink.purple.deep-purple.indigo.blue.light-blue.cyan.teal.green.light-green.lime.yellow.amber.orange.deep-orange.brown.light-grey.grey.dark-grey.blue-grey.black.white.primary-text.secondary-text.disabled".split(".")), Xu = [
 	{
 		key: "hasOverpowering",
 		icon: "mdi:flash-alert",
@@ -27313,7 +27331,7 @@ var Bu = "equinox", Vu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent
 		tone: "boost",
 		messageKeys: ["target_temp_timed_preset"]
 	}
-], Uu = {
+], Zu = {
 	safety_detected: {
 		icon: "mdi:thermometer-alert",
 		tone: "danger"
@@ -27402,64 +27420,64 @@ var Bu = "equinox", Vu = /* @__PURE__ */ new Set(/* @__PURE__ */ "primary.accent
 		icon: "mdi:alert-box-outline",
 		tone: "warning"
 	}
-}, Wu = {
+}, Qu = {
 	preheating: {
 		icon: "mdi:radiator",
-		tone: q("preheating")
+		tone: K("preheating")
 	},
 	heat: {
 		icon: "mdi:radiator",
-		tone: q("heating")
+		tone: K("heating")
 	},
 	heating: {
 		icon: "mdi:radiator",
-		tone: q("heating")
+		tone: K("heating")
 	},
 	cool: {
 		icon: "mdi:hvac",
-		tone: q("cooling")
+		tone: K("cooling")
 	},
 	cooling: {
 		icon: "mdi:hvac",
-		tone: q("cooling")
+		tone: K("cooling")
 	},
 	drying: {
 		icon: "mdi:water-percent",
-		tone: q("drying")
+		tone: K("drying")
 	},
 	fan: {
 		icon: "mdi:fan",
-		tone: q("fan")
+		tone: K("fan")
 	},
-	idle: { tone: q("idle") },
+	idle: { tone: K("idle") },
 	defrosting: {
 		icon: "mdi:snowflake-melt",
-		tone: q("defrosting")
+		tone: K("defrosting")
 	}
 };
 function J(e) {
 	return typeof e == "number" && Number.isFinite(e);
 }
-function Gu(e) {
+function $u(e) {
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(255, Math.max(0, Math.round(t)));
 }
-function Ku(e) {
+function ed(e) {
 	if (typeof e == "string" && e.trim() !== "") {
 		let t = e.trim();
-		return Vu.has(t) ? `var(--${t}-color)` : t;
+		return Yu.has(t) ? `var(--${t}-color)` : t;
 	}
 	if (!Array.isArray(e) || e.length < 3) return;
-	let [t, n, r] = e.map(Gu);
+	let [t, n, r] = e.map($u);
 	if ([
 		t,
 		n,
 		r
 	].every((e) => e !== void 0)) return `rgb(${t}, ${n}, ${r})`;
 }
-function qu(e) {
+function td(e) {
 	if (Array.isArray(e) && e.length >= 3) {
-		let [t, n, r] = e.map(Gu);
+		let [t, n, r] = e.map($u);
 		return [
 			t,
 			n,
@@ -27487,31 +27505,31 @@ function qu(e) {
 		i,
 		a,
 		o
-	].map(Gu);
+	].map($u);
 	if (s.every((e) => e !== void 0)) return {
 		r: s[0],
 		g: s[1],
 		b: s[2]
 	};
 }
-function Ju({ r: e, g: t, b: n }) {
+function nd({ r: e, g: t, b: n }) {
 	let r = (e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	};
 	return r(e) * .2126 + r(t) * .7152 + r(n) * .0722;
 }
-function Yu(e, t) {
+function rd(e, t) {
 	if (t !== void 0 && t < 70) return;
-	let n = qu(e);
-	if (n) return Ju(n) > .42 ? "#111418" : "#ffffff";
+	let n = td(e);
+	if (n) return nd(n) > .42 ? "#111418" : "#ffffff";
 }
-function Xu(e) {
+function id(e) {
 	if (e == null || e === "") return;
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(100, Math.max(0, t));
 }
-var Zu = class extends E {
+var ad = class extends E {
 	constructor(...e) {
 		super(...e), this._activeDialog = null, this._lockDialogOpen = !1, this._lockIsLocking = !1, this._regulationLoadKey = "", this._regulationMobileSectionMenuOpen = !1, this._regulationBrowserHistoryDepth = 0, this._browserHistoryInstanceId = `equinox-${Math.random().toString(36).slice(2)}`, this._syncingBrowserHistory = !1, this._handleBrowserPopState = (e) => {
 			let t = this._browserHistoryEntry(e.state);
@@ -27556,8 +27574,8 @@ var Zu = class extends E {
 	}
 	static {
 		this.styles = [
-			Ul,
 			Wl,
+			Gl,
 			o`
       :host {
         display: block;
@@ -29409,7 +29427,7 @@ var Zu = class extends E {
         transition: opacity 0.2s;
       }
     `,
-			Gl
+			Kl
 		];
 	}
 	connectedCallback() {
@@ -29447,7 +29465,7 @@ var Zu = class extends E {
 		].join("|");
 	}
 	_browserHistoryEntry(e = window.history.state) {
-		let t = typeof e == "object" && e ? e[Bu] : void 0;
+		let t = typeof e == "object" && e ? e[Ju] : void 0;
 		if (typeof t != "object" || !t) return;
 		let n = t;
 		if (!(n.instanceId !== this._browserHistoryInstanceId || n.layer !== "history-dialog" && n.layer !== "schedule-dialog" && n.layer !== "regulation-dialog" && n.layer !== "sensor-more-info-dialog")) return {
@@ -29461,7 +29479,7 @@ var Zu = class extends E {
 	_browserHistoryState(e) {
 		return {
 			...typeof window.history.state == "object" && window.history.state !== null ? window.history.state : {},
-			[Bu]: {
+			[Ju]: {
 				instanceId: this._browserHistoryInstanceId,
 				...e
 			}
@@ -29469,7 +29487,7 @@ var Zu = class extends E {
 	}
 	_clearBrowserHistoryState() {
 		let e = typeof window.history.state == "object" && window.history.state !== null ? { ...window.history.state } : {};
-		delete e[Bu], window.history.replaceState(e, "", window.location.href);
+		delete e[Ju], window.history.replaceState(e, "", window.location.href);
 	}
 	_sameBrowserHistoryEntry(e) {
 		let t = this._browserHistoryEntry();
@@ -29528,16 +29546,16 @@ var Zu = class extends E {
 	}
 	_regulationLoadCacheKey() {
 		if (!this.hass || !this.config) return;
-		let e = Vl(this.hass, this.config);
+		let e = Hl(this.hass, this.config);
 		return e.available ? `${e.mode}:${e.source}:${e.algorithm}` : `${e.mode}:${e.reason}:${e.algorithm ?? ""}`;
 	}
 	_ensureRegulationDashboard() {
 		if (!this.hass || !this.config) return Promise.resolve(void 0);
-		let e = Vl(this.hass, this.config), t = this._regulationLoadCacheKey();
+		let e = Hl(this.hass, this.config), t = this._regulationLoadCacheKey();
 		if (!t) return Promise.resolve(void 0);
 		if (t !== this._regulationLoadKey && (this._regulationLoadKey = t, this._regulationLoadResult = void 0, this._regulationLoadPromise = void 0, this._regulationActiveSectionId = void 0, this._regulationMobileSectionMenuOpen = !1, this._regulationBrowserHistoryDepth = 0), this._regulationLoadResult) return Promise.resolve(this._regulationLoadResult);
 		if (this._regulationLoadPromise) return this._regulationLoadPromise;
-		let n = Sl(e).then((e) => (this._regulationLoadKey === t && (this._regulationLoadResult = e, this._regulationLoadPromise = void 0, e.status === "loaded" && !this._regulationActiveSectionId && (this._regulationActiveSectionId = e.dashboard.sections[0]?.id)), e));
+		let n = Cl(e).then((e) => (this._regulationLoadKey === t && (this._regulationLoadResult = e, this._regulationLoadPromise = void 0, e.status === "loaded" && !this._regulationActiveSectionId && (this._regulationActiveSectionId = e.dashboard.sections[0]?.id)), e));
 		return this._regulationLoadPromise = n, n;
 	}
 	async _openRegulationDialog(e) {
@@ -29567,7 +29585,7 @@ var Zu = class extends E {
 		let t = this.renderRoot.querySelector("ha-card");
 		if (!t) return;
 		this._borderWidthSynced = !0, this._borderWidthThemes = e;
-		let n = gl(getComputedStyle(t).getPropertyValue("--ha-card-border-width"));
+		let n = _l(getComputedStyle(t).getPropertyValue("--ha-card-border-width"));
 		n ? this.style.setProperty("--equinox-card-border-width", n) : this.style.removeProperty("--equinox-card-border-width");
 	}
 	render() {
@@ -29818,7 +29836,7 @@ var Zu = class extends E {
     `;
 	}
 	_cardStyle() {
-		let e = Ku(this.config?.card_background_color), t = Xu(this.config?.card_background_opacity), n = Yu(this.config?.card_background_color, t), r = e && t !== void 0 ? `color-mix(in srgb, ${e} ${t}%, transparent)` : e || (t === void 0 ? void 0 : `color-mix(in srgb, var(--equinox-card-bg) ${t}%, transparent)`), i = [];
+		let e = ed(this.config?.card_background_color), t = id(this.config?.card_background_opacity), n = rd(this.config?.card_background_color, t), r = e && t !== void 0 ? `color-mix(in srgb, ${e} ${t}%, transparent)` : e || (t === void 0 ? void 0 : `color-mix(in srgb, var(--equinox-card-bg) ${t}%, transparent)`), i = [];
 		return r && (i.push(`--equinox-config-card-bg: ${r}`), i.push(`--equinox-card-surface-bg: ${r}`), i.push(`--equinox-mode-control-bg: ${r}`)), n && i.push(`--equinox-card-surface-text-color: ${n}`), i.length > 0 ? `${i.join("; ")};` : "";
 	}
 	_language() {
@@ -30055,7 +30073,7 @@ var Zu = class extends E {
         title=${e}
         aria-label=${e}
         ?locked=${t}
-        tone=${hl(t)}
+        tone=${gl(t)}
         @click=${this._toggleLock}
       >
         <ha-icon .icon=${t ? "mdi:lock" : "mdi:lock-open-outline"}></ha-icon>
@@ -30081,21 +30099,21 @@ var Zu = class extends E {
 		let n = e ?? "";
 		if (n === "preheating" || n === "heat" || n === "heating") return {
 			icon: "mdi:radiator",
-			tone: q(n === "preheating" ? "preheating" : "heating")
+			tone: K(n === "preheating" ? "preheating" : "heating")
 		};
 		if (n === "cool" || n === "cooling") return {
 			icon: "mdi:hvac",
-			tone: q("cooling")
+			tone: K("cooling")
 		};
 		if (t === "heat") return {
 			icon: "mdi:radiator-disabled",
-			tone: q("idle")
+			tone: K("idle")
 		};
 		if (t === "cool") return {
 			icon: "mdi:hvac-off",
-			tone: q("idle")
+			tone: K("idle")
 		};
-		let r = e ? Wu[e] : void 0, i = r?.icon || (t ? this._hvacIcon(t) : "");
+		let r = e ? Qu[e] : void 0, i = r?.icon || (t ? this._hvacIcon(t) : "");
 		return i ? {
 			icon: i,
 			tone: r?.tone ?? this._modeTone(t)
@@ -30104,10 +30122,10 @@ var Zu = class extends E {
 	_renderEvents() {
 		let e = this.viewModel?.vt?.events, t = this.viewModel?.vt?.messages ?? [];
 		if (!e || this.config?.show_events === !1) return [];
-		let n = new Set(Hu.filter((e) => e.key === "hasTimer").flatMap((e) => e.messageKeys ?? [])), r = t.map((e) => {
+		let n = new Set(Xu.filter((e) => e.key === "hasTimer").flatMap((e) => e.messageKeys ?? [])), r = t.map((e) => {
 			let t = n.has(e.key) ? (e) => this._openBoost(e) : void 0;
 			return this._renderMessageIcon(e, t);
-		}), i = Hu.filter((n) => {
+		}), i = Xu.filter((n) => {
 			let r = n.messageKeys ?? [];
 			return e[n.key] && !r.some((e) => t.some((t) => t.key === e));
 		}).map((e) => {
@@ -30162,7 +30180,7 @@ var Zu = class extends E {
     `;
 	}
 	_messageIcon(e) {
-		return Uu[e] ?? {
+		return Zu[e] ?? {
 			icon: "mdi:information-outline",
 			tone: "info"
 		};
@@ -30634,7 +30652,7 @@ var Zu = class extends E {
 		if (e === "cooling" || e === "cool") return "cool";
 	}
 	_modeTone(e) {
-		return e ? V({
+		return e ? jc({
 			config: this.config,
 			family: "hvac",
 			mode: e,
@@ -30642,11 +30660,11 @@ var Zu = class extends E {
 		}) : "";
 	}
 	_presetTone(e) {
-		return this.viewModel?.climate.availability === "available" ? V({
+		return this.viewModel?.climate.availability === "available" ? jc({
 			config: this.config,
 			family: "preset",
 			mode: e,
-			defaultTone: fl(e, this.viewModel?.climate.hvacMode)
+			defaultTone: pl(e, this.viewModel?.climate.hvacMode)
 		}) : "off";
 	}
 	_hidePreset(e) {
@@ -30654,7 +30672,7 @@ var Zu = class extends E {
 		return e === "frost" && t !== "heat" && t !== "off";
 	}
 	_visibleHvacModes() {
-		return H({
+		return V({
 			config: this.config,
 			family: "hvac",
 			modes: this.viewModel?.climate.hvacModes ?? [],
@@ -30662,7 +30680,7 @@ var Zu = class extends E {
 		});
 	}
 	_visiblePresetModes() {
-		return H({
+		return V({
 			config: this.config,
 			family: "preset",
 			modes: this.viewModel?.climate.presetModes ?? [],
@@ -30671,7 +30689,7 @@ var Zu = class extends E {
 	}
 	_visibleFanModes() {
 		let e = this.viewModel?.vt?.fan.kind === "legacy" ? uc : this.viewModel?.climate.fanModes ?? [];
-		return H({
+		return V({
 			config: this.config,
 			family: "fan",
 			modes: e,
@@ -30679,7 +30697,7 @@ var Zu = class extends E {
 		});
 	}
 	_visibleSwingModes() {
-		return H({
+		return V({
 			config: this.config,
 			family: "swing",
 			modes: this.viewModel?.climate.swingModes ?? [],
@@ -30687,7 +30705,7 @@ var Zu = class extends E {
 		});
 	}
 	_visibleSwingHorizontalModes() {
-		return H({
+		return V({
 			config: this.config,
 			family: "swing_horizontal",
 			modes: this.viewModel?.climate.swingHorizontalModes ?? [],
@@ -30711,21 +30729,21 @@ var Zu = class extends E {
 		if (this.viewModel?.climate.availability !== "available") return "off";
 		if (this.viewModel?.vt?.fan.kind === "plugin") return this.viewModel.vt.fan.isEnabled ? "fan-auto" : "fan-off";
 		let e = this._activeFanDisplayMode();
-		return e ? V({
+		return e ? jc({
 			config: this.config,
 			family: "fan",
 			mode: e,
-			defaultTone: pl(e)
+			defaultTone: ml(e)
 		}) : "";
 	}
 	_swingRailTone() {
 		if (this.viewModel?.climate.availability !== "available") return "off";
 		let e = this.viewModel?.climate.swingMode ?? this.viewModel?.climate.swingHorizontalMode, t = this.viewModel?.climate.swingMode ? "swing" : "swing_horizontal";
-		return e ? V({
+		return e ? jc({
 			config: this.config,
 			family: t,
 			mode: e,
-			defaultTone: ml(e)
+			defaultTone: hl(e)
 		}) : "";
 	}
 	_fanIconClass() {
@@ -30875,7 +30893,7 @@ var Zu = class extends E {
 		t.value = new Intl.NumberFormat(this._language(), {
 			minimumFractionDigits: i,
 			maximumFractionDigits: i
-		}).format(a), Zc({
+		}).format(a), Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -30896,7 +30914,7 @@ var Zu = class extends E {
 		t.value = new Intl.NumberFormat(this._language(), {
 			minimumFractionDigits: o,
 			maximumFractionDigits: o
-		}).format(a[n]), Zc({
+		}).format(a[n]), Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -30908,7 +30926,7 @@ var Zu = class extends E {
 	_changeTemperature(e) {
 		if (!this.hass || !this.config || !this.viewModel || !J(this.viewModel.climate.targetTemperature)) return;
 		let t = this.viewModel.climate.targetTempStep ?? .5, n = this._clampTemperature(this.viewModel.climate.targetTemperature + t * e);
-		Zc({
+		Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -30919,7 +30937,7 @@ var Zu = class extends E {
 		let n = this.viewModel.climate.targetTemperatureRange?.[e];
 		if (!J(n)) return;
 		let r = this.viewModel.climate.targetTempStep ?? .5, i = this._rangeWith(e, n + r * t);
-		i && Zc({
+		i && Qc({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -30948,14 +30966,14 @@ var Zu = class extends E {
 		return Number(i.toFixed(2));
 	}
 	_setHvacMode(e) {
-		this.hass && this.config && this.viewModel && Qc({
+		this.hass && this.config && this.viewModel && $c({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
 		}, e);
 	}
 	_setPresetMode(e) {
-		this.hass && this.config && this.viewModel && $c({
+		this.hass && this.config && this.viewModel && el({
 			hass: this.hass,
 			entityId: this.config.entity,
 			viewModel: this.viewModel
@@ -31012,26 +31030,26 @@ var Zu = class extends E {
 			entityId: this.config.entity,
 			viewModel: this.viewModel
 		};
-		this.viewModel.vt.lock.isLocked ? ll(e) : cl(e);
+		this.viewModel.vt.lock.isLocked ? ul(e) : ll(e);
 	}
 };
-customElements.get("eq-main-card") || customElements.define("eq-main-card", Zu);
+customElements.get("eq-main-card") || customElements.define("eq-main-card", ad);
 // src/data/format.ts
-var Qu = /* @__PURE__ */ new Set(["unknown", "unavailable"]);
-function $u(e) {
-	return e == null || typeof e == "string" && Qu.has(e);
+var od = /* @__PURE__ */ new Set(["unknown", "unavailable"]);
+function sd(e) {
+	return e == null || typeof e == "string" && od.has(e);
 }
 function Y(e) {
-	if (!($u(e) || typeof e != "string" || e.trim() === "")) return e;
+	if (!(sd(e) || typeof e != "string" || e.trim() === "")) return e;
 }
 function X(e) {
-	if ($u(e)) return;
+	if (sd(e)) return;
 	if (typeof e == "number") return Number.isFinite(e) ? e : void 0;
 	if (typeof e != "string" || e.trim() === "") return;
 	let t = Number(e);
 	return Number.isFinite(t) ? t : void 0;
 }
-function ed(e) {
+function cd(e) {
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string" && e.trim() !== "") : [];
 }
 function Z(...e) {
@@ -31044,57 +31062,57 @@ function Q(e) {
 function $(e, t) {
 	return t.reduce((e, t) => Q(e)?.[t], e);
 }
-function td(e) {
+function ld(e) {
 	return e === !0;
 }
-function nd(e) {
+function ud(e) {
 	return Array.isArray(e) ? e.filter((e) => typeof e == "string" && e.trim() !== "") : typeof e == "string" && e.trim() !== "" ? [e] : [];
 }
-function rd(e) {
+function dd(e) {
 	return e === "safety_detected" || e === "heating_failure" || e === "cooling_failure" ? "danger" : e === "overpowering_detected" || e === "not_initialized" ? "alert" : "info";
 }
-function id(e) {
+function fd(e) {
 	return {
-		isPresenceConfigured: td(e.is_presence_configured),
-		isPowerConfigured: td(e.is_power_configured),
-		isMotionConfigured: td(e.is_motion_configured),
-		isWindowConfigured: td(e.is_window_configured),
-		isWindowAutoConfigured: td(e.is_window_auto_configured),
-		isSafetyConfigured: td(e.is_safety_configured),
-		isLockConfigured: td(e.is_lock_configured),
-		isHeatingFailureDetectionConfigured: td(e.is_heating_failure_detection_configured),
-		isRepairIncorrectStateConfigured: td(e.is_repair_incorrect_state_configured)
+		isPresenceConfigured: ld(e.is_presence_configured),
+		isPowerConfigured: ld(e.is_power_configured),
+		isMotionConfigured: ld(e.is_motion_configured),
+		isWindowConfigured: ld(e.is_window_configured),
+		isWindowAutoConfigured: ld(e.is_window_auto_configured),
+		isSafetyConfigured: ld(e.is_safety_configured),
+		isLockConfigured: ld(e.is_lock_configured),
+		isHeatingFailureDetectionConfigured: ld(e.is_heating_failure_detection_configured),
+		isRepairIncorrectStateConfigured: ld(e.is_repair_incorrect_state_configured)
 	};
 }
-function ad(e) {
+function pd(e) {
 	let t = Y($(e, ["configuration", "type"])), n = [];
 	return (e.is_over_switch === !0 || t === "over_switch") && n.push("over_switch"), (e.is_over_valve === !0 || t === "over_valve") && n.push("over_valve"), (e.is_over_climate === !0 || t === "over_climate") && n.push("over_climate"), ($(e, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0 || $(e, ["configuration", "have_valve_regulation"]) === !0) && n.push("over_climate_valve"), n;
 }
-var od = /* @__PURE__ */ new Set([
+var md = /* @__PURE__ */ new Set([
 	"hvac_off_auto_start_stop",
 	"hvac_fan_only_auto_start_stop",
 	"hvac_dry_auto_start_stop"
-]), sd = /* @__PURE__ */ new Set([
+]), hd = /* @__PURE__ */ new Set([
 	"off",
 	"fan_only",
 	"dry"
 ]);
-function cd(e, t, n) {
-	let r = nd($(e, ["specific_states", "messages"]));
-	return n && od.has(n) && r.push(n), $(e, ["safety_manager", "safety_state"]) === "on" && r.push("safety_detected"), $(e, ["heating_failure_detection_manager", "heating_failure_state"]) === "on" && r.push("heating_failure"), $(e, ["heating_failure_detection_manager", "cooling_failure_state"]) === "on" && r.push("cooling_failure"), $(e, ["power_manager", "overpowering_state"]) === "on" && r.push("overpowering_detected"), ud(e, t) && r.push("smartpi_calibration"), [...new Set(r)].map((e) => ({
+function gd(e, t, n) {
+	let r = ud($(e, ["specific_states", "messages"]));
+	return n && md.has(n) && r.push(n), $(e, ["safety_manager", "safety_state"]) === "on" && r.push("safety_detected"), $(e, ["heating_failure_detection_manager", "heating_failure_state"]) === "on" && r.push("heating_failure"), $(e, ["heating_failure_detection_manager", "cooling_failure_state"]) === "on" && r.push("cooling_failure"), $(e, ["power_manager", "overpowering_state"]) === "on" && r.push("overpowering_detected"), vd(e, t) && r.push("smartpi_calibration"), [...new Set(r)].map((e) => ({
 		key: e,
-		severity: rd(e)
+		severity: dd(e)
 	}));
 }
-function ld(e) {
+function _d(e) {
 	return Z(Y($(e, ["configuration", "proportional_function"])), Y($(e, ["vtherm_over_valve", "function"])), Y($(e, [
 		"vtherm_over_climate_valve",
 		"valve_regulation",
 		"function"
 	])), Y($(e, ["specific_states", "proportional_function"])));
 }
-function ud(e, t) {
-	let n = ld(e)?.toLowerCase(), r = Y($(e, ["specific_states", "regulation_diagnostics"])), i = r ? t.states[r]?.attributes : void 0;
+function vd(e, t) {
+	let n = _d(e)?.toLowerCase(), r = Y($(e, ["specific_states", "regulation_diagnostics"])), i = r ? t.states[r]?.attributes : void 0;
 	if (n !== "smartpi" || $(i, ["schema_version"]) !== 2) return !1;
 	let a = Y($(i, [
 		"live",
@@ -31107,13 +31125,13 @@ function ud(e, t) {
 	]))?.trim().toLowerCase();
 	return a === "calibration" || o !== void 0 && o !== "idle";
 }
-function dd(e, t) {
-	return e !== void 0 && e.entity_id.startsWith(`${t}.`) && !$u(e.state);
+function yd(e, t) {
+	return e !== void 0 && e.entity_id.startsWith(`${t}.`) && !sd(e.state);
 }
-function fd(e, t, n) {
-	let r = n.attributes, i = Q(r.specific_states), a = ad(r);
+function bd(e, t, n) {
+	let r = n.attributes, i = Q(r.specific_states), a = pd(r);
 	if (!(a.length > 0 || i !== void 0 || Q(r.configuration) !== void 0)) return;
-	let o = id(r), s = Z(X($(r, ["vtherm_over_switch", "power_percent"])), X($(r, [
+	let o = fd(r), s = Z(X($(r, ["vtherm_over_switch", "power_percent"])), X($(r, [
 		"vtherm_over_climate",
 		"valve_regulation",
 		"power_percent"
@@ -31121,13 +31139,13 @@ function fd(e, t, n) {
 		"vtherm_over_climate_valve",
 		"valve_regulation",
 		"valve_open_percent"
-	])), X(r.valve_open_percent)), l = $(r, ["timed_preset_manager", "is_active"]) === !0, u = Z($(r, ["lock_manager", "is_locked"]) === !0 || void 0, $(r, ["specific_states", "is_locked"]) === !0 || void 0) === !0, d = Z(Y($(r, ["specific_states", "hvac_mode_reason"])), Y($(r, ["specific_states", "hvac_off_reason"]))), f = cd(r, t, d), p = Y($(r, ["vtherm_over_climate", "auto_fan_mode"])), m = Y($(r, ["vtherm_over_climate", "current_auto_fan_mode"])), h = Array.isArray(r.auto_fan) ? void 0 : Q(r.auto_fan), g = h ? "plugin" : p !== void 0 || m !== void 0 ? "legacy" : "none", _ = e.auto_fan_enable_entity ? t.states[e.auto_fan_enable_entity] : void 0, v = dd(_, "switch"), y = Q(r.auto_start_stop_manager), ee = e.auto_start_stop_enable_entity ? t.states[e.auto_start_stop_enable_entity] : void 0, te = e.auto_start_stop_stop_mode_entity ? t.states[e.auto_start_stop_stop_mode_entity] : void 0, b = ed(te?.attributes.options).filter((e) => sd.has(e)), x = e.power_entity ? t.states[e.power_entity] : void 0, ne = Y($(r, ["requested_state", "hvac_mode"]));
+	])), X(r.valve_open_percent)), l = $(r, ["timed_preset_manager", "is_active"]) === !0, u = Z($(r, ["lock_manager", "is_locked"]) === !0 || void 0, $(r, ["specific_states", "is_locked"]) === !0 || void 0) === !0, d = Z(Y($(r, ["specific_states", "hvac_mode_reason"])), Y($(r, ["specific_states", "hvac_off_reason"]))), f = gd(r, t, d), p = Y($(r, ["vtherm_over_climate", "auto_fan_mode"])), m = Y($(r, ["vtherm_over_climate", "current_auto_fan_mode"])), h = Array.isArray(r.auto_fan) ? void 0 : Q(r.auto_fan), g = h ? "plugin" : p !== void 0 || m !== void 0 ? "legacy" : "none", _ = e.auto_fan_enable_entity ? t.states[e.auto_fan_enable_entity] : void 0, v = yd(_, "switch"), y = Q(r.auto_start_stop_manager), ee = e.auto_start_stop_enable_entity ? t.states[e.auto_start_stop_enable_entity] : void 0, te = e.auto_start_stop_stop_mode_entity ? t.states[e.auto_start_stop_stop_mode_entity] : void 0, b = cd(te?.attributes.options).filter((e) => hd.has(e)), x = e.power_entity ? t.states[e.power_entity] : void 0, ne = Y($(r, ["requested_state", "hvac_mode"]));
 	return {
 		isVt: !0,
 		types: a,
 		configuration: {
 			type: Y($(r, ["configuration", "type"])),
-			proportionalFunction: ld(r),
+			proportionalFunction: _d(r),
 			haveValveRegulation: $(r, ["configuration", "have_valve_regulation"]) === !0 || $(r, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0
 		},
 		flags: o,
@@ -31180,8 +31198,8 @@ function fd(e, t, n) {
 			stopMode: Y(y?.auto_start_stop_stop_mode),
 			stopModeOptions: b,
 			hvacModeReason: d,
-			enableEntityAvailable: dd(ee, "switch"),
-			stopModeEntityAvailable: dd(te, "select")
+			enableEntityAvailable: yd(ee, "switch"),
+			stopModeEntityAvailable: yd(te, "select")
 		},
 		specificStates: i,
 		currentState: Q(r.current_state),
@@ -31197,22 +31215,22 @@ function fd(e, t, n) {
 	};
 }
 // src/data/climate-state.ts
-function pd(e) {
+function xd(e) {
 	return typeof e == "object" && e ? e : void 0;
 }
-function md(e, t) {
-	return t.reduce((e, t) => pd(e)?.[t], e);
+function Sd(e, t) {
+	return t.reduce((e, t) => xd(e)?.[t], e);
 }
-function hd(e) {
+function Cd(e) {
 	return e.state === "unavailable" ? "unavailable" : e.state === "unknown" ? "unknown" : "available";
 }
-function gd(e, t, n) {
+function wd(e, t, n) {
 	return Z(X(n.humidity), e.humidity_entity ? X(t.states[e.humidity_entity]?.state) : void 0);
 }
-function _d(e, t) {
+function Td(e, t) {
 	if (!e.temperature_entity) return;
 	let n = t.states[e.temperature_entity]?.state;
-	if (!n || $u(n)) return;
+	if (!n || sd(n)) return;
 	let r = parseFloat(n);
 	if (!Number.isFinite(r)) return;
 	let i = n.indexOf(".");
@@ -31222,7 +31240,7 @@ function _d(e, t) {
 		entityId: e.temperature_entity
 	};
 }
-function vd(e, t) {
+function Ed(e, t) {
 	if (!e.power_entity) return {};
 	let n = t.states[e.power_entity];
 	return {
@@ -31230,70 +31248,70 @@ function vd(e, t) {
 		instantPowerUnit: Y(n?.attributes.unit_of_measurement)
 	};
 }
-function yd(e, t, n) {
-	let r = n.attributes, i = _d(e, t), a = Z($u(n.state) ? void 0 : n.state, Y(r.hvac_mode), Y(md(r, ["current_state", "hvac_mode"]))), o = Z(Y(r.preset_mode), Y(md(r, ["current_state", "preset"]))), s = a === "cool" && o === "frost" ? "none" : o;
+function Dd(e, t, n) {
+	let r = n.attributes, i = Td(e, t), a = Z(sd(n.state) ? void 0 : n.state, Y(r.hvac_mode), Y(Sd(r, ["current_state", "hvac_mode"]))), o = Z(Y(r.preset_mode), Y(Sd(r, ["current_state", "preset"]))), s = a === "cool" && o === "frost" ? "none" : o;
 	return {
 		entityId: n.entity_id,
 		name: e.name ?? Y(r.friendly_name),
-		availability: hd(n),
+		availability: Cd(n),
 		hvacMode: a,
 		hvacAction: Y(r.hvac_action),
-		targetTemperature: Z(X(r.temperature), X(md(r, ["current_state", "target_temperature"]))),
+		targetTemperature: Z(X(r.temperature), X(Sd(r, ["current_state", "target_temperature"]))),
 		currentTemperature: i?.value ?? X(r.current_temperature),
 		currentTemperatureDecimals: i?.decimals,
 		temperatureEntityId: i?.entityId,
-		currentHumidity: gd(e, t, r),
-		hvacModes: ed(r.hvac_modes),
-		presetModes: ed(r.preset_modes),
+		currentHumidity: wd(e, t, r),
+		hvacModes: cd(r.hvac_modes),
+		presetModes: cd(r.preset_modes),
 		presetMode: s,
 		fanMode: Y(r.fan_mode),
-		fanModes: ed(r.fan_modes),
+		fanModes: cd(r.fan_modes),
 		swingMode: Y(r.swing_mode),
-		swingModes: ed(r.swing_modes),
+		swingModes: cd(r.swing_modes),
 		swingHorizontalMode: Y(r.swing_horizontal_mode),
-		swingHorizontalModes: ed(r.swing_horizontal_modes),
+		swingHorizontalModes: cd(r.swing_horizontal_modes),
 		minTemp: X(r.min_temp),
 		maxTemp: X(r.max_temp),
-		targetTempStep: Z(X(r.target_temp_step), X(md(r, ["configuration", "target_temperature_step"])), .5),
+		targetTempStep: Z(X(r.target_temp_step), X(Sd(r, ["configuration", "target_temperature_step"])), .5),
 		targetTemperatureRange: {
 			low: X(r.target_temp_low),
 			high: X(r.target_temp_high)
 		},
-		...vd(e, t)
+		...Ed(e, t)
 	};
 }
-function bd(e, t, n) {
+function Od(e, t, n) {
 	return {
-		climate: yd(e, t, n),
-		vt: fd(e, t, n)
+		climate: Dd(e, t, n),
+		vt: bd(e, t, n)
 	};
 }
 // src/data/config.ts
-function xd(e) {
+function kd(e) {
 	return typeof e == "string";
 }
-function Sd(e, t) {
-	return xd(t) && e.includes(t);
+function Ad(e, t) {
+	return kd(t) && e.includes(t);
 }
-function Cd(e) {
+function jd(e) {
 	return e.startsWith("climate.");
 }
-function wd(e) {
+function Md(e) {
 	if (!Array.isArray(e)) return;
-	let t = [...new Set(e.filter(xd).map((e) => e.trim()).filter((e) => e.length > 0))];
+	let t = [...new Set(e.filter(kd).map((e) => e.trim()).filter((e) => e.length > 0))];
 	return t.length > 0 ? t : void 0;
 }
-function Td(e) {
+function Nd(e) {
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(255, Math.max(0, Math.round(t)));
 }
-function Ed(e) {
+function Pd(e) {
 	if (typeof e == "string") {
 		let t = e.trim();
 		return t.length > 0 ? t : void 0;
 	}
 	if (!Array.isArray(e) || e.length < 3) return;
-	let [t, n, r] = e.map(Td);
+	let [t, n, r] = e.map(Nd);
 	return [
 		t,
 		n,
@@ -31304,61 +31322,61 @@ function Ed(e) {
 		r
 	] : void 0;
 }
-function Dd(e) {
+function Fd(e) {
 	if (e == null || e === "") return;
 	let t = Number(e);
 	if (Number.isFinite(t)) return Math.min(100, Math.max(0, t));
 }
-function Od(e) {
+function Id(e) {
 	let t = {
-		...Uc,
+		...Wc,
 		...e,
 		type: qs
 	};
-	if (delete t.card_height, !xd(t.entity) || t.entity.trim() === "") return {
+	if (delete t.card_height, !kd(t.entity) || t.entity.trim() === "") return {
 		config: t,
 		error: "missing_entity"
 	};
-	if (t.entity = t.entity.trim(), !Cd(t.entity)) return {
+	if (t.entity = t.entity.trim(), !jd(t.entity)) return {
 		config: t,
 		error: "invalid_entity"
 	};
-	if (!Sd(Lc, t.theme)) return {
+	if (!Ad(Rc, t.theme)) return {
 		config: t,
 		error: "invalid_theme"
 	};
-	if (!Sd(Rc, t.display_mode)) return {
+	if (!Ad(zc, t.display_mode)) return {
 		config: t,
 		error: "invalid_display_mode"
 	};
-	if (!Sd(zc, t.primary_display)) return {
+	if (!Ad(Bc, t.primary_display)) return {
 		config: t,
 		error: "invalid_primary_display"
 	};
-	if (t.setpoint_selector === void 0 && typeof t.use_temperature_popup == "boolean" && (t.setpoint_selector = t.use_temperature_popup ? "slider" : "buttons"), delete t.use_temperature_popup, !Sd(Bc, t.setpoint_selector)) return {
+	if (t.setpoint_selector === void 0 && typeof t.use_temperature_popup == "boolean" && (t.setpoint_selector = t.use_temperature_popup ? "slider" : "buttons"), delete t.use_temperature_popup, !Ad(Vc, t.setpoint_selector)) return {
 		config: t,
 		error: "invalid_setpoint_selector"
 	};
-	if (!Sd(Vc, t.additional_dashboards)) return {
+	if (!Ad(Hc, t.additional_dashboards)) return {
 		config: t,
 		error: "invalid_additional_dashboards"
 	};
-	if (!Sd(Hc, t.state_icons_layout)) return {
+	if (!Ad(Uc, t.state_icons_layout)) return {
 		config: t,
 		error: "invalid_state_icons_layout"
 	};
-	let n = Ed(t.card_background_color);
+	let n = Pd(t.card_background_color);
 	n ? t.card_background_color = n : delete t.card_background_color;
-	let r = Dd(t.card_background_opacity);
+	let r = Fd(t.card_background_opacity);
 	r === void 0 ? delete t.card_background_opacity : t.card_background_opacity = r;
-	let i = wd(t.hidden_hvac_modes), a = wd(t.hidden_preset_modes);
+	let i = Md(t.hidden_hvac_modes), a = Md(t.hidden_preset_modes);
 	i ? t.hidden_hvac_modes = i : delete t.hidden_hvac_modes, a ? t.hidden_preset_modes = a : delete t.hidden_preset_modes;
-	let o = jc(t.mode_customizations);
+	let o = Mc(t.mode_customizations);
 	return o ? t.mode_customizations = o : delete t.mode_customizations, { config: t };
 }
 // src/equinox-card.ts
 Gs(Ys);
-var kd = {
+var Ld = {
 	bg: "Карта на Lovelace за Versatile Thermostat и стандартни климатични елементи.",
 	ca: "Lovelace card for Versatile Thermostat and standard climate entities.",
 	zh: "适用于 Versatile Thermostat 和标准气候实体的 Lovelace 卡片。",
@@ -31380,16 +31398,16 @@ var kd = {
 	ru: "Карточка Lovelace для Versatile Thermostat и стандартных сущностей климата.",
 	sk: "Karta Lovelace pre Versatile Thermostat a štandardné klimatizačné entity."
 };
-function Ad(e) {
-	return kd[e.toLowerCase().split("-")[0] || "en"] ?? kd.en;
+function Rd(e) {
+	return Ld[e.toLowerCase().split("-")[0] || "en"] ?? Ld.en;
 }
-function jd(e, t) {
+function zd(e, t) {
 	return t.split(".")[0] !== "climate" || !e.states[t] ? null : { config: {
 		type: qs,
 		entity: t
 	} };
 }
-var Md = class extends E {
+var Bd = class extends E {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -31427,7 +31445,7 @@ var Md = class extends E {
 		};
 	}
 	setConfig(e) {
-		this._validation = Od(e);
+		this._validation = Id(e);
 	}
 	willUpdate() {
 		this._viewModel = this._buildViewModel();
@@ -31465,7 +31483,7 @@ var Md = class extends E {
 	_buildViewModel() {
 		if (!this.hass || !this._validation || this._validation.error) return;
 		let e = this._validation.config, t = this.hass.states[e.entity];
-		if (t) return bd(e, this.hass, t);
+		if (t) return Od(e, this.hass, t);
 	}
 	_renderMessage(e, t = !1) {
 		return C`
@@ -31475,16 +31493,16 @@ var Md = class extends E {
     `;
 	}
 };
-customElements.get("equinox-card") || customElements.define(Js, Md), window.customCards = window.customCards ?? [];
-var Nd = window.customCards;
-Nd.filter((e) => e.type === "equinox-card" || e.type === "custom:equinox-card" || e.name === "Equinox").forEach((e) => {
-	Nd.splice(Nd.indexOf(e), 1);
-}), Nd.push({
+customElements.get("equinox-card") || customElements.define(Js, Bd), window.customCards = window.customCards ?? [];
+var Vd = window.customCards;
+Vd.filter((e) => e.type === "equinox-card" || e.type === "custom:equinox-card" || e.name === "Equinox").forEach((e) => {
+	Vd.splice(Vd.indexOf(e), 1);
+}), Vd.push({
 	type: Js,
 	name: Ks,
-	description: Ad(navigator.language),
+	description: Rd(navigator.language),
 	preview: !0,
 	documentationURL: "https://github.com/KipK/equinox#readme",
-	getEntitySuggestion: jd
+	getEntitySuggestion: zd
 });
-export { Md as EquinoxCard };
+export { Bd as EquinoxCard };

@@ -704,7 +704,7 @@ test("integral live metric preserves zero, negative values and unavailable value
 test("desktop and mobile selection retain all existing IDs and translated section labels", () => {
   const dialog = new EquinoxRegulationDialog();
   dialog.dashboard = dashboard;
-  dialog.hass = renderer({}).hass;
+  dialog.hass = renderer({ room_model: {} }).hass;
   dialog.config = { entity: "climate.test" };
   dialog.open = true;
   dialog.language = "en";
@@ -720,6 +720,40 @@ test("desktop and mobile selection retain all existing IDs and translated sectio
   assert.match(templateText(dialog._renderMobileSectionMenu("anticipation")), /Model and prediction/);
   dialog.activeSectionId = "removed-id";
   assert.equal(dialog._activeSectionId(), "overview");
+});
+
+test("the room model section is offered only while the diagnostics publish the room model block", () => {
+  const dialog = new EquinoxRegulationDialog();
+  dialog.dashboard = dashboard;
+  dialog.config = { entity: "climate.test" };
+  dialog.open = true;
+  dialog.language = "en";
+  const ids = () => dialog._visibleSections().map((entry) => entry.id);
+  const everySection = dashboard.sections.map((entry) => entry.id);
+  const withoutRoomModel = everySection.filter((id) => id !== "room_model");
+
+  // An empty published block still counts as published; an absent or null one does not.
+  dialog.hass = renderer({ room_model: {} }).hass;
+  assert.deepEqual(ids(), everySection);
+  for (const live of [{}, { room_model: null }, undefined]) {
+    dialog.hass = renderer(live).hass;
+    assert.deepEqual(ids(), withoutRoomModel);
+    dialog._isMobile = () => false;
+    assert.doesNotMatch(templateText(dialog._renderContent()), /Room model/);
+    dialog._isMobile = () => true;
+    assert.doesNotMatch(templateText(dialog._renderContent()), /Room model/);
+    // A user on the missing tab falls back to the first section, in the dialog and in the renderer.
+    dialog.activeSectionId = "room_model";
+    assert.equal(dialog._activeSectionId(), "overview");
+    const view = renderer(live);
+    view.activeSectionId = "room_model";
+    assert.equal(view._activeSection().id, "overview");
+  }
+
+  dialog.hass = renderer({ room_model: { status: "ok" } }).hass;
+  dialog._isMobile = () => false;
+  assert.match(templateText(dialog._renderContent()), /Room model/);
+  assert.equal(dialog._activeSectionId(), "room_model");
 });
 
 test("room holding ratios divide the corresponding models safely before percent conversion", () => {
