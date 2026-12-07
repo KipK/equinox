@@ -2,6 +2,11 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.2
+
+- SmartPI: the room model tab is hidden when the thermostat does not publish a room model (SmartPI 1.0.2 makes the room model an experimental option, off by default).
+- SmartPI learning: the two new reasons of the loss coefficient learning (window low late in a passive period, passive period not observed) are shown in French and English.
+
 ## 0.5.1
 
 - Regulation dashboards: numbers follow the card language (decimal separator, grouping from five digits) and durations use short units. SmartPI shows A in °C/h and B in h⁻¹ (model, room model and calibration), and the thermal time constant τ in hours next to them while it is reliable; the A and B graphs are per hour too (ha-better-history 0.7.0). Dashboards accept `significant_digits` on values and metrics.
