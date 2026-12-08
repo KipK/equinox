@@ -97,7 +97,6 @@
       "groups.health.integral": "Intégrale",
       "groups.health.restart": "Redémarrage",
       "groups.health.calibration": "Calibration",
-      "groups.actions.learning": "Apprentissage thermique",
       "groups.actions.maintenance": "Maintenance",
       "status.learning.enabled": "Actif",
       "status.learning.paused": "En pause",
@@ -150,10 +149,6 @@
       "notes.learning.details": "Les mesures attendent une réponse stabilisée et des variations de température suffisantes. A peut être ajusté lorsque B est affiné, sans nouvelle mesure de réponse.",
       "actions.reset_learning": "Réinitialiser l'apprentissage",
       "actions.reset_learning.confirm": "Smart PI va effacer les mesures apprises et recommencer l'apprentissage initial de l'installation.",
-      "actions.pause_learning": "Mettre l'apprentissage en pause",
-      "actions.pause_learning.confirm": "Smart PI continuera à réguler avec le modèle actuel, mais cessera de collecter des observations thermiques et des mesures de temps mort.",
-      "actions.resume_learning": "Reprendre l'apprentissage",
-      "actions.resume_learning.confirm": "Smart PI reprendra la collecte d'observations thermiques et de temps mort.",
       "actions.force_calibration": "Forcer une calibration",
       "actions.force_calibration.confirm": "Smart PI lancera une calibration si l'état actuel le permet.",
       "actions.reset_integral": "Réinitialiser l'intégrale",
@@ -220,7 +215,7 @@
       "graphs.command.gains": "Évolution des gains PI",
       "notes.command.history": "L'intégrale est un cumul d'écart de température en °C·min, pas un pourcentage de puissance.",
       "notes.command.history.details": "Les gains Kp et Ki traduisent les écarts et ce cumul en commande ; leurs courbes utilisent des échelles distinctes.",
-      "notes.learning.paused": "L’apprentissage est en pause : A/B et le modèle de réponse ne mesurent plus. La régulation utilise le modèle courant ; les mesures reprendront à sa réactivation.",
+      "notes.learning.blocked": "L’apprentissage est suspendu : A/B et le modèle de réponse ne mesurent plus. La régulation utilise le modèle courant ; les mesures reprennent à la fin du blocage.",
       "status.integral.guard_cut": "Coupure de protection thermique",
       "status.integral.guard_cut.description": "Le chauffage est coupé pour éviter une surchauffe. La reprise attend une baisse suffisante de température ; l'excès d'intégrale diminue pendant la coupure tout en conservant la correction utile.",
       "metrics.holding.source.0": "Modèle appris A/B",
@@ -416,7 +411,6 @@
       "metrics.learning_block_reason": "Apprentissage bloqué par",
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
-      "status.learning.block.paused": "Pause (service)",
       "status.learning.block.water_missing": "Température de l'eau manquante",
       "groups.model.response": "Modèle de réponse",
       "metrics.response.dead_time": "Temps mort",
@@ -581,7 +575,6 @@
       "groups.health.integral": "Integral",
       "groups.health.restart": "Restart",
       "groups.health.calibration": "Calibration",
-      "groups.actions.learning": "Thermal learning",
       "groups.actions.maintenance": "Maintenance",
       "status.learning.enabled": "Enabled",
       "status.learning.paused": "Paused",
@@ -634,10 +627,6 @@
       "notes.learning.details": "Measurements wait for a settled response and enough temperature variation. A can be adjusted when B is refined, without a new response measurement.",
       "actions.reset_learning": "Reset learning",
       "actions.reset_learning.confirm": "Smart PI will clear learned measurements and start initial system learning again.",
-      "actions.pause_learning": "Pause learning",
-      "actions.pause_learning.confirm": "Smart PI will continue regulating with the current model, but stop collecting thermal and dead-time observations.",
-      "actions.resume_learning": "Resume learning",
-      "actions.resume_learning.confirm": "Smart PI will resume collecting thermal and dead-time observations.",
       "actions.force_calibration": "Force calibration",
       "actions.force_calibration.confirm": "Smart PI will start calibration if the current state allows it.",
       "actions.reset_integral": "Reset integral",
@@ -704,7 +693,7 @@
       "graphs.command.gains": "PI gains history",
       "notes.command.history": "The integral accumulates temperature error in °C·min, rather than a power percentage.",
       "notes.command.history.details": "Kp and Ki translate the errors and this accumulated value into the command; their curves use separate scales.",
-      "notes.learning.paused": "Learning is paused: A/B and the response model take no measurements. Regulation uses the current model; measurements resume when learning is enabled again.",
+      "notes.learning.blocked": "Learning is suspended: A/B and the response model take no measurements. Regulation uses the current model; measurements resume when the block ends.",
       "status.integral.guard_cut": "Thermal protection cut",
       "status.integral.guard_cut.description": "Heating is off to prevent overheating. It resumes after the temperature falls enough; excess integral decreases during the cut while retaining the useful correction.",
       "metrics.holding.source.0": "Learned A/B model",
@@ -900,7 +889,6 @@
       "metrics.learning_block_reason": "Learning blocked by",
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
-      "status.learning.block.paused": "Pause (service)",
       "status.learning.block.water_missing": "Water temperature missing",
       "groups.model.response": "Response model",
       "metrics.response.dead_time": "Dead time",
@@ -1330,24 +1318,39 @@
               "type": "status",
               "label_key": "metrics.learning_enabled",
               "source": "diagnostic",
-              "path": "live/learning/enabled",
+              "path": "live/learning/block_reason",
               "align": "center",
               "map": {
-                "true": {
+                "": {
                   "label_key": "status.learning.enabled",
                   "tone": "ok",
                   "icon": "mdi:school-outline"
                 },
-                "false": {
+                "paused": {
                   "label_key": "status.learning.paused",
                   "tone": "warning",
                   "icon": "mdi:pause-circle-outline"
+                },
+                "disturbance": {
+                  "label_key": "status.learning.block.disturbance",
+                  "tone": "warning",
+                  "icon": "mdi:alert-outline"
+                },
+                "heating unavailable": {
+                  "label_key": "status.learning.block.heating_unavailable",
+                  "tone": "warning",
+                  "icon": "mdi:radiator-off"
+                },
+                "water temperature missing": {
+                  "label_key": "status.learning.block.water_missing",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-off"
                 }
               },
               "fallback": {
-                "label_key": "status.learning.enabled",
-                "tone": "ok",
-                "icon": "mdi:school-outline"
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
               }
             }
           ]
@@ -4138,47 +4141,28 @@
               "type": "status",
               "label_key": "metrics.learning_enabled",
               "source": "diagnostic",
-              "path": "live/learning/enabled",
+              "path": "live/learning/block_reason",
               "align": "center",
               "map": {
-                "true": {
+                "": {
                   "label_key": "status.learning.enabled",
                   "tone": "ok",
                   "icon": "mdi:school-outline"
                 },
-                "false": {
+                "paused": {
                   "label_key": "status.learning.paused",
                   "tone": "warning",
                   "icon": "mdi:pause-circle-outline"
-                }
-              },
-              "fallback": {
-                "tone": "muted",
-                "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true
-            },
-            {
-              "type": "status",
-              "label_key": "metrics.learning_block_reason",
-              "source": "diagnostic",
-              "path": "live/learning/block_reason",
-              "align": "center",
-              "map": {
-                "heating unavailable": {
-                  "label_key": "status.learning.block.heating_unavailable",
-                  "tone": "warning",
-                  "icon": "mdi:radiator-off"
                 },
                 "disturbance": {
                   "label_key": "status.learning.block.disturbance",
                   "tone": "warning",
                   "icon": "mdi:alert-outline"
                 },
-                "paused": {
-                  "label_key": "status.learning.block.paused",
+                "heating unavailable": {
+                  "label_key": "status.learning.block.heating_unavailable",
                   "tone": "warning",
-                  "icon": "mdi:pause-circle-outline"
+                  "icon": "mdi:radiator-off"
                 },
                 "water temperature missing": {
                   "label_key": "status.learning.block.water_missing",
@@ -4190,26 +4174,17 @@
                 "label_key": "fallback.unknown_code",
                 "tone": "muted",
                 "icon": "mdi:help-circle-outline"
-              },
-              "fallback_show_value": true,
-              "visible_if": {
-                "var": "diagnostic/live/learning/block_reason"
               }
             }
           ]
         },
         {
           "type": "section_note",
-          "text_key": "notes.learning.paused",
+          "text_key": "notes.learning.blocked",
           "tone": "muted",
           "icon": "mdi:pause-circle-outline",
           "visible_if": {
-            "==": [
-              {
-                "var": "diagnostic/live/learning/enabled"
-              },
-              false
-            ]
+            "var": "diagnostic/live/learning/block_reason"
           }
         },
         {
@@ -5412,86 +5387,6 @@
           "subtitle_key": "hero.actions.subtitle",
           "icon": "mdi:gesture-tap-button",
           "tone": "info"
-        },
-        {
-          "type": "layout_grid",
-          "title_key": "groups.actions.learning",
-          "min_width": 150,
-          "stretch_items": false,
-          "items": [
-            {
-              "type": "status",
-              "label_key": "metrics.learning_enabled",
-              "source": "diagnostic",
-              "path": "live/learning/enabled",
-              "align": "center",
-              "map": {
-                "true": {
-                  "label_key": "status.learning.enabled",
-                  "tone": "ok",
-                  "icon": "mdi:school-outline"
-                },
-                "false": {
-                  "label_key": "status.learning.paused",
-                  "tone": "warning",
-                  "icon": "mdi:pause-circle-outline"
-                }
-              },
-              "fallback": {
-                "label_key": "status.learning.enabled",
-                "tone": "ok",
-                "icon": "mdi:school-outline"
-              }
-            },
-            {
-              "type": "action",
-              "label_key": "actions.pause_learning",
-              "icon": "mdi:pause-circle-outline",
-              "service": "vtherm_smartpi.set_smartpi_learning",
-              "target": {
-                "entity_id": "$climate_entity"
-              },
-              "data": {
-                "learning_enabled": false
-              },
-              "visible_if": {
-                "==": [
-                  {
-                    "var": "diagnostic/live/learning/enabled"
-                  },
-                  true
-                ]
-              },
-              "confirmation": {
-                "enabled": true,
-                "text_key": "actions.pause_learning.confirm"
-              }
-            },
-            {
-              "type": "action",
-              "label_key": "actions.resume_learning",
-              "icon": "mdi:play-circle-outline",
-              "service": "vtherm_smartpi.set_smartpi_learning",
-              "target": {
-                "entity_id": "$climate_entity"
-              },
-              "data": {
-                "learning_enabled": true
-              },
-              "visible_if": {
-                "==": [
-                  {
-                    "var": "diagnostic/live/learning/enabled"
-                  },
-                  false
-                ]
-              },
-              "confirmation": {
-                "enabled": true,
-                "text_key": "actions.resume_learning.confirm"
-              }
-            }
-          ]
         },
         {
           "type": "layout_grid",

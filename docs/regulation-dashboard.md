@@ -292,8 +292,8 @@ measurements are validated or that initial learning is complete. Response
 measurements can still wait for the response model,
 then be reassessed. Some may no longer be usable, so further collection can be
 necessary. Equinox does not show an overall completion percentage. The learning
-state remains visible when collection reaches its target, and a pause notice
-explains when collection has been suspended while regulation uses the current
+state remains visible when collection reaches its target, and a notice
+explains when collection is suspended while regulation uses the current
 model.
 
 The collection bars use `live/learning/bootstrap_target_a` and
@@ -302,11 +302,11 @@ The collection bars use `live/learning/bootstrap_target_a` and
 than the nominal target if the controller accepts a coherent collection.
 Equinox never infers completion from counts, percentages, or the presence of an
 emitter lag. A missing target stays unavailable instead of receiving a default.
-The learning enable/pause state uses `live/learning/enabled` independently of
-the stage; an absent flag does not imply a pause or enabled learning in this section.
-
-`live/learning/block_reason` is shown next to the enable/pause state, only when
-SmartPI publishes one: **Heating unavailable**, **Disturbance** or **Pause (service)**.
+The learning state, in Overview and Learning, reads `live/learning/block_reason`
+independently of the stage: **Enabled** when SmartPI publishes no block reason,
+otherwise the cause of the block: **Paused**, **Disturbance**, **Heating
+unavailable** or **Water temperature missing**. The suspended-collection notice
+is shown while a block reason is published.
 With the direct start, `live/learning/stage` reads **Measurement pulses**,
 `live/model/confidence` `ab_learning` reads like the bootstrap confidence, and
 Overview shows a measurement-pulses notice while `live/control/phase` is `Learning`.
@@ -394,7 +394,7 @@ The configuration and actual renderer methods are covered by
 `npm run test:smartpi` (Node 24), including published diagnostic bindings and
 documentation examples, anticipation values and horizon sources, missing/null/zero values,
 unknown enums, HEAT/COOL units, Ti, response model, calibration, detector waits/outcomes, early
-initial-learning collection and early publication, pause notices, the calibration
+initial-learning collection and early publication, learning block notices, the calibration
 notice in any letter case, thermal protection cuts, the Recorder paths, room-model ratios and
 forecast comparisons, quiet periods and data quality, source timelines and desktop/mobile
 selection templates. The reference fixture in
@@ -406,13 +406,6 @@ fields are snapshotted from the diagnostics methods.
 Update the snapshot from the publisher when that contract changes. These tests do not paint a browser:
 final mobile/desktop and Flat/Liquid Glow appearance needs checking in Home
 Assistant.
-
-The `live/learning/enabled` diagnostic controls whether Summary and Actions
-show A/B learning as enabled or paused; Actions offers the matching confirmed
-`vtherm_smartpi.set_smartpi_learning` service call with `learning_enabled: false`
-or `true`; it targets the configured climate entity. Its label and icon follow
-the current diagnostic state: enabled learning shows Pause, while paused learning
-shows Resume. Missing live data hides both actions.
 
 ## Diagnostic Entity Detection
 
@@ -1278,12 +1271,6 @@ Known destructive services:
 
 Actions are disabled when the thermostat is locked. Service errors are shown as
 a short message in the dialog and logged with details in the browser console.
-
-The built-in SmartPI dashboard Actions section uses two mutually exclusive
-actions for `vtherm_smartpi.set_smartpi_learning`, selected from
-`diagnostic/live/learning/enabled`: pause sends
-`{ "learning_enabled": false }`, while resume sends
-`{ "learning_enabled": true }`. Both target `$climate_entity`.
 
 Example:
 

@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.3
+
+- SmartPI learning: Overview and Learning show the learning as suspended, with its cause, whenever SmartPI blocks it: disturbance entity, heating unavailable entity, water temperature missing or pause. The pause and resume buttons of Actions are removed, as the SmartPI `set_smartpi_learning` service they called is deprecated: turn the disturbance entity on to suspend the learning.
+
 ## 0.5.2
 
 - SmartPI: the room model tab is hidden when the thermostat does not publish a room model (SmartPI 1.0.2 makes the room model an experimental option, off by default).

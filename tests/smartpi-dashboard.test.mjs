@@ -131,7 +131,7 @@ test("Model keeps its deadband bindings; command constraints and confirmed actio
   for (const path of ["command_percent", "limited_percent", "applied_percent", "pi_percent", "ff_percent"]) assert.ok(paths("command").includes(`live/power/${path}`));
   assert.doesNotMatch(JSON.stringify(dashboard), /ff2|ff3|fftrim|twin|ownership|eta_s|eta_u/iu);
   const actions = [...walk(section("actions"))].filter((entry) => entry.type === "action");
-  assert.deepEqual(actions.map((entry) => entry.service), ["vtherm_smartpi.set_smartpi_learning", "vtherm_smartpi.set_smartpi_learning", "vtherm_smartpi.reset_smartpi_learning", "vtherm_smartpi.force_smartpi_calibration", "vtherm_smartpi.reset_smartpi_integral"]);
+  assert.deepEqual(actions.map((entry) => entry.service), ["vtherm_smartpi.reset_smartpi_learning", "vtherm_smartpi.force_smartpi_calibration", "vtherm_smartpi.reset_smartpi_integral"]);
   assert.ok(actions.every((entry) => entry.confirmation.enabled && entry.target.entity_id === "$climate_entity"));
 });
 
@@ -325,23 +325,30 @@ test("initial collection keeps unknown targets absent and accepts a zero count",
   for (const gauge of gauges) assert.match(templateText(view._renderItem(gauge)), /class="value">0%/);
 });
 
-test("paused learning preserves collection and does not imply a pause when the flag is absent", () => {
-  const note = section("learning").items.find((item) => item.text_key === "notes.learning.paused");
-  const status = sectionPath("learning", "live/learning/enabled");
-  for (const flag of [false, true, undefined, null]) {
-    const view = renderer({ learning: { enabled: flag, stage: "bootstrap", emea_samples_a: 4, bootstrap_target_a: 5 } });
-    assert.equal(templateText(view._renderItem(note)) !== "", flag === false);
-    if (flag === false) {
-      assert.match(templateText(view._renderStatus(status)), /Paused/);
-      const gauge = [...walk(section("learning"))].find((item) => item.target?.path === "live/learning/bootstrap_target_a");
+test("a learning block of any cause shows its cause and the note, keeps the collection, and an unblocked learning shows enabled", () => {
+  const note = section("learning").items.find((item) => item.text_key === "notes.learning.blocked");
+  const gauge = [...walk(section("learning"))].find((item) => item.target?.path === "live/learning/bootstrap_target_a");
+  for (const id of ["overview", "learning"]) {
+    const status = sectionPath(id, "live/learning/block_reason");
+    assert.equal(status.label_key, "metrics.learning_enabled", id);
+    for (const [reason, english, french] of [
+      [undefined, /Enabled/, /Actif/],
+      [null, /Enabled/, /Actif/],
+      ["paused", /Paused/, /En pause/],
+      ["disturbance", /Disturbance/, /Perturbation/],
+      ["heating unavailable", /Heating unavailable/, /Chauffage indisponible/],
+      ["water temperature missing", /Water temperature missing/, /Température de l'eau manquante/]
+    ]) {
+      const view = renderer({ learning: { enabled: true, block_reason: reason, stage: "bootstrap", emea_samples_a: 4, bootstrap_target_a: 5 } });
+      assert.match(templateText(view._renderStatus(status)), english, `${id} ${reason}`);
+      assert.equal(templateText(view._renderItem(note)) !== "", Boolean(reason), `${reason}`);
       assert.match(templateText(view._renderItem(gauge)), /80%/);
       view.language = "fr";
-      assert.match(templateText(view._renderItem(note)), /en pause/);
-    } else if (flag === undefined || flag === null) {
-      assert.match(templateText(view._renderStatus(status)), /--/);
-      assert.doesNotMatch(templateText(view._renderStatus(status)), /Enabled|Paused/);
+      assert.match(templateText(view._renderStatus(status)), french, `${id} ${reason}`);
+      if (reason) assert.match(templateText(view._renderItem(note)), /suspendu/);
     }
   }
+  assert.equal(sectionPath("actions", "live/learning/enabled"), undefined);
 });
 
 test("thermal protection cut explains forced heating shutdown in both sections and languages", () => {
@@ -575,11 +582,6 @@ test("the response model sits next to the dead times with its source, confidence
 });
 
 test("the learning block reason, the direct-start labels, the cut mode and the new integral holds are translated", () => {
-  const block = sectionPath("learning", "live/learning/block_reason");
-  assert.deepEqual(block.visible_if, { var: "diagnostic/live/learning/block_reason" });
-  // The learning statuses sit side by side in one layout grid; their order is what matters.
-  const learning = section("learning").items.flatMap((item) => item.type === "layout_grid" ? item.items : [item]);
-  assert.equal(learning.indexOf(block), learning.findIndex((item) => item.path === "live/learning/enabled") + 1);
   const checks = [
     ["learning", "live/learning/block_reason", { learning: { block_reason: "heating unavailable" } }, /Heating unavailable/, /Chauffage indisponible/],
     ["learning", "live/learning/block_reason", { learning: { block_reason: "disturbance" } }, /Disturbance/, /Perturbation/],
@@ -600,7 +602,6 @@ test("the learning block reason, the direct-start labels, the cut mode and the n
     assert.match(templateText(view._renderStatus(item)), french, path);
     assert.doesNotMatch(templateText(view._renderStatus(item)), /status-pill raw/u);
   }
-  assert.equal(templateText(renderer({ learning: { block_reason: null } })._renderItem(block)), "");
 });
 
 test("hot-water heating shows its group in Command only when the option is on, and translates its learning reasons", () => {
