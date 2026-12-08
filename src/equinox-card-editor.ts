@@ -511,6 +511,7 @@ export class EquinoxCardEditor extends LitElement implements LovelaceCardEditor 
       "show_power_info",
       "show_power_value",
       "show_hvac_action",
+      ...(this._vtFeatureVisibility().centralBoiler ? ["show_central_boiler"] : []),
       "show_events",
       "hide_lock_button",
       "show_menu",
@@ -556,13 +557,14 @@ export class EquinoxCardEditor extends LitElement implements LovelaceCardEditor 
     return entityId ? this.hass?.states[entityId] : undefined;
   }
 
-  private _vtFeatureVisibility(): { autoStartStop: boolean; autoFanPlugin: boolean } {
+  private _vtFeatureVisibility(): { autoStartStop: boolean; autoFanPlugin: boolean; centralBoiler: boolean } {
     const attributes = this._climateEntity()?.attributes;
     const autoFan = attributes?.auto_fan;
 
     return {
       autoStartStop: attributes?.is_auto_start_stop_configured === true,
-      autoFanPlugin: typeof autoFan === "object" && autoFan !== null && !Array.isArray(autoFan)
+      autoFanPlugin: typeof autoFan === "object" && autoFan !== null && !Array.isArray(autoFan),
+      centralBoiler: (attributes?.configuration as { is_used_by_central_boiler?: unknown } | undefined)?.is_used_by_central_boiler === true
     };
   }
 

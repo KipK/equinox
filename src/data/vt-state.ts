@@ -222,7 +222,8 @@ export function buildVtViewModel(
       proportionalFunction: resolveAlgorithm(attributes),
       haveValveRegulation:
         readPath(attributes, ["configuration", "have_valve_regulation"]) === true ||
-        readPath(attributes, ["vtherm_over_climate_valve", "have_valve_regulation"]) === true
+        readPath(attributes, ["vtherm_over_climate_valve", "have_valve_regulation"]) === true,
+      isUsedByCentralBoiler: readPath(attributes, ["configuration", "is_used_by_central_boiler"]) === true
     },
     flags,
     powerValve: {

@@ -134,6 +134,10 @@
       "open_swing": "Open swing",
       "open_menu": "Open menu",
       "open_power_info": "Show power indicators"
+    },
+    "central_boiler": {
+      "trigger": "Central boiler trigger",
+      "calling": "Central boiler trigger: calling for heat"
     }
   },
   "dialog": {
@@ -281,6 +285,7 @@
     "show_auto_start_stop": "Show auto-start/stop",
     "show_power_info": "Show power/valve gauge",
     "show_hvac_action": "Show HVAC action icon",
+    "show_central_boiler": "Show central boiler trigger icon",
     "show_events": "Show event icons",
     "show_menu": "Show menu",
     "show_schedule": "Show schedule in menu (Chauffage)",
