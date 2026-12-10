@@ -3,7 +3,7 @@
   "source": {
     "repository": "vtherm_smartpi",
     "branch": "master",
-    "revision": "329e007",
+    "revision": "47ede5a",
     "version": "1.0-dev",
     "live": "tests/fixtures/published_diagnostics_paths.json",
     "additional_live": [
@@ -221,6 +221,11 @@
     "room_model.walls",
     "setpoint",
     "setpoint.boost_active",
+    "summary",
+    "summary.activity",
+    "summary.step",
+    "summary.step_progress_percent",
+    "summary.waiting_for",
     "temperature",
     "temperature.anticipated",
     "temperature.error",

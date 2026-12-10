@@ -480,7 +480,65 @@
       "notes.learning.history": "Les bandeaux sous les courbes indiquent la phase d'apprentissage et l'état de la calibration. Survolez un segment pour lire sa valeur.",
       "notes.learning.history.details": "Les bandeaux indiquent la phase d'apprentissage, la raison du blocage, la dernière raison et l'état de la calibration tels que SmartPI les publie.",
       "graphs.water.title": "Eau chaude",
-      "graphs.water.output": "Facteur de puissance de l'émetteur (1 = pleine puissance)"
+      "graphs.water.output": "Facteur de puissance de l'émetteur (1 = pleine puissance)",
+      "groups.overview.summary": "En bref",
+      "metrics.summary.step": "Étape d'apprentissage",
+      "metrics.summary.activity": "SmartPI en ce moment",
+      "metrics.summary.waiting_for": "L'apprentissage attend",
+      "metrics.summary.progress": "Progression de l'étape",
+      "summary.step.discovery": "Découverte",
+      "summary.step.discovery.description": "SmartPI observe comment la pièce réagit : chauffe en tout-ou-rien, puis courtes impulsions de mesure pendant qu'il régule.",
+      "summary.step.learning": "Apprentissage",
+      "summary.step.learning.description": "SmartPI régule et affine son modèle de la pièce à chaque mesure valable.",
+      "summary.step.ready": "Maîtrisé",
+      "summary.step.ready.description": "Le modèle de la pièce est fiable ; SmartPI le surveille et l'ajuste si la pièce change.",
+      "summary.step.to_confirm": "Maîtrisé, à confirmer",
+      "summary.step.to_confirm.description": "Le modèle est complet ; SmartPI attend encore quelques mesures concordantes pour le confirmer.",
+      "summary.activity.off": "Thermostat éteint",
+      "summary.activity.no_temperature": "En attente de la température de la pièce",
+      "summary.activity.calibration": "Calibration en cours",
+      "summary.activity.measurement": "Impulsion de mesure en cours",
+      "summary.activity.discovery": "Chauffe en tout-ou-rien (découverte)",
+      "summary.activity.cut": "Chauffe coupée : la pièce dépasse la consigne",
+      "summary.activity.full": "Puissance maximale pour rejoindre la consigne",
+      "summary.activity.at_setpoint": "À la consigne, maintien",
+      "summary.activity.approaching": "Rejoint la consigne",
+      "summary.wait.none": "Rien",
+      "summary.wait.none.description": "L'apprentissage progresse, ou n'a plus rien à mesurer.",
+      "summary.wait.paused": "Apprentissage en pause",
+      "summary.wait.paused.description": "Mis en pause à votre demande. La régulation continue avec le modèle actuel.",
+      "summary.wait.disturbance": "Perturbation signalée",
+      "summary.wait.disturbance.description": "L'entité de perturbation configurée est active : les mesures sont suspendues jusqu'à sa fin.",
+      "summary.wait.heating_unavailable": "Chauffage indisponible",
+      "summary.wait.heating_unavailable.description": "L'entité configurée signale le chauffage indisponible : les mesures reprendront à son retour.",
+      "summary.wait.water_missing": "Température de l'eau manquante",
+      "summary.wait.water_missing.description": "Le capteur de température d'eau n'a pas de valeur : vérifiez-le.",
+      "summary.wait.outdoor": "Température extérieure absente",
+      "summary.wait.outdoor.description": "Sans température extérieure, SmartPI ne peut pas mesurer les pertes de la pièce. Vérifiez le capteur extérieur du thermostat.",
+      "summary.wait.larger_changes": "Variations de température plus nettes",
+      "summary.wait.larger_changes.description": "La température bouge trop peu pour mesurer. C'est fréquent avec un capteur au 0,1 °C ; rien à faire, les mesures viendront.",
+      "summary.wait.clearer_response": "Réponse de chauffe plus nette",
+      "summary.wait.clearer_response.description": "Les dernières impulsions n'ont pas donné de mesure exploitable. SmartPI réessaie automatiquement.",
+      "summary.wait.night": "Une nuit ou un temps couvert",
+      "summary.wait.night.description": "Le soleil fausse les mesures : SmartPI attend une période sans soleil.",
+      "summary.wait.settling": "Stabilisation de la pièce",
+      "summary.wait.settling.description": "La pièce réagit encore à un changement récent ; la mesure suivante attend qu'elle se stabilise.",
+      "summary.wait.confirmation": "Une mesure de confirmation",
+      "summary.wait.confirmation.description": "La dernière mesure s'écarte du modèle actuel ; SmartPI attend une seconde mesure pour la confirmer.",
+      "summary.wait.gap": "Un temps plus froid",
+      "summary.wait.gap.description": "L'écart entre l'intérieur et l'extérieur est trop faible pour mesurer les pertes de la pièce. Les mesures reprendront par temps plus froid.",
+      "summary.wait.steady_setpoint": "Une consigne stable",
+      "summary.wait.steady_setpoint.description": "La consigne a changé pendant les dernières mesures ; elles reprendront quand elle restera stable plus longtemps.",
+      "summary.wait.steady_power": "Une chauffe régulière",
+      "summary.wait.steady_power.description": "La puissance de chauffe a trop varié pendant les dernières mesures.",
+      "summary.wait.setpoint_changes": "Des changements de consigne",
+      "summary.wait.setpoint_changes.description": "La pièce reste à la consigne : SmartPI apprend surtout lors des montées et baisses de consigne (programmation).",
+      "summary.wait.consistent": "Des mesures cohérentes",
+      "summary.wait.consistent.description": "Les dernières mesures étaient trop différentes les unes des autres et ont été écartées.",
+      "summary.wait.hotter_water": "Une eau de chauffage plus chaude",
+      "summary.wait.hotter_water.description": "L'eau du circuit était trop froide pour mesurer la puissance des émetteurs.",
+      "summary.wait.next_stop": "Le prochain arrêt de chauffe",
+      "summary.wait.next_stop.description": "Les pertes de la pièce se mesurent pendant un arrêt de chauffe ; SmartPI attend le prochain."
     },
     "en": {
       "sections.overview.title": "Overview",
@@ -958,7 +1016,65 @@
       "notes.learning.history": "The ribbons below the curves show the learning stage and the calibration state. Hover a segment to read its value.",
       "notes.learning.history.details": "The ribbons show the learning stage, the block reason, the latest reason and the calibration state as SmartPI publishes them.",
       "graphs.water.title": "Hot water",
-      "graphs.water.output": "Emitter output factor (1 = full output)"
+      "graphs.water.output": "Emitter output factor (1 = full output)",
+      "groups.overview.summary": "In short",
+      "metrics.summary.step": "Learning step",
+      "metrics.summary.activity": "SmartPI now",
+      "metrics.summary.waiting_for": "Learning waits for",
+      "metrics.summary.progress": "Progress of the step",
+      "summary.step.discovery": "Discovery",
+      "summary.step.discovery.description": "SmartPI observes how the room responds: on/off heating, then short measurement pulses while it regulates.",
+      "summary.step.learning": "Learning",
+      "summary.step.learning.description": "SmartPI regulates and refines its model of the room with each valid measurement.",
+      "summary.step.ready": "Mastered",
+      "summary.step.ready.description": "The room model is reliable; SmartPI monitors it and adjusts it if the room changes.",
+      "summary.step.to_confirm": "Mastered, to confirm",
+      "summary.step.to_confirm.description": "The model is complete; SmartPI still waits for a few consistent measurements to confirm it.",
+      "summary.activity.off": "Thermostat off",
+      "summary.activity.no_temperature": "Waiting for the room temperature",
+      "summary.activity.calibration": "Calibration in progress",
+      "summary.activity.measurement": "Measurement pulse in progress",
+      "summary.activity.discovery": "On/off heating (discovery)",
+      "summary.activity.cut": "Heating cut: the room is above the setpoint",
+      "summary.activity.full": "Full power to reach the setpoint",
+      "summary.activity.at_setpoint": "At the setpoint, holding",
+      "summary.activity.approaching": "Moving toward the setpoint",
+      "summary.wait.none": "Nothing",
+      "summary.wait.none.description": "The learning progresses, or has nothing left to measure.",
+      "summary.wait.paused": "Learning paused",
+      "summary.wait.paused.description": "Paused at your request. Regulation goes on with the current model.",
+      "summary.wait.disturbance": "Disturbance reported",
+      "summary.wait.disturbance.description": "The configured disturbance entity is on: measurements are suspended until it ends.",
+      "summary.wait.heating_unavailable": "Heating unavailable",
+      "summary.wait.heating_unavailable.description": "The configured entity reports the heating unavailable: measurements resume when it is back.",
+      "summary.wait.water_missing": "Water temperature missing",
+      "summary.wait.water_missing.description": "The water temperature sensor has no value: check it.",
+      "summary.wait.outdoor": "No outdoor temperature",
+      "summary.wait.outdoor.description": "Without an outdoor temperature SmartPI cannot measure the heat losses of the room. Check the thermostat's outdoor sensor.",
+      "summary.wait.larger_changes": "Clearer temperature changes",
+      "summary.wait.larger_changes.description": "The temperature moves too little to measure. Common with a 0.1 °C sensor; nothing to do, measurements will come.",
+      "summary.wait.clearer_response": "Clearer heating response",
+      "summary.wait.clearer_response.description": "The last pulses gave no usable measurement. SmartPI tries again automatically.",
+      "summary.wait.night": "A night or a cloudy period",
+      "summary.wait.night.description": "Sunshine distorts the measurements: SmartPI waits for a period without sun.",
+      "summary.wait.settling": "Room settling",
+      "summary.wait.settling.description": "The room still reacts to a recent change; the next measurement waits until it settles.",
+      "summary.wait.confirmation": "A confirming measurement",
+      "summary.wait.confirmation.description": "The last measurement differs from the current model; SmartPI waits for a second one to confirm it.",
+      "summary.wait.gap": "Colder weather",
+      "summary.wait.gap.description": "The indoor-outdoor difference is too small to measure the room's heat losses. Measurements resume in colder weather.",
+      "summary.wait.steady_setpoint": "A steady setpoint",
+      "summary.wait.steady_setpoint.description": "The setpoint changed during the last measurements; they resume once it stays steady longer.",
+      "summary.wait.steady_power": "Steady heating",
+      "summary.wait.steady_power.description": "The heating power varied too much during the last measurements.",
+      "summary.wait.setpoint_changes": "Setpoint changes",
+      "summary.wait.setpoint_changes.description": "The room stays at the setpoint: SmartPI learns mostly when the setpoint goes up or down (schedule).",
+      "summary.wait.consistent": "Consistent measurements",
+      "summary.wait.consistent.description": "The last measurements differed too much from one another and were set aside.",
+      "summary.wait.hotter_water": "Hotter heating water",
+      "summary.wait.hotter_water.description": "The heating water was too cold to measure the emitters' power.",
+      "summary.wait.next_stop": "The next heating stop",
+      "summary.wait.next_stop.description": "Heat losses are measured while the heating is stopped; SmartPI waits for the next stop."
     }
   },
   "sections": [
@@ -1205,6 +1321,263 @@
               }
             ]
           }
+        },
+        {
+          "type": "layout_grid",
+          "title_key": "groups.overview.summary",
+          "min_width": 180,
+          "columns": 3,
+          "visible_if": {
+            "var": "diagnostic/live/summary"
+          },
+          "items": [
+            {
+              "type": "status",
+              "label_key": "metrics.summary.step",
+              "source": "diagnostic",
+              "path": "live/summary/step",
+              "align": "center",
+              "map": {
+                "discovery": {
+                  "label_key": "summary.step.discovery",
+                  "tone": "info",
+                  "icon": "mdi:magnify",
+                  "description_key": "summary.step.discovery.description"
+                },
+                "learning": {
+                  "label_key": "summary.step.learning",
+                  "tone": "info",
+                  "icon": "mdi:school-outline",
+                  "description_key": "summary.step.learning.description"
+                },
+                "ready": {
+                  "label_key": "summary.step.ready",
+                  "tone": "ok",
+                  "icon": "mdi:check-decagram-outline",
+                  "description_key": "summary.step.ready.description"
+                },
+                "to confirm": {
+                  "label_key": "summary.step.to_confirm",
+                  "tone": "info",
+                  "icon": "mdi:check-decagram-outline",
+                  "description_key": "summary.step.to_confirm.description"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.summary.activity",
+              "source": "diagnostic",
+              "path": "live/summary/activity",
+              "align": "center",
+              "map": {
+                "off": {
+                  "label_key": "summary.activity.off",
+                  "tone": "muted",
+                  "icon": "mdi:power"
+                },
+                "waiting for the room temperature": {
+                  "label_key": "summary.activity.no_temperature",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-alert"
+                },
+                "calibration pulse": {
+                  "label_key": "summary.activity.calibration",
+                  "tone": "info",
+                  "icon": "mdi:tune-vertical"
+                },
+                "measurement pulse": {
+                  "label_key": "summary.activity.measurement",
+                  "tone": "info",
+                  "icon": "mdi:pulse"
+                },
+                "discovery cycle": {
+                  "label_key": "summary.activity.discovery",
+                  "tone": "info",
+                  "icon": "mdi:swap-vertical"
+                },
+                "power cut": {
+                  "label_key": "summary.activity.cut",
+                  "tone": "muted",
+                  "icon": "mdi:fire-off"
+                },
+                "full power": {
+                  "label_key": "summary.activity.full",
+                  "tone": "warning",
+                  "icon": "mdi:fire"
+                },
+                "at setpoint": {
+                  "label_key": "summary.activity.at_setpoint",
+                  "tone": "ok",
+                  "icon": "mdi:equal"
+                },
+                "approaching setpoint": {
+                  "label_key": "summary.activity.approaching",
+                  "tone": "info",
+                  "icon": "mdi:trending-up"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              },
+              "fallback_show_value": true
+            },
+            {
+              "type": "status",
+              "label_key": "metrics.summary.waiting_for",
+              "source": "diagnostic",
+              "path": "live/summary/waiting_for",
+              "align": "center",
+              "map": {
+                "": {
+                  "label_key": "summary.wait.none",
+                  "tone": "ok",
+                  "icon": "mdi:check-circle-outline",
+                  "description_key": "summary.wait.none.description"
+                },
+                "paused": {
+                  "label_key": "summary.wait.paused",
+                  "tone": "warning",
+                  "icon": "mdi:pause-circle-outline",
+                  "description_key": "summary.wait.paused.description"
+                },
+                "disturbance": {
+                  "label_key": "summary.wait.disturbance",
+                  "tone": "warning",
+                  "icon": "mdi:alert-outline",
+                  "description_key": "summary.wait.disturbance.description"
+                },
+                "heating unavailable": {
+                  "label_key": "summary.wait.heating_unavailable",
+                  "tone": "warning",
+                  "icon": "mdi:radiator-off",
+                  "description_key": "summary.wait.heating_unavailable.description"
+                },
+                "water temperature missing": {
+                  "label_key": "summary.wait.water_missing",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-off",
+                  "description_key": "summary.wait.water_missing.description"
+                },
+                "outdoor temperature": {
+                  "label_key": "summary.wait.outdoor",
+                  "tone": "warning",
+                  "icon": "mdi:thermometer-off",
+                  "description_key": "summary.wait.outdoor.description"
+                },
+                "larger temperature changes": {
+                  "label_key": "summary.wait.larger_changes",
+                  "tone": "info",
+                  "icon": "mdi:chart-line-variant",
+                  "description_key": "summary.wait.larger_changes.description"
+                },
+                "clearer heating response": {
+                  "label_key": "summary.wait.clearer_response",
+                  "tone": "info",
+                  "icon": "mdi:pulse",
+                  "description_key": "summary.wait.clearer_response.description"
+                },
+                "night or cloudy period": {
+                  "label_key": "summary.wait.night",
+                  "tone": "info",
+                  "icon": "mdi:weather-night",
+                  "description_key": "summary.wait.night.description"
+                },
+                "room settling": {
+                  "label_key": "summary.wait.settling",
+                  "tone": "info",
+                  "icon": "mdi:timer-sand",
+                  "description_key": "summary.wait.settling.description"
+                },
+                "confirming measurement": {
+                  "label_key": "summary.wait.confirmation",
+                  "tone": "info",
+                  "icon": "mdi:check-all",
+                  "description_key": "summary.wait.confirmation.description"
+                },
+                "larger indoor-outdoor difference": {
+                  "label_key": "summary.wait.gap",
+                  "tone": "info",
+                  "icon": "mdi:snowflake-thermometer",
+                  "description_key": "summary.wait.gap.description"
+                },
+                "steady setpoint": {
+                  "label_key": "summary.wait.steady_setpoint",
+                  "tone": "info",
+                  "icon": "mdi:target",
+                  "description_key": "summary.wait.steady_setpoint.description"
+                },
+                "steady heating": {
+                  "label_key": "summary.wait.steady_power",
+                  "tone": "info",
+                  "icon": "mdi:fire",
+                  "description_key": "summary.wait.steady_power.description"
+                },
+                "setpoint changes": {
+                  "label_key": "summary.wait.setpoint_changes",
+                  "tone": "info",
+                  "icon": "mdi:calendar-clock",
+                  "description_key": "summary.wait.setpoint_changes.description"
+                },
+                "consistent measurements": {
+                  "label_key": "summary.wait.consistent",
+                  "tone": "info",
+                  "icon": "mdi:chart-scatter-plot",
+                  "description_key": "summary.wait.consistent.description"
+                },
+                "hotter water": {
+                  "label_key": "summary.wait.hotter_water",
+                  "tone": "info",
+                  "icon": "mdi:water-thermometer",
+                  "description_key": "summary.wait.hotter_water.description"
+                },
+                "next heating stop": {
+                  "label_key": "summary.wait.next_stop",
+                  "tone": "info",
+                  "icon": "mdi:fire-off",
+                  "description_key": "summary.wait.next_stop.description"
+                }
+              },
+              "fallback": {
+                "label_key": "fallback.unknown_code",
+                "tone": "muted",
+                "icon": "mdi:help-circle-outline"
+              }
+            },
+            {
+              "type": "progress",
+              "label_key": "metrics.summary.progress",
+              "value": {
+                "source": "diagnostic",
+                "path": "live/summary/step_progress_percent"
+              },
+              "target": 100,
+              "digits": 0,
+              "visible_if": {
+                "or": [
+                  {
+                    "var": "diagnostic/live/summary/step_progress_percent"
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "diagnostic/live/summary/step_progress_percent"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "type": "metric_grid",

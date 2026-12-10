@@ -1220,3 +1220,52 @@ test("fixed-column metric grids pass their column count and tile width to the la
   const model = section("model").items.find((item) => item.metrics?.some((metric) => metric.path === "live/model/a"));
   assert.equal(model.columns, 4);
 });
+
+test("the In short group of Overview shows the published summary and hides without it", () => {
+  const group = section("overview").items.find((item) => item.title_key === "groups.overview.summary");
+  assert.ok(group, "Overview has the In short group");
+  assert.equal(section("overview").items.findIndex((item) => item.type !== "hero_status"), section("overview").items.indexOf(group));
+  const step = sectionPath("overview", "live/summary/step");
+  const activity = sectionPath("overview", "live/summary/activity");
+  const waiting = sectionPath("overview", "live/summary/waiting_for");
+  const gauge = group.items.find((item) => item.type === "progress");
+  const summary = { step: "discovery", step_progress_percent: 40, activity: "discovery cycle", waiting_for: null };
+
+  const view = renderer({ summary });
+  assert.match(templateText(view._renderItem(group)), /In short/);
+  assert.match(templateText(view._renderStatus(step)), /Discovery/);
+  assert.match(templateText(view._renderStatus(activity)), /On\/off heating \(discovery\)/);
+  assert.match(templateText(view._renderStatus(waiting)), /Nothing/);
+  assert.match(templateText(view._renderItem(gauge)), /40%/);
+  view.language = "fr";
+  assert.match(templateText(view._renderItem(group)), /En bref/);
+  assert.match(templateText(view._renderStatus(step)), /Découverte/);
+  assert.match(templateText(view._renderStatus(waiting)), /Rien/);
+
+  for (const [code, english, french] of [
+    ["paused", /Learning paused/, /Apprentissage en pause/],
+    ["larger indoor-outdoor difference", /Colder weather/, /Un temps plus froid/],
+    ["next heating stop", /The next heating stop/, /Le prochain arrêt de chauffe/]
+  ]) {
+    const coded = renderer({ summary: { ...summary, step: "learning", waiting_for: code } });
+    assert.match(templateText(coded._renderStatus(waiting)), english, code);
+    coded.language = "fr";
+    assert.match(templateText(coded._renderStatus(waiting)), french, code);
+  }
+
+  const pulses = renderer({ summary: { ...summary, step_progress_percent: null } });
+  assert.equal(templateText(pulses._renderItem(gauge)), "");
+  const zero = renderer({ summary: { ...summary, step_progress_percent: 0 } });
+  assert.match(templateText(zero._renderItem(gauge)), /0%/);
+  const unknown = renderer({ summary: { ...summary, activity: "something else" } });
+  assert.match(templateText(unknown._renderStatus(activity)), /something else/);
+  assert.equal(templateText(renderer({ temperature: { indoor: 20 } })._renderItem(group)), "");
+
+  for (const table of [step.map, activity.map, waiting.map]) {
+    for (const entry of Object.values(table)) {
+      for (const key of [entry.label_key, entry.description_key].filter(Boolean)) {
+        for (const language of ["en", "fr"]) assert.ok(dashboard.translations[language][key], `${language} ${key}`);
+      }
+    }
+  }
+});

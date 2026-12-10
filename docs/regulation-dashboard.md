@@ -52,7 +52,7 @@ The SmartPI dashboard uses these eight sections in this order:
 
 | English / French | Stable section ID | Purpose |
 | --- | --- | --- |
-| Overview / Synthèse | `overview` | Temperature, user setpoint, applied command and useful current influences |
+| Overview / Synthèse | `overview` | In short (learning step, what SmartPI does now, what the learning waits for), temperature, user setpoint, applied command and useful current influences |
 | Command / Commande | `command` | Requested, limited and applied command, actuator constraints and PI/FF contributions |
 | Target approach / Approche de consigne | `anticipation` | User setpoint, temperature anticipation and command history |
 | Model and prediction / Modèle et prévision | `model` | A/B, confidence, dead time and response model |
@@ -302,6 +302,13 @@ The collection bars use `live/learning/bootstrap_target_a` and
 than the nominal target if the controller accepts a coherent collection.
 Equinox never infers completion from counts, percentages, or the presence of an
 emitter lag. A missing target stays unavailable instead of receiving a default.
+Overview opens with an **In short** group that reads `live/summary`: the
+learning step (`step`: **Discovery**, **Learning**, **Mastered**, **Mastered, to
+confirm**) with a short explanation, what SmartPI does now (`activity`), what the
+learning waits for (`waiting_for`, with a short explanation; **Nothing** when it
+is `null`) and the progress of the step (`step_progress_percent`, shown only
+while SmartPI publishes a number). The group is hidden when the diagnostics do
+not publish `live/summary`; an unknown code is shown raw.
 The learning state, in Overview and Learning, reads `live/learning/block_reason`
 independently of the stage: **Enabled** when SmartPI publishes no block reason,
 otherwise the cause of the block: **Paused**, **Disturbance**, **Heating
