@@ -89,7 +89,7 @@ Behavior rules the dashboard relies on:
 - Direct start: phase `Learning`, stage `measurement pulses`, confidence `ab_learning`, horizon source `measurement pulses`. `learning/bootstrap_status` is deliberately never displayed (a test forbids it).
 - Anticipation horizon source codes: `response model`, `dead time`, `measurement pulses`, `none`; unknown codes stay raw and neutral. Near band source codes: `auto_model_aware`, `no response model`, `fallback_no_ext`, `fallback_model`, `fallback_slope_low`, `reset`.
 - The room model is observation only: `room_model/used_by_regulation` is always false and the holding source is always the learned model. Do not add views that imply the room model drives the command.
-- The learning state reads `learning/block_reason` (`null` = learning on; `paused`, `disturbance`, `heating unavailable`, `water temperature missing`), never `learning/enabled`: that flag only reflects the pause of the deprecated `set_smartpi_learning` service and stays true while an entity blocks the learning. The card offers no pause or resume action.
+- The learning state reads `learning/block_reason` (`null` = learning on; `paused`, `disturbance`, `heating unavailable`, `water temperature missing`, `waiting for water sample`), never `learning/enabled`: that flag only reflects the pause of the deprecated `set_smartpi_learning` service and stays true while an entity blocks the learning. The card offers no pause or resume action.
 - Learning percentages are never computed from counts: collection can reach its targets while learning is not complete.
 - `quiet_periods/last/{start,end,regulated_from}` are published by the plugin but missing from its path fixture; Equinox adds them to its own fixture by hand.
 

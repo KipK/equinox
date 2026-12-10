@@ -412,6 +412,7 @@
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
       "status.learning.block.water_missing": "Température de l'eau manquante",
+      "status.learning.block.water_waiting": "En attente du premier relevé d'eau",
       "groups.model.response": "Modèle de réponse",
       "metrics.response.dead_time": "Temps mort",
       "metrics.response.time_constant": "Reste du retard de l'émetteur (après le temps mort)",
@@ -513,6 +514,8 @@
       "summary.wait.heating_unavailable.description": "L'entité configurée signale le chauffage indisponible : les mesures reprendront à son retour.",
       "summary.wait.water_missing": "Température de l'eau manquante",
       "summary.wait.water_missing.description": "Le capteur de température d'eau n'a pas de valeur : vérifiez-le.",
+      "summary.wait.water_waiting": "En attente du premier relevé d'eau",
+      "summary.wait.water_waiting.description": "La température de l'eau est relevée une fois l'émetteur en marche depuis 5 minutes d'affilée.",
       "summary.wait.outdoor": "Température extérieure absente",
       "summary.wait.outdoor.description": "Sans température extérieure, SmartPI ne peut pas mesurer les pertes de la pièce. Vérifiez le capteur extérieur du thermostat.",
       "summary.wait.larger_changes": "Variations de température plus nettes",
@@ -948,6 +951,7 @@
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
       "status.learning.block.water_missing": "Water temperature missing",
+      "status.learning.block.water_waiting": "Waiting for the first water sample",
       "groups.model.response": "Response model",
       "metrics.response.dead_time": "Dead time",
       "metrics.response.time_constant": "Rest of the emitter lag (after the dead time)",
@@ -1049,6 +1053,8 @@
       "summary.wait.heating_unavailable.description": "The configured entity reports the heating unavailable: measurements resume when it is back.",
       "summary.wait.water_missing": "Water temperature missing",
       "summary.wait.water_missing.description": "The water temperature sensor has no value: check it.",
+      "summary.wait.water_waiting": "Waiting for the first water sample",
+      "summary.wait.water_waiting.description": "The water temperature is sampled once the emitter has been on for 5 minutes in a row.",
       "summary.wait.outdoor": "No outdoor temperature",
       "summary.wait.outdoor.description": "Without an outdoor temperature SmartPI cannot measure the heat losses of the room. Check the thermostat's outdoor sensor.",
       "summary.wait.larger_changes": "Clearer temperature changes",
@@ -1467,6 +1473,12 @@
                   "icon": "mdi:thermometer-off",
                   "description_key": "summary.wait.water_missing.description"
                 },
+                "waiting for water sample": {
+                  "label_key": "summary.wait.water_waiting",
+                  "tone": "info",
+                  "icon": "mdi:timer-sand",
+                  "description_key": "summary.wait.water_waiting.description"
+                },
                 "outdoor temperature": {
                   "label_key": "summary.wait.outdoor",
                   "tone": "warning",
@@ -1718,6 +1730,11 @@
                   "label_key": "status.learning.block.water_missing",
                   "tone": "warning",
                   "icon": "mdi:thermometer-off"
+                },
+                "waiting for water sample": {
+                  "label_key": "status.learning.block.water_waiting",
+                  "tone": "info",
+                  "icon": "mdi:timer-sand"
                 }
               },
               "fallback": {
@@ -4541,6 +4558,11 @@
                   "label_key": "status.learning.block.water_missing",
                   "tone": "warning",
                   "icon": "mdi:thermometer-off"
+                },
+                "waiting for water sample": {
+                  "label_key": "status.learning.block.water_waiting",
+                  "tone": "info",
+                  "icon": "mdi:timer-sand"
                 }
               },
               "fallback": {

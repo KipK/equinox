@@ -337,7 +337,8 @@ test("a learning block of any cause shows its cause and the note, keeps the coll
       ["paused", /Paused/, /En pause/],
       ["disturbance", /Disturbance/, /Perturbation/],
       ["heating unavailable", /Heating unavailable/, /Chauffage indisponible/],
-      ["water temperature missing", /Water temperature missing/, /Température de l'eau manquante/]
+      ["water temperature missing", /Water temperature missing/, /Température de l'eau manquante/],
+      ["waiting for water sample", /Waiting for the first water sample/, /En attente du premier relevé d'eau/]
     ]) {
       const view = renderer({ learning: { enabled: true, block_reason: reason, stage: "bootstrap", emea_samples_a: 4, bootstrap_target_a: 5 } });
       assert.match(templateText(view._renderStatus(status)), english, `${id} ${reason}`);
@@ -634,7 +635,8 @@ test("hot-water heating shows its group in Command only when the option is on, a
     [lastReason, { learning: { last_reason: "skip: water output limited" } }, /Emitter output limited/, /Puissance de l'émetteur limitée/],
     [lastReason, { learning: { last_reason: "skip: b low late in passive period" } }, /Cooling too far along/, /Refroidissement trop avancé/],
     [lastReason, { learning: { last_reason: "skip: b passive period not observed" } }, /Cooling started during a stop/, /Refroidissement commencé pendant un arrêt/],
-    [blockReason, { learning: { block_reason: "water temperature missing" } }, /Water temperature missing/, /Température de l'eau manquante/]
+    [blockReason, { learning: { block_reason: "water temperature missing" } }, /Water temperature missing/, /Température de l'eau manquante/],
+    [blockReason, { learning: { block_reason: "waiting for water sample" } }, /Waiting for the first water sample/, /En attente du premier relevé d'eau/]
   ]) {
     const view = renderer(live);
     assert.match(templateText(view._renderStatus(item)), english);
@@ -1244,6 +1246,7 @@ test("the In short group of Overview shows the published summary and hides witho
 
   for (const [code, english, french] of [
     ["paused", /Learning paused/, /Apprentissage en pause/],
+    ["waiting for water sample", /Waiting for the first water sample/, /En attente du premier relevé d'eau/],
     ["larger indoor-outdoor difference", /Colder weather/, /Un temps plus froid/],
     ["next heating stop", /The next heating stop/, /Le prochain arrêt de chauffe/]
   ]) {
