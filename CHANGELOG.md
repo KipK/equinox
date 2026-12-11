@@ -4,7 +4,7 @@ All notable changes to Equinox will be documented in this file.
 
 ## 0.5.3
 
-- SmartPI overview: an **In short** group at the top shows the learning step and its progress, what SmartPI does now and what the learning waits for, with a short explanation, from the plain summary that SmartPI publishes (`live.summary`). It is hidden with a SmartPI version that does not publish it.
+- SmartPI overview: an **In short** group at the top shows the learning step and its progress, what SmartPI does now and what the learning waits for, with a short explanation, from the plain summary that SmartPI publishes (`live.summary`). It is hidden with a SmartPI version that does not publish it (before SmartPI 1.1.0).
 - SmartPI learning: Overview and Learning show the learning as suspended, with its cause, whenever SmartPI blocks it: disturbance entity, heating unavailable entity, water temperature missing, waiting for the first water sample or pause. The pause and resume buttons of Actions are removed, as the SmartPI `set_smartpi_learning` service they called is deprecated: turn the disturbance entity on to suspend the learning.
 
 ## 0.5.2
