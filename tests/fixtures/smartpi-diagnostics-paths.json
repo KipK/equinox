@@ -11,7 +11,7 @@
     ],
     "history": "custom_components/vtherm_smartpi/smartpi/diagnostic_history.py",
     "reference": "documentation/en/diagnostics.md",
-    "note": "The publisher live-path fixture lists room_model.quiet_periods.last without its three fields (start, end, regulated_from), which are added here from the documentation. The room model forecast_c horizons and control.last_restart are also snapshotted from the diagnostics methods. In COOL the mode publishes the mirror of its dead time paths (model.deadtime_cool_s, model.deadtime_cool_reliable, analysis.deadtime.cool_last_outcome) instead of the heating ones; the publisher fixture is a HEATING snapshot, so the cooling mirrors are kept here."
+    "note": "The publisher live-path fixture lists room_model.quiet_periods.last without its three fields (start, end, regulated_from), which are added here from the documentation. The room model forecast_c horizons and control.last_restart are also snapshotted from the diagnostics methods. In COOL the mode publishes the mirror of its dead time paths (model.deadtime_cool_s, model.deadtime_cool_reliable, analysis.deadtime.cool_last_outcome) instead of the heating ones; the publisher fixture is a HEATING snapshot, so the cooling mirrors are kept here. calibration.heating_rate_reading, calibration.response_confirmed and calibration.responses_read are added by hand from the diagnostics documentation."
   },
   "live": [
     "analysis",
@@ -78,6 +78,7 @@
     "calibration.corrected",
     "calibration.deadtime_start_s",
     "calibration.heating_rate_decision",
+    "calibration.heating_rate_reading",
     "calibration.in_force_a",
     "calibration.in_force_b",
     "calibration.in_force_lag_s",
@@ -88,6 +89,8 @@
     "calibration.reading_a",
     "calibration.reading_b",
     "calibration.reading_lag_s",
+    "calibration.response_confirmed",
+    "calibration.responses_read",
     "calibration.result",
     "calibration.state",
     "control",

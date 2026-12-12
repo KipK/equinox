@@ -2,6 +2,11 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## Unreleased
+
+- SmartPI calibration (SmartPI 1.1.1): the Health tab shows the result `response confirmed` (the dead time and the emitter lag confirmed by two pulses), whether the response model is confirmed, the responses read and the heating-rate readings, and the automatic status `waiting for a quiet night (response not confirmed)`; the earlier result and status words stay shown. The calibration notes describe a calibration that measures the response model first and starts by itself while that model is not confirmed.
+- Main card: the calibration icon is `mdi:tune-vertical` in the info tone, shown during any calibration in progress, automatic or requested, between its pulses too.
+
 ## 0.5.3
 
 - SmartPI overview: an **In short** group at the top shows the learning step and its progress, what SmartPI does now and what the learning waits for, with a short explanation, from the plain summary that SmartPI publishes (`live.summary`). It is hidden with a SmartPI version that does not publish it (before SmartPI 1.1.0).

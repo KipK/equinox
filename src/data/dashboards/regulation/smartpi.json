@@ -21,7 +21,7 @@
       "sections.actions.summary": "Actions de maintenance de l'apprentissage et de la régulation.",
       "hero.overview.title": "Smart PI pilote la régulation",
       "hero.overview.bootstrap": "L'installation collecte ses premières mesures. Elle chauffe ou refroidit entre les seuils de température configurés pendant cet apprentissage.",
-      "hero.overview.calibration": "Une calibration est en cours pour recaler le comportement thermique.",
+      "hero.overview.calibration": "Une calibration est en cours pour mesurer la réponse du chauffage.",
       "hero.overview.degraded": "La régulation limite l'adaptation car le modèle manque de fiabilité.",
       "hero.overview.diagnostic_missing.title": "Diagnostics indisponibles",
       "hero.overview.diagnostic_missing": "L'entité de diagnostic Smart PI n'est pas disponible.",
@@ -30,7 +30,7 @@
       "hero.model.title": "Modèle et prévision thermique",
       "hero.model.subtitle": "Le modèle appris A/B et le temps mort décrivent la réponse thermique ; le modèle de pièce dispose de son propre onglet.",
       "hero.health.title": "Surveillance active",
-      "hero.health.subtitle": "Les protections peuvent figer l'apprentissage ; une calibration ne se lance que sur demande.",
+      "hero.health.subtitle": "Les protections peuvent figer l'apprentissage ; une calibration se lance sur demande, ou d'elle-même tant que le modèle de réponse n'est pas confirmé.",
       "hero.actions.title": "Actions Smart PI",
       "hero.actions.subtitle": "Les actions sont appliquées au thermostat configuré après confirmation.",
       "metrics.temperature": "Température",
@@ -363,8 +363,9 @@
       "status.calibration.state.stop": "Impulsion : arrêt, attente du pic",
       "metrics.calibration_result": "Résultat",
       "status.calibration.result.in_progress": "En cours",
+      "status.calibration.result.confirmed": "Réponse confirmée",
       "status.calibration.result.agree": "Deux lectures concordent",
-      "status.calibration.result.pulses_done": "Trois impulsions sans accord",
+      "status.calibration.result.pulses_done": "Trois impulsions sans réponse confirmée",
       "status.calibration.result.time_limit": "Durée limite atteinte (48 h)",
       "status.calibration.result.cancelled": "Annulée",
       "metrics.calibration_last_request": "Dernière demande",
@@ -375,6 +376,14 @@
       "status.calibration.request.off": "Refusée : thermostat éteint",
       "status.calibration.request.in_progress": "Ignorée : une calibration est en cours",
       "metrics.calibration_pulses": "Impulsions effectuées",
+      "metrics.calibration_responses_read": "Réponses lues",
+      "metrics.calibration_response_confirmed": "Modèle de réponse",
+      "status.calibration.response.confirmed": "Confirmé",
+      "status.calibration.response.not_confirmed": "Non confirmé",
+      "metrics.calibration_heating_rate_reading": "Lecture de la vitesse de chauffe",
+      "status.calibration.heating_rate_reading.agree": "Les lectures concordent",
+      "status.calibration.heating_rate_reading.disagree": "Les lectures divergent",
+      "status.calibration.heating_rate_reading.not_read": "Non lue",
       "metrics.calibration_reading_a": "Vitesse de chauffe lue",
       "metrics.calibration_in_force_a": "Vitesse de chauffe en usage",
       "metrics.calibration_reading_b": "Coefficient de pertes lu",
@@ -397,6 +406,7 @@
       "status.calibration.automatic.waiting_days": "En attente : 3 jours après la mise à jour",
       "status.calibration.automatic.waiting_night": "En attente d'une nuit calme",
       "status.calibration.automatic.waiting_night_unmeasured": "En attente d'une nuit calme (premier modèle non mesuré)",
+      "status.calibration.automatic.waiting_night_unconfirmed": "En attente d'une nuit calme (réponse non confirmée)",
       "status.calibration.automatic.in_progress": "En cours",
       "status.calibration.automatic.attempts_used": "Tentatives épuisées",
       "status.calibration.automatic.home_unknown": "Position du domicile inconnue",
@@ -406,8 +416,8 @@
       "status.calibration.interruption.stopped": "Thermostat arrêté",
       "status.calibration.interruption.mode": "Changement de mode",
       "status.calibration.interruption.paused": "Apprentissage en pause",
-      "notes.health.calibration": "Une calibration automatique se lance après une mise à jour ; ses impulsions lisent la vitesse de chauffe, le coefficient de pertes et le retard de l'émetteur.",
-      "notes.health.calibration.details": "Une notification explique une calibration échouée ou interrompue, et une calibration demandée peut être relancée aussitôt. Dès que deux lectures concordent, la vitesse de chauffe n'est corrigée que si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment : l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé. Le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur. L'horizon d'anticipation en usage est celui du modèle de réponse.",
+      "notes.health.calibration": "Une calibration mesure d'abord le modèle de réponse : le temps mort et le retard de l'émetteur. Elle s'arrête dès que deux de ses impulsions le confirment.",
+      "notes.health.calibration.details": "SmartPI en lance une de lui-même tant que le modèle de réponse du mode n'est pas confirmé : pendant une nuit calme, au plus 3 tentatives espacées de 20 h, et 3 jours après une mise à jour. Une calibration peut aussi être demandée. Elle peut en outre corriger la vitesse de chauffe, lorsque les lectures de deux impulsions concordent : seulement si la valeur en usage s'en écarte de plus de 30 % et, lorsque l'apprentissage a ses propres mesures, si au moins 3 de ses mesures récentes la confirment ; l'apprentissage rejoint alors la nouvelle valeur sans rien effacer (voir Décision sur la vitesse de chauffe). Le coefficient de pertes est lu, jamais corrigé. Le retard de l'émetteur est corrigé par le modèle de réponse lui-même, quand deux impulsions concordantes s'écartent de plus de 30 % de sa valeur. L'horizon d'anticipation en usage est celui du modèle de réponse. Une notification n'apparaît que si la réponse n'est pas confirmée et que vous pouvez agir : calibration demandée, ou automatique sans tentative restante. Une calibration automatique qui va réessayer n'en envoie pas.",
       "metrics.learning_block_reason": "Apprentissage bloqué par",
       "status.learning.block.heating_unavailable": "Chauffage indisponible",
       "status.learning.block.disturbance": "Perturbation",
@@ -560,7 +570,7 @@
       "sections.actions.summary": "Learning and regulation maintenance actions.",
       "hero.overview.title": "Smart PI regulation",
       "hero.overview.bootstrap": "The system is collecting its first measurements. It heats or cools between the configured temperature thresholds during this learning period.",
-      "hero.overview.calibration": "Calibration is running to realign the thermal behavior.",
+      "hero.overview.calibration": "A calibration is running to measure the heating response.",
       "hero.overview.degraded": "Regulation limits adaptation because the model is unreliable.",
       "hero.overview.diagnostic_missing.title": "Diagnostics unavailable",
       "hero.overview.diagnostic_missing": "The Smart PI diagnostics entity is unavailable.",
@@ -569,7 +579,7 @@
       "hero.model.title": "Thermal model and prediction",
       "hero.model.subtitle": "The learned A/B model and dead time describe the thermal response; the room model has its own tab.",
       "hero.health.title": "Active supervision",
-      "hero.health.subtitle": "Protections may freeze learning; a calibration runs only on request.",
+      "hero.health.subtitle": "Protections may freeze learning; a calibration runs on request, or by itself while the response model is not confirmed.",
       "hero.actions.title": "Smart PI actions",
       "hero.actions.subtitle": "Actions are applied to the configured thermostat after confirmation.",
       "metrics.temperature": "Temperature",
@@ -902,8 +912,9 @@
       "status.calibration.state.stop": "Pulse: stop, waiting for the peak",
       "metrics.calibration_result": "Result",
       "status.calibration.result.in_progress": "In progress",
+      "status.calibration.result.confirmed": "Response confirmed",
       "status.calibration.result.agree": "Two readings agree",
-      "status.calibration.result.pulses_done": "Three pulses without agreement",
+      "status.calibration.result.pulses_done": "Three pulses without a confirmed response",
       "status.calibration.result.time_limit": "Time limit reached (48 h)",
       "status.calibration.result.cancelled": "Cancelled",
       "metrics.calibration_last_request": "Last request",
@@ -914,6 +925,14 @@
       "status.calibration.request.off": "Refused: thermostat off",
       "status.calibration.request.in_progress": "Ignored: a calibration is in progress",
       "metrics.calibration_pulses": "Pulses done",
+      "metrics.calibration_responses_read": "Responses read",
+      "metrics.calibration_response_confirmed": "Response model",
+      "status.calibration.response.confirmed": "Confirmed",
+      "status.calibration.response.not_confirmed": "Not confirmed",
+      "metrics.calibration_heating_rate_reading": "Heating rate reading",
+      "status.calibration.heating_rate_reading.agree": "The readings agree",
+      "status.calibration.heating_rate_reading.disagree": "The readings disagree",
+      "status.calibration.heating_rate_reading.not_read": "Not read",
       "metrics.calibration_reading_a": "Heating rate read",
       "metrics.calibration_in_force_a": "Heating rate in use",
       "metrics.calibration_reading_b": "Loss coefficient read",
@@ -936,6 +955,7 @@
       "status.calibration.automatic.waiting_days": "Waiting: 3 days after the update",
       "status.calibration.automatic.waiting_night": "Waiting for a quiet night",
       "status.calibration.automatic.waiting_night_unmeasured": "Waiting for a quiet night (first model not measured)",
+      "status.calibration.automatic.waiting_night_unconfirmed": "Waiting for a quiet night (response not confirmed)",
       "status.calibration.automatic.in_progress": "In progress",
       "status.calibration.automatic.attempts_used": "Attempts used",
       "status.calibration.automatic.home_unknown": "Home position unknown",
@@ -945,8 +965,8 @@
       "status.calibration.interruption.stopped": "Thermostat stopped",
       "status.calibration.interruption.mode": "Mode changed",
       "status.calibration.interruption.paused": "Learning paused",
-      "notes.health.calibration": "An automatic calibration is started after an update; its pulses read the heating rate, the loss coefficient and the emitter lag.",
-      "notes.health.calibration.details": "A notification explains a failed or interrupted calibration, and a requested calibration can be relaunched at once. Once two readings agree, the heating rate is corrected only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading: the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected. The emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %. The anticipation horizon in use is the one of the response model.",
+      "notes.health.calibration": "A calibration measures the response model first: the dead time and the emitter lag. It stops as soon as two of its pulses confirm that model.",
+      "notes.health.calibration.details": "SmartPI starts one by itself while the response model of the mode is not confirmed: during a quiet night, at most 3 attempts 20 h apart, and 3 days after an update. A calibration can also be requested. It may also correct the heating rate, when the readings of two pulses agree: only when the value in use differs by more than 30 % and, when the learning has measures of its own, at least 3 of its recent measures confirm the reading; the learning then moves to the new value without erasing anything (see Heating rate decision). The loss coefficient is read, never corrected. The emitter lag is corrected by the response model itself, when two agreeing pulses differ from it by more than 30 %. The anticipation horizon in use is the one of the response model. A notification appears only when the response is not confirmed and you can act: a requested calibration, or an automatic one with no attempt left. An automatic calibration that will try again sends none.",
       "metrics.learning_block_reason": "Learning blocked by",
       "status.learning.block.heating_unavailable": "Heating unavailable",
       "status.learning.block.disturbance": "Disturbance",
@@ -5417,6 +5437,11 @@
                       "tone": "info",
                       "icon": "mdi:information-outline"
                     },
+                    "response confirmed": {
+                      "label_key": "status.calibration.result.confirmed",
+                      "tone": "ok",
+                      "icon": "mdi:check-circle-outline"
+                    },
                     "readings agree": {
                       "label_key": "status.calibration.result.agree",
                       "tone": "ok",
@@ -5444,6 +5469,70 @@
                     "icon": "mdi:help-circle-outline"
                   },
                   "fallback_show_value": true
+                },
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_response_confirmed",
+                  "source": "diagnostic",
+                  "path": "live/calibration/response_confirmed",
+                  "align": "center",
+                  "map": {
+                    "true": {
+                      "label_key": "status.calibration.response.confirmed",
+                      "tone": "ok",
+                      "icon": "mdi:check-circle-outline"
+                    },
+                    "false": {
+                      "label_key": "status.calibration.response.not_confirmed",
+                      "tone": "warning",
+                      "icon": "mdi:alert-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "or": [
+                      { "var": "diagnostic/live/calibration/response_confirmed" },
+                      { "==": [{ "var": "diagnostic/live/calibration/response_confirmed" }, false] }
+                    ]
+                  }
+                },
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_heating_rate_reading",
+                  "source": "diagnostic",
+                  "path": "live/calibration/heating_rate_reading",
+                  "align": "center",
+                  "map": {
+                    "agree": {
+                      "label_key": "status.calibration.heating_rate_reading.agree",
+                      "tone": "ok",
+                      "icon": "mdi:check-circle-outline"
+                    },
+                    "disagree": {
+                      "label_key": "status.calibration.heating_rate_reading.disagree",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    },
+                    "not read": {
+                      "label_key": "status.calibration.heating_rate_reading.not_read",
+                      "tone": "muted",
+                      "icon": "mdi:information-outline"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/heating_rate_reading"
+                  }
                 },
                 {
                   "type": "status",
@@ -5540,6 +5629,11 @@
                       "tone": "info",
                       "icon": "mdi:information-outline"
                     },
+                    "waiting: quiet night (response not confirmed)": {
+                      "label_key": "status.calibration.automatic.waiting_night_unconfirmed",
+                      "tone": "info",
+                      "icon": "mdi:information-outline"
+                    },
                     "waiting: quiet night (first model not measured)": {
                       "label_key": "status.calibration.automatic.waiting_night_unmeasured",
                       "tone": "info",
@@ -5625,6 +5719,12 @@
                   "label_key": "metrics.calibration_pulses",
                   "source": "diagnostic",
                   "path": "live/calibration/pulses_done",
+                  "digits": 0
+                },
+                {
+                  "label_key": "metrics.calibration_responses_read",
+                  "source": "diagnostic",
+                  "path": "live/calibration/responses_read",
                   "digits": 0
                 },
                 {

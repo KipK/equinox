@@ -245,7 +245,8 @@ unavailable without identified walls, a precise sensor or reliable tracking.
 It is an observation: the regulation does not use it.
 
 `vt-state.ts` reads calibration from schema v2 `live/control/phase` and
-`live/calibration/state`, compared without case.
+`live/calibration/state`, compared without case; the main card shows a calibration message
+(vertical tune icon, info tone) while one runs, automatic or requested, between pulses and during a pulse.
 
 Command separates the PI/FF/holding contributions and integral value from a
 three-column **PI gains** group: `live/control/kp`, `live/control/ki` and
@@ -385,16 +386,20 @@ It also shows `live/analysis/control/near_band_source`, where the near band come
 (computed from the model, no response model, no outdoor temperature, heating model not
 reliable yet, heating slope too low, reset); an unknown code stays visible with neutral styling.
 The Calibration group reads
-`live/calibration/{state,pulses_done,result,last_request,last_time}` (a request during the learning stage of the direct start reads **Started: measurement pulse**: one measurement pulse of the learning, not a calibration), the origin
+`live/calibration/{state,pulses_done,responses_read,result,last_request,last_time}` (a request during the learning stage of the direct start reads **Started: measurement pulse**: one measurement pulse of the learning, not a calibration), the response model status
+(`response_confirmed`) and the reading of the heating rate (`heating_rate_reading`: `agree`, `disagree` or `not read`), the origin
 (`automatic`, shown once a result exists), the automatic calibration status
-(`automatic_status`, including the wait for a quiet night while the first model of the mode is not measured), the interruptions (`interruptions`: the reason and time of the
+(`automatic_status`, including the wait for a quiet night while the response model of the mode is not confirmed), the interruptions (`interruptions`: the reason and time of the
 first one are shown), the reading
 against the values in use (`reading_a`/`in_force_a`, `reading_b`/`in_force_b`,
 `reading_lag_s`/`in_force_lag_s`, the latter being the anticipation horizon in use) and `corrected`
-(only the heating rate can be corrected). States, results and request
+(only the heating rate can be corrected). A calibration measures the response model
+(dead time and emitter lag) first; the result `response confirmed` means two of its pulses confirm it,
+and `pulses done` means three pulses without that confirmation. The result word `readings agree`,
+saved by an earlier SmartPI version, stays translated. States, results and request
 answers use plain FR/EN labels; `corrected` is a list shown as one status, and it
-is hidden before any calibration result. SmartPI can start one calibration by itself
-after an update; a requested calibration is not refused for being too soon after
+is hidden before any calibration result. SmartPI starts a calibration by itself
+while the response model of the mode is not confirmed (quiet night, at most 3 attempts 20 h apart, 3 days after an update); a requested calibration is not refused for being too soon after
 the last one.
 
 The configuration and actual renderer methods are covered by

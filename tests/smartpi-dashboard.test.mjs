@@ -503,6 +503,25 @@ test("the main card reports a SmartPI calibration only while one runs", () => {
   assert.ok(messages("Calibration", "idle").includes("smartpi_calibration"));
 });
 
+test("the main card reports a calibration in progress whether SmartPI started it or the user requested it", () => {
+  const climate = { entity_id: "climate.test", state: "heat", attributes: { configuration: { proportional_function: "smartpi" }, specific_states: { regulation_diagnostics: "sensor.diag" } } };
+  const messages = (automatic, state) => {
+    const diagnostics = { entity_id: "sensor.diag", state: "stable", attributes: { schema_version: 2, live: { control: { phase: "Stable" }, calibration: { automatic, state } } } };
+    return buildVtViewModel({ entity: "climate.test" }, { states: { "climate.test": climate, "sensor.diag": diagnostics } }, climate).messages.map((message) => message.key);
+  };
+  for (const automatic of [true, false]) {
+    for (const state of ["waiting", "rest", "full power", "stop"]) {
+      assert.ok(messages(automatic, state).includes("smartpi_calibration"), `${automatic} ${state}`);
+    }
+    assert.ok(!messages(automatic, "idle").includes("smartpi_calibration"), `${automatic} idle`);
+  }
+});
+
+test("the calibration message uses the vertical tune icon with the info tone", () => {
+  const source = readFileSync(new URL("../src/components/eq-main-card.ts", import.meta.url), "utf8");
+  assert.match(source, /smartpi_calibration: \{ icon: "mdi:tune-vertical", tone: "info" \}/u);
+});
+
 test("the calibration block shows the pulses, the result, the reading against the values in use and the corrections", () => {
   const paths = [...walk(section("health"))].map((entry) => entry.path).filter(Boolean);
   for (const leaf of ["state", "pulses_done", "result", "last_request", "last_time", "reading_a", "in_force_a", "reading_b", "in_force_b", "reading_lag_s", "in_force_lag_s", "corrected", "automatic", "automatic_status", "interruptions/0/reason", "interruptions/0/at"]) {
@@ -562,6 +581,40 @@ test("the calibration block shows the pulses, the result, the reading against th
   assert.match(render("state"), /Pulse/);
   view.hass.states["sensor.diag"].attributes.live.calibration.state = "idle";
   assert.match(render("state"), /No calibration in progress/);
+});
+
+test("the calibration block judges the response model and keeps the words of earlier versions", () => {
+  const view = renderer({ calibration: { state: "idle", result: "response confirmed", response_confirmed: true, responses_read: 2, heating_rate_reading: "disagree", automatic_status: "waiting: quiet night (response not confirmed)" } });
+  const item = (leaf) => sectionPath("health", `live/calibration/${leaf}`);
+  const calibration = view.hass.states["sensor.diag"].attributes.live.calibration;
+  for (const [language, result, text] of [["en", "response confirmed", /Response confirmed/], ["fr", "response confirmed", /Réponse confirmée/], ["en", "readings agree", /Two readings agree/], ["en", "pulses done", /Three pulses without a confirmed response/], ["fr", "pulses done", /Trois impulsions sans réponse confirmée/]]) {
+    view.language = language;
+    calibration.result = result;
+    assert.match(templateText(view._renderStatus(item("result"))), text, `${language} ${result}`);
+  }
+  for (const [language, value, text] of [["en", true, /Confirmed/], ["en", false, /Not confirmed/], ["fr", false, /Non confirmé/]]) {
+    view.language = language;
+    calibration.response_confirmed = value;
+    assert.ok(view._conditionMatches(item("response_confirmed").visible_if), String(value));
+    assert.match(templateText(view._renderItem(item("response_confirmed"))), text);
+  }
+  for (const value of [null, undefined]) {
+    calibration.response_confirmed = value;
+    assert.ok(!view._conditionMatches(item("response_confirmed").visible_if), String(value));
+  }
+  view.language = "en";
+  for (const [reading, text] of [["agree", /The readings agree/], ["disagree", /The readings disagree/], ["not read", /Not read/]]) {
+    calibration.heating_rate_reading = reading;
+    assert.match(templateText(view._renderItem(item("heating_rate_reading"))), text, reading);
+  }
+  calibration.heating_rate_reading = null;
+  assert.equal(templateText(view._renderItem(item("heating_rate_reading"))), "");
+  for (const [language, status, text] of [["en", "waiting: quiet night (response not confirmed)", /response not confirmed/], ["fr", "waiting: quiet night (response not confirmed)", /réponse non confirmée/], ["en", "waiting: quiet night (first model not measured)", /first model not measured/]]) {
+    view.language = language;
+    calibration.automatic_status = status;
+    assert.match(templateText(view._renderItem(item("automatic_status"))), text, `${language} ${status}`);
+  }
+  assert.equal(view._formatSourceValue(item("responses_read")), "2");
 });
 
 test("the response model sits next to the dead times with its source, confidence and prediction error", () => {
