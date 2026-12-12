@@ -134,6 +134,10 @@
       "open_swing": "Ouvrir l'oscillation",
       "open_menu": "Ouvrir le menu",
       "open_power_info": "Afficher les indicateurs de puissance"
+    },
+    "central_boiler": {
+      "trigger": "Déclencheur de chaudière centrale",
+      "calling": "Déclencheur de chaudière centrale : demande de chauffe"
     }
   },
   "dialog": {

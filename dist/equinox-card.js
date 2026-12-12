@@ -10066,6 +10066,10 @@ var vc = {
 				open_swing: "Open swing",
 				open_menu: "Open menu",
 				open_power_info: "Show power indicators"
+			},
+			central_boiler: {
+				trigger: "Central boiler trigger",
+				calling: "Central boiler trigger: calling for heat"
 			}
 		},
 		dialog: {
@@ -10207,6 +10211,7 @@ var vc = {
 			show_auto_start_stop: "Show auto-start/stop",
 			show_power_info: "Show power/valve gauge",
 			show_hvac_action: "Show HVAC action icon",
+			show_central_boiler: "Show central boiler trigger icon",
 			show_events: "Show event icons",
 			show_menu: "Show menu",
 			show_schedule: "Show schedule in menu (Chauffage)",
@@ -10948,6 +10953,10 @@ var vc = {
 				open_swing: "Ouvrir l'oscillation",
 				open_menu: "Ouvrir le menu",
 				open_power_info: "Afficher les indicateurs de puissance"
+			},
+			central_boiler: {
+				trigger: "Déclencheur de chaudière centrale",
+				calling: "Déclencheur de chaudière centrale : demande de chauffe"
 			}
 		},
 		dialog: {
@@ -14040,6 +14049,7 @@ var Rc = ["flat", "liquid_glow"], zc = [
 	show_auto_start_stop: !0,
 	show_power_info: !0,
 	show_hvac_action: !0,
+	show_central_boiler: !0,
 	show_events: !0,
 	show_menu: !0,
 	show_schedule: !0,
@@ -14454,6 +14464,7 @@ var Jc = class extends E {
 			"show_power_info",
 			"show_power_value",
 			"show_hvac_action",
+			...this._vtFeatureVisibility().centralBoiler ? ["show_central_boiler"] : [],
 			"show_events",
 			"hide_lock_button",
 			"show_menu",
@@ -14489,7 +14500,8 @@ var Jc = class extends E {
 		let e = this._climateEntity()?.attributes, t = e?.auto_fan;
 		return {
 			autoStartStop: e?.is_auto_start_stop_configured === !0,
-			autoFanPlugin: typeof t == "object" && !!t && !Array.isArray(t)
+			autoFanPlugin: typeof t == "object" && !!t && !Array.isArray(t),
+			centralBoiler: e?.configuration?.is_used_by_central_boiler === !0
 		};
 	}
 	_attributeModes(e) {
@@ -30091,7 +30103,7 @@ var ad = class extends E {
                   <ha-icon icon="mdi:water-percent"></ha-icon>
                 </button>
               ` : T}
-          <div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>
+          <div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>
           ${i ? this._renderLockButton(a) : T}
           ${this._renderMenuButton()}
         </div>
@@ -30230,7 +30242,7 @@ var ad = class extends E {
         ${r ? this._renderSwingButton() : T}
         <span class="status-spacer"></span>
         ${this._renderPowerInfoButton()}
-        <div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>
+        <div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>
         ${e ? this._renderLockButton(t) : T}
         ${this.config?.disable_name ? this._renderMenuButton() : T}
       </div>
@@ -30242,7 +30254,7 @@ var ad = class extends E {
 			this.config?.disable_name ? this._renderMenuButton() : T,
 			...e ? [this._renderLockButton(t)] : [],
 			this._renderPowerInfoButton(),
-			C`<div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>`
+			C`<div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>`
 		];
 	}
 	_renderLeftRail() {
@@ -30265,6 +30277,19 @@ var ad = class extends E {
       >
         <ha-icon .icon=${t ? "mdi:lock" : "mdi:lock-open-outline"}></ha-icon>
       </button>
+    `;
+	}
+	_renderCentralBoilerIcon() {
+		if (this.config?.show_central_boiler === !1 || this.viewModel?.vt?.configuration.isUsedByCentralBoiler !== !0) return T;
+		let e = this.viewModel.climate.hvacAction, t = e === "heating" || e === "heat", n = z(this._language(), t ? "main.central_boiler.calling" : "main.central_boiler.trigger");
+		return C`
+      <ha-icon
+        class="event"
+        tone=${K(t ? "heating" : "idle")}
+        .icon=${"mdi:water-boiler"}
+        title=${n}
+        aria-label=${n}
+      ></ha-icon>
     `;
 	}
 	_renderHvacStateIcon() {
@@ -31333,7 +31358,8 @@ function bd(e, t, n) {
 		configuration: {
 			type: Y($(r, ["configuration", "type"])),
 			proportionalFunction: _d(r),
-			haveValveRegulation: $(r, ["configuration", "have_valve_regulation"]) === !0 || $(r, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0
+			haveValveRegulation: $(r, ["configuration", "have_valve_regulation"]) === !0 || $(r, ["vtherm_over_climate_valve", "have_valve_regulation"]) === !0,
+			isUsedByCentralBoiler: $(r, ["configuration", "is_used_by_central_boiler"]) === !0
 		},
 		flags: o,
 		powerValve: {

@@ -2950,7 +2950,7 @@ export class EquinoxMainCard extends LitElement {
                 </button>
               `
         : nothing}
-          <div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>
+          <div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>
           ${lockButtonVisible ? this._renderLockButton(lockLabel) : nothing}
           ${this._renderMenuButton()}
         </div>
@@ -3150,7 +3150,7 @@ export class EquinoxMainCard extends LitElement {
         ${showSwing ? this._renderSwingButton() : nothing}
         <span class="status-spacer"></span>
         ${this._renderPowerInfoButton()}
-        <div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>
+        <div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>
         ${lockButtonVisible ? this._renderLockButton(lockLabel) : nothing}
         ${this.config?.disable_name ? this._renderMenuButton() : nothing}
       </div>
@@ -3169,7 +3169,7 @@ export class EquinoxMainCard extends LitElement {
       this.config?.disable_name ? this._renderMenuButton() : nothing,
       ...(lockButtonVisible ? [this._renderLockButton(lockLabel)] : []),
       this._renderPowerInfoButton(),
-      html`<div class="events">${this._renderEvents()}${this._renderHvacStateIcon()}</div>`
+      html`<div class="events">${this._renderEvents()}${this._renderCentralBoilerIcon()}${this._renderHvacStateIcon()}</div>`
     ];
   }
 
@@ -3194,6 +3194,29 @@ export class EquinoxMainCard extends LitElement {
       >
         <ha-icon .icon=${isLocked ? "mdi:lock" : "mdi:lock-open-outline"}></ha-icon>
       </button>
+    `;
+  }
+
+  // Shown only for a VTherm configured to drive the central boiler. It takes
+  // the heating tone while the VTherm heats, which is when it counts as an
+  // active device for the boiler, and the idle tone otherwise.
+  private _renderCentralBoilerIcon(): TemplateResult | typeof nothing {
+    if (this.config?.show_central_boiler === false || this.viewModel?.vt?.configuration.isUsedByCentralBoiler !== true) {
+      return nothing;
+    }
+
+    const action = this.viewModel.climate.hvacAction;
+    const calling = action === "heating" || action === "heat";
+    const label = localize(this._language(), calling ? "main.central_boiler.calling" : "main.central_boiler.trigger");
+
+    return html`
+      <ha-icon
+        class="event"
+        tone=${actionTone(calling ? "heating" : "idle")}
+        .icon=${"mdi:water-boiler"}
+        title=${label}
+        aria-label=${label}
+      ></ha-icon>
     `;
   }
 

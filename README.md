@@ -177,6 +177,7 @@ The supported families are `hvac`, `preset`, `fan`, `swing`, and `swing_horizont
 | `show_auto_start_stop`    | no       | `true`               | Show the VTherm auto-start/stop control when configured.                                                                              |
 | `show_power_info`         | no       | `true`               | Show the valve/power gauge.                                                                                                           |
 | `show_hvac_action`        | no       | `true`               | Show the HVAC action icon (heating, idle, ...).                                                                                       |
+| `show_central_boiler`     | no       | `true`               | Show a boiler icon when the VTherm drives the central boiler; it takes the heating tone while the VTherm heats.                       |
 | `show_events`             | no       | `true`               | Show VTherm event and status message icons (window, presence, boost, ...).                                                            |
 | `show_menu`               | no       | `true`               | Show the menu button (regulation dashboard, boost, schedule, history).                                                                |
 | `show_schedule`           | no       | `true`               | Show the **Schedule** menu entry when the [ha-chauffage](https://github.com/armellarcier/ha-chauffage) integration is set up. See [Chauffage schedule](#chauffage-schedule). |

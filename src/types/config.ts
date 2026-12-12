@@ -77,6 +77,7 @@ export interface EquinoxCardConfig {
   show_auto_start_stop?: boolean;
   show_power_info?: boolean;
   show_hvac_action?: boolean;
+  show_central_boiler?: boolean;
   show_events?: boolean;
   show_menu?: boolean;
   show_schedule?: boolean;
@@ -107,6 +108,7 @@ export const DEFAULT_CONFIG = {
   show_auto_start_stop: true,
   show_power_info: true,
   show_hvac_action: true,
+  show_central_boiler: true,
   show_events: true,
   show_menu: true,
   show_schedule: true,
@@ -132,6 +134,7 @@ export const DEFAULT_CONFIG = {
   | "show_auto_start_stop"
   | "show_power_info"
   | "show_hvac_action"
+  | "show_central_boiler"
   | "show_events"
   | "show_menu"
   | "show_schedule"

@@ -5,6 +5,7 @@ export interface EquinoxVtConfiguration {
   type?: string;
   proportionalFunction?: string;
   haveValveRegulation: boolean;
+  isUsedByCentralBoiler: boolean;
 }
 
 export interface EquinoxVtFlags {
