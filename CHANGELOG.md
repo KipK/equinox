@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## 0.5.5
+
+- History charts: a value that is no longer published ends at that time instead of being drawn until the next value. For example the SmartPI learning chart showed the cause of a suspension (such as `waiting for water sample`) for the rest of the day after the learning had resumed. A period without a value is a gap in the curve and shows no value in the tooltip (ha-better-history 0.8.0).
+
 ## 0.5.4
 
 - SmartPI calibration (SmartPI 1.1.1): the Health tab shows the result `response confirmed` (the dead time and the emitter lag confirmed by two pulses), whether the response model is confirmed, the responses read and the heating-rate readings, and the automatic status `waiting for a quiet night (response not confirmed)`; the earlier result and status words stay shown. The calibration notes describe a calibration that measures the response model first and starts by itself while that model is not confirmed.
