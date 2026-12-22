@@ -361,6 +361,13 @@
       "status.calibration.state.rest": "Impulsion : repos",
       "status.calibration.state.full_power": "Impulsion : pleine puissance",
       "status.calibration.state.stop": "Impulsion : arrêt, attente du pic",
+      "metrics.calibration_waiting_reason": "En attente de",
+      "status.calibration.waiting_reason.learning_blocked": "Fin du blocage de l'apprentissage",
+      "status.calibration.waiting_reason.quiet_night": "Nuit calme",
+      "status.calibration.waiting_reason.steady_setpoint": "Consigne stable depuis 1 h",
+      "status.calibration.waiting_reason.setpoint_history": "Heures sans changement de consigne sur 2 jours",
+      "status.calibration.waiting_reason.heating_cut": "Heures sans coupure de chauffage prévue",
+      "status.calibration.waiting_reason.pulse_rules": "Conditions de départ de l'impulsion",
       "metrics.calibration_result": "Résultat",
       "status.calibration.result.in_progress": "En cours",
       "status.calibration.result.confirmed": "Réponse confirmée",
@@ -910,6 +917,13 @@
       "status.calibration.state.rest": "Pulse: rest",
       "status.calibration.state.full_power": "Pulse: full power",
       "status.calibration.state.stop": "Pulse: stop, waiting for the peak",
+      "metrics.calibration_waiting_reason": "Waiting for",
+      "status.calibration.waiting_reason.learning_blocked": "End of the learning block",
+      "status.calibration.waiting_reason.quiet_night": "Quiet night",
+      "status.calibration.waiting_reason.steady_setpoint": "Setpoint steady for 1 h",
+      "status.calibration.waiting_reason.setpoint_history": "Hours without a setpoint change over 2 days",
+      "status.calibration.waiting_reason.heating_cut": "Hours without an expected heating cut",
+      "status.calibration.waiting_reason.pulse_rules": "Start conditions of the pulse",
       "metrics.calibration_result": "Result",
       "status.calibration.result.in_progress": "In progress",
       "status.calibration.result.confirmed": "Response confirmed",
@@ -5424,6 +5438,54 @@
                     "icon": "mdi:help-circle-outline"
                   },
                   "fallback_show_value": true
+                },
+                {
+                  "type": "status",
+                  "label_key": "metrics.calibration_waiting_reason",
+                  "source": "diagnostic",
+                  "path": "live/calibration/waiting_reason",
+                  "align": "center",
+                  "map": {
+                    "learning blocked": {
+                      "label_key": "status.calibration.waiting_reason.learning_blocked",
+                      "tone": "warning",
+                      "icon": "mdi:pause-circle-outline"
+                    },
+                    "quiet night": {
+                      "label_key": "status.calibration.waiting_reason.quiet_night",
+                      "tone": "info",
+                      "icon": "mdi:weather-night"
+                    },
+                    "steady setpoint": {
+                      "label_key": "status.calibration.waiting_reason.steady_setpoint",
+                      "tone": "info",
+                      "icon": "mdi:timer-sand"
+                    },
+                    "setpoint history": {
+                      "label_key": "status.calibration.waiting_reason.setpoint_history",
+                      "tone": "info",
+                      "icon": "mdi:calendar-clock"
+                    },
+                    "heating cut expected": {
+                      "label_key": "status.calibration.waiting_reason.heating_cut",
+                      "tone": "warning",
+                      "icon": "mdi:radiator-off"
+                    },
+                    "pulse start conditions": {
+                      "label_key": "status.calibration.waiting_reason.pulse_rules",
+                      "tone": "info",
+                      "icon": "mdi:timer-sand"
+                    }
+                  },
+                  "fallback": {
+                    "label_key": "fallback.unknown_code",
+                    "tone": "muted",
+                    "icon": "mdi:help-circle-outline"
+                  },
+                  "fallback_show_value": true,
+                  "visible_if": {
+                    "var": "diagnostic/live/calibration/waiting_reason"
+                  }
                 },
                 {
                   "type": "status",

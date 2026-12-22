@@ -583,6 +583,29 @@ test("the calibration block shows the pulses, the result, the reading against th
   assert.match(render("state"), /No calibration in progress/);
 });
 
+test("the calibration block says what a calibration in progress waits for, and nothing otherwise", () => {
+  const item = sectionPath("health", "live/calibration/waiting_reason");
+  const reasons = [
+    ["learning blocked", /End of the learning block/, /Fin du blocage de l'apprentissage/],
+    ["quiet night", /Quiet night/, /Nuit calme/],
+    ["steady setpoint", /Setpoint steady for 1 h/, /Consigne stable depuis 1 h/],
+    ["setpoint history", /Hours without a setpoint change/, /Heures sans changement de consigne/],
+    ["heating cut expected", /Hours without an expected heating cut/, /Heures sans coupure de chauffage prévue/],
+    ["pulse start conditions", /Start conditions of the pulse/, /Conditions de départ de l'impulsion/],
+    ["another reason", /another reason/, /another reason/]
+  ];
+  for (const [waiting_reason, english, french] of reasons) {
+    const view = renderer({ calibration: { state: "waiting", waiting_reason } });
+    assert.ok(view._conditionMatches(item.visible_if), waiting_reason);
+    assert.match(templateText(view._renderStatus(item)), english);
+    view.language = "fr";
+    assert.match(templateText(view._renderStatus(item)), french);
+  }
+  for (const calibration of [{ state: "idle", waiting_reason: null }, { state: "rest" }]) {
+    assert.equal(templateText(renderer({ calibration })._renderItem(item)), "");
+  }
+});
+
 test("the calibration block judges the response model and keeps the words of earlier versions", () => {
   const view = renderer({ calibration: { state: "idle", result: "response confirmed", response_confirmed: true, responses_read: 2, heating_rate_reading: "disagree", automatic_status: "waiting: quiet night (response not confirmed)" } });
   const item = (leaf) => sectionPath("health", `live/calibration/${leaf}`);

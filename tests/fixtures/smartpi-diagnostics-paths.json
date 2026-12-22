@@ -93,6 +93,7 @@
     "calibration.responses_read",
     "calibration.result",
     "calibration.state",
+    "calibration.waiting_reason",
     "control",
     "control.hysteresis_state",
     "control.in_deadband",

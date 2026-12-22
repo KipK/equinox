@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## Unreleased
+
+- SmartPI calibration: while a calibration waits for its next pulse, the Health tab shows what it waits for (quiet night, steady setpoint, hours without a setpoint change or an expected heating cut, for example). It is hidden with a SmartPI version that does not publish it.
+
 ## 0.5.5
 
 - History charts: a value that is no longer published ends at that time instead of being drawn until the next value. For example the SmartPI learning chart showed the cause of a suspension (such as `waiting for water sample`) for the rest of the day after the learning had resumed. A period without a value is a gap in the curve and shows no value in the tooltip (ha-better-history 0.8.0).
