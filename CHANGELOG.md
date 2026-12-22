@@ -2,9 +2,9 @@
 
 All notable changes to Equinox will be documented in this file.
 
-## Unreleased
+## 0.5.6
 
-- SmartPI calibration: while a calibration waits for its next pulse, the Health tab shows what it waits for (quiet night, steady setpoint, hours without a setpoint change or an expected heating cut, for example). It is hidden with a SmartPI version that does not publish it.
+- SmartPI calibration (SmartPI 1.2.0): while a calibration waits for its next pulse, the Health tab shows what it waits for (quiet night, steady setpoint, hours without a setpoint change or an expected heating cut, for example). It is hidden with a SmartPI version that does not publish it.
 
 ## 0.5.5
 
