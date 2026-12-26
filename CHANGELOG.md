@@ -2,7 +2,7 @@
 
 All notable changes to Equinox will be documented in this file.
 
-## Unreleased
+## 0.5.7
 
 - Main card: `show_mode_labels: true` (**Show mode names** in the **Elements** tab) shows the name of each mode under its icon in the `classic`, `compact` and `thin` layouts. It is off by default.
 - Fixed sensor history dialogs opening partly off-screen on iOS when the card sits in a second or later dashboard column.
