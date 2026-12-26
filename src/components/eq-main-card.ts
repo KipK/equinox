@@ -1684,6 +1684,98 @@ export class EquinoxMainCard extends LitElement {
         }
       }
 
+      .mode-content {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding-inline: 2px;
+        box-sizing: border-box;
+      }
+
+      .mode-label {
+        max-width: 100%;
+        overflow: hidden;
+        color: var(--equinox-mode-control-text);
+        font-size: 12px;
+        font-weight: var(--ha-font-weight-medium, 500);
+        line-height: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      ha-control-button[disabled] .mode-label {
+        color: var(--equinox-mode-control-muted);
+      }
+
+      .card[mode-labels] .segments {
+        min-height: 56px;
+      }
+
+      /* border-box keeps every button the same size: the Liquid Glow active button uses it too. */
+      .card[mode-labels] .compact-selectors ha-control-button {
+        box-sizing: border-box;
+        height: 56px;
+      }
+
+      /* Labeled thin selectors wrap to their own row when the setpoint leaves too little width. */
+      .card[mode-labels] .thin-layout {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .card[mode-labels] .thin-name {
+        flex: 0 0 100%;
+      }
+
+      /* wrap-reverse keeps the status icons above the readings when they do not fit on one row. */
+      .card[mode-labels] .thin-summary {
+        display: flex;
+        flex: 0 0 100%;
+        flex-wrap: wrap-reverse;
+        gap: inherit;
+        min-height: 24px;
+      }
+
+      .card[mode-labels] .thin-status {
+        margin-inline-start: auto;
+      }
+
+      /* Keeps a lone auto start/stop button, which does not grow, at the end of its row. */
+      .card[mode-labels] .thin-extra-selectors {
+        margin-inline-start: auto;
+      }
+
+      .card[mode-labels] .thin-setpoint {
+        max-width: 100%;
+      }
+
+      .card[mode-labels] .thin-selectors {
+        flex-basis: auto;
+        flex-shrink: 1;
+        flex-wrap: nowrap;
+        width: auto;
+      }
+
+      .card[mode-labels] .thin-selectors ha-control-button:not(.auto-start-stop-selector) {
+        box-sizing: border-box;
+        flex: 1 1 auto;
+        width: 64px;
+        height: 46px;
+      }
+
+      .card[mode-labels] .thin-selectors .mode-content {
+        gap: 0;
+      }
+
+      .card[mode-labels] .thin-selectors .mode-label {
+        font-size: 11px;
+        line-height: 13px;
+      }
+
       .btn-icon {
         width: 30px;
         height: 30px;
@@ -2554,7 +2646,7 @@ export class EquinoxMainCard extends LitElement {
         tone=${this._cardTone()}
         active-action=${activeHvacAction ?? nothing}
       >
-        <div class="card" ?thin=${thin}>
+        <div class="card" ?thin=${thin} ?mode-labels=${this._showModeLabels()}>
           ${thin
         ? this._renderThinLayout()
         : html`
@@ -2874,7 +2966,8 @@ export class EquinoxMainCard extends LitElement {
 
   private _renderThinLayout(): TemplateResult {
     const showHumidity = this._shouldShowHumidity();
-    const extraCount = this._thinExtraSelectorCount();
+    // Labeled selectors never share the readings row, so the narrow-card rules that make room for them do not apply.
+    const extraCount = this._showModeLabels() ? 0 : this._thinExtraSelectorCount();
     const name = this.viewModel?.climate.name;
     const showName = !this.config?.disable_name && !!name;
     const controlRow = this._renderThinControlRow();
@@ -3019,7 +3112,9 @@ export class EquinoxMainCard extends LitElement {
       return nothing;
     }
 
-    return html`<div class="thin-selectors thin-primary-selectors">${hvac}${preset}</div>`;
+    const labeledCount = (hvac === nothing ? 0 : 1) + (preset === nothing ? 0 : 1);
+
+    return html`<div class="thin-selectors thin-primary-selectors" style=${this._thinSelectorsStyle(labeledCount)}>${hvac}${preset}</div>`;
   }
 
   private _renderThinExtraSelectors(): TemplateResult | typeof nothing {
@@ -3031,7 +3126,14 @@ export class EquinoxMainCard extends LitElement {
       return nothing;
     }
 
-    return html`<div class="thin-selectors thin-extra-selectors">${autoStartStop}${fan}${swing}</div>`;
+    const labeledCount = (fan === nothing ? 0 : 1) + (swing === nothing ? 0 : 1);
+
+    return html`<div class="thin-selectors thin-extra-selectors" style=${this._thinSelectorsStyle(labeledCount)}>${autoStartStop}${fan}${swing}</div>`;
+  }
+
+  // Groups grow with their number of labeled buttons, so buttons sharing a row have similar widths.
+  private _thinSelectorsStyle(labeledCount: number): string | typeof nothing {
+    return this._showModeLabels() ? `flex-grow: ${labeledCount};` : nothing;
   }
 
   private _thinExtraSelectorCount(): number {
@@ -3042,6 +3144,7 @@ export class EquinoxMainCard extends LitElement {
     const hvacMode = this.viewModel?.climate.hvacMode;
     const availableHvacModes = this._visibleHvacModes();
     const currentHvacMode = hvacMode;
+    const label = currentHvacMode ? this._hvacLabel(currentHvacMode) : localize(this._language(), "dialog.hvac.title");
 
     if (this.config?.show_hvac_mode === false || availableHvacModes.length === 0) {
       return nothing;
@@ -3049,16 +3152,18 @@ export class EquinoxMainCard extends LitElement {
 
     return html`
       <ha-control-button
-        .label=${currentHvacMode ? this._hvacLabel(currentHvacMode) : localize(this._language(), "dialog.hvac.title")}
+        .label=${label}
         tone=${this._modeTone(currentHvacMode)}
         ?active=${currentHvacMode !== "off" && !!currentHvacMode}
         ?subtle=${true}
         ?disabled=${this._isControlDisabled()}
         @click=${(event: Event) => this._openDialog("hvac", event)}
       >
-        <span class="btn-icon" tone=${this._modeTone(currentHvacMode)}>
-          <ha-icon .icon=${currentHvacMode ? this._hvacIcon(currentHvacMode) : "mdi:thermostat"}></ha-icon>
-        </span>
+        ${this._renderModeContent(label, html`
+          <span class="btn-icon" tone=${this._modeTone(currentHvacMode)}>
+            <ha-icon .icon=${currentHvacMode ? this._hvacIcon(currentHvacMode) : "mdi:thermostat"}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3068,6 +3173,7 @@ export class EquinoxMainCard extends LitElement {
     const availablePresets = this._visiblePresetModes();
     const presetIcon = preset && preset !== "none" ? this._presetIcon(preset) : "mdi:tune-variant";
     const presetActive = !!preset && preset !== "none";
+    const label = preset && preset !== "none" ? this._presetLabel(preset) : localize(this._language(), "main.preset.none");
 
     if (this.config?.show_preset_mode === false || availablePresets.length === 0) {
       return nothing;
@@ -3075,14 +3181,16 @@ export class EquinoxMainCard extends LitElement {
 
     return html`
       <ha-control-button
-        .label=${preset && preset !== "none" ? this._presetLabel(preset) : localize(this._language(), "main.preset.none")}
+        .label=${label}
         tone=${presetActive ? this._presetTone(preset!) : ""}
         ?disabled=${this._isControlDisabled()}
         @click=${(event: Event) => this._openDialog("preset", event)}
       >
-        <span class="btn-icon" tone=${presetActive ? this._presetTone(preset!) : ""}>
-          <ha-icon .icon=${presetIcon}></ha-icon>
-        </span>
+        ${this._renderModeContent(label, html`
+          <span class="btn-icon" tone=${presetActive ? this._presetTone(preset!) : ""}>
+            <ha-icon .icon=${presetIcon}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3095,9 +3203,11 @@ export class EquinoxMainCard extends LitElement {
         ?disabled=${this._isControlDisabled()}
         @click=${(event: Event) => this._openDialog("fan", event)}
       >
-        <span class="btn-icon" tone=${this._fanRailTone()}>
-          <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._fanLabel(), html`
+          <span class="btn-icon" tone=${this._fanRailTone()}>
+            <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3125,9 +3235,11 @@ export class EquinoxMainCard extends LitElement {
         ?disabled=${this._isControlDisabled()}
         @click=${(event: Event) => this._openDialog("swing", event)}
       >
-        <span class="btn-icon" tone=${this._swingRailTone()}>
-          <ha-icon .icon=${this._swingIcon()}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._swingLabel(), html`
+          <span class="btn-icon" tone=${this._swingRailTone()}>
+            <ha-icon .icon=${this._swingIcon()}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3603,6 +3715,26 @@ export class EquinoxMainCard extends LitElement {
     `;
   }
 
+  // Mode names are opt-in: only an explicit boolean enables them.
+  private _showModeLabels(): boolean {
+    return this.config?.show_mode_labels === true;
+  }
+
+  // Named selectors take the whole row, except beside vertical state icons: that rail can reach
+  // down to the selectors, and short rows stay centered to clear it.
+  private _selectorsFillRow(): boolean {
+    return this._showModeLabels() && this.config?.state_icons_layout !== "vertical";
+  }
+
+  // Adds the visible mode name under a button icon. The button already exposes its accessible name.
+  private _renderModeContent(label: string, icon: TemplateResult): TemplateResult {
+    if (!this._showModeLabels()) {
+      return icon;
+    }
+
+    return html`<span class="mode-content">${icon}<span class="mode-label" aria-hidden="true">${label}</span></span>`;
+  }
+
   private _renderHvacModes(): TemplateResult | typeof nothing {
     const modes = this._visibleHvacModes();
 
@@ -3610,7 +3742,7 @@ export class EquinoxMainCard extends LitElement {
       return nothing;
     }
 
-    const small = modes.length < 3;
+    const small = modes.length < 3 && !this._selectorsFillRow();
     const segStyle = small
       ? `width: calc(100% / 3 * ${modes.length}); margin-inline: auto;`
       : "";
@@ -3619,18 +3751,23 @@ export class EquinoxMainCard extends LitElement {
   }
 
   private _renderHvacButton(mode: string): TemplateResult {
+    // A visible name identifies the choice even while the thermostat is unavailable; the accessible name must match it.
+    const label = this._showModeLabels() ? this._hvacModeName(mode) : this._hvacLabel(mode);
+
     return html`
       <ha-control-button
-        .label=${this._hvacLabel(mode)}
+        .label=${label}
         tone=${this._modeTone(mode)}
         ?active=${this.viewModel?.climate.hvacMode === mode}
         ?subtle=${true}
         ?disabled=${this._isControlDisabled()}
         @click=${() => this._setHvacMode(mode)}
       >
-        <span class="btn-icon" tone=${this._modeTone(mode)}>
-          <ha-icon .icon=${this._hvacIcon(mode)}></ha-icon>
-        </span>
+        ${this._renderModeContent(label, html`
+          <span class="btn-icon" tone=${this._modeTone(mode)}>
+            <ha-icon .icon=${this._hvacIcon(mode)}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3655,9 +3792,11 @@ export class EquinoxMainCard extends LitElement {
         ?disabled=${this._isControlDisabled()}
         @click=${() => this._setPresetMode(preset)}
       >
-        <span class="btn-icon" tone=${this._presetTone(preset)}>
-          <ha-icon .icon=${this._presetIcon(preset)}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._presetLabel(preset), html`
+          <span class="btn-icon" tone=${this._presetTone(preset)}>
+            <ha-icon .icon=${this._presetIcon(preset)}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
   }
@@ -3668,12 +3807,14 @@ export class EquinoxMainCard extends LitElement {
     const preset = this.viewModel?.climate.presetMode;
     const availableHvacModes = this._visibleHvacModes();
     const currentHvacMode = hvacMode;
+    const hvacLabel = currentHvacMode ? this._hvacLabel(currentHvacMode) : localize(this._language(), "dialog.hvac.title");
     const showHvac = this.config?.show_hvac_mode !== false && availableHvacModes.length > 0;
 
     const availablePresets = this._visiblePresetModes();
     const showPreset = this.config?.show_preset_mode !== false && availablePresets.length > 0;
     const presetIcon = preset && preset !== "none" ? this._presetIcon(preset) : "mdi:tune-variant";
     const presetActive = !!preset && preset !== "none";
+    const presetLabel = preset && preset !== "none" ? this._presetLabel(preset) : localize(this._language(), "main.preset.none");
 
     const showFan = this._shouldShowFanControl();
     const showSwing = this._shouldShowSwingControl();
@@ -3684,7 +3825,7 @@ export class EquinoxMainCard extends LitElement {
       return nothing;
     }
 
-    const compactStyle = btnCount < 4
+    const compactStyle = btnCount < 4 && !this._selectorsFillRow()
       ? `width: calc(100% / 3 * ${btnCount}); margin-inline: auto;`
       : "";
 
@@ -3693,30 +3834,34 @@ export class EquinoxMainCard extends LitElement {
         ${showHvac
         ? html`
               <ha-control-button
-                .label=${currentHvacMode ? this._hvacLabel(currentHvacMode) : localize(this._language(), "dialog.hvac.title")}
+                .label=${hvacLabel}
                 tone=${this._modeTone(currentHvacMode)}
                 ?active=${currentHvacMode !== "off" && !!currentHvacMode}
                 ?subtle=${true}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(event: Event) => this._openDialog("hvac", event)}
               >
-                <span class="btn-icon" tone=${this._modeTone(currentHvacMode)}>
-                  <ha-icon .icon=${currentHvacMode ? this._hvacIcon(currentHvacMode) : "mdi:thermostat"}></ha-icon>
-                </span>
+                ${this._renderModeContent(hvacLabel, html`
+                  <span class="btn-icon" tone=${this._modeTone(currentHvacMode)}>
+                    <ha-icon .icon=${currentHvacMode ? this._hvacIcon(currentHvacMode) : "mdi:thermostat"}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             `
         : nothing}
         ${showPreset
         ? html`
               <ha-control-button
-                .label=${preset && preset !== "none" ? this._presetLabel(preset) : localize(this._language(), "main.preset.none")}
+                .label=${presetLabel}
                 tone=${presetActive ? this._presetTone(preset!) : ""}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(event: Event) => this._openDialog("preset", event)}
               >
-                <span class="btn-icon" tone=${presetActive ? this._presetTone(preset!) : ""}>
-                  <ha-icon .icon=${presetIcon}></ha-icon>
-                </span>
+                ${this._renderModeContent(presetLabel, html`
+                  <span class="btn-icon" tone=${presetActive ? this._presetTone(preset!) : ""}>
+                    <ha-icon .icon=${presetIcon}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             `
         : nothing}
@@ -3728,9 +3873,11 @@ export class EquinoxMainCard extends LitElement {
                 ?disabled=${this._isControlDisabled()}
                 @click=${(event: Event) => this._openDialog("fan", event)}
               >
-                <span class="btn-icon" tone=${this._fanRailTone()}>
-                  <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
-                </span>
+                ${this._renderModeContent(this._fanLabel(), html`
+                  <span class="btn-icon" tone=${this._fanRailTone()}>
+                    <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             `
         : nothing}
@@ -3742,9 +3889,11 @@ export class EquinoxMainCard extends LitElement {
                 ?disabled=${this._isControlDisabled()}
                 @click=${(event: Event) => this._openDialog("swing", event)}
               >
-                <span class="btn-icon" tone=${this._swingRailTone()}>
-                  <ha-icon .icon=${this._swingIcon()}></ha-icon>
-                </span>
+                ${this._renderModeContent(this._swingLabel(), html`
+                  <span class="btn-icon" tone=${this._swingRailTone()}>
+                    <ha-icon .icon=${this._swingIcon()}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             `
         : nothing}
@@ -4138,9 +4287,14 @@ export class EquinoxMainCard extends LitElement {
   private _fanLabel(): string {
     const mode = this._activeFanDisplayMode();
     if (this.viewModel?.vt?.fan.kind === "plugin") {
+      if (mode && this._showModeLabels()) return this._fanModeName(mode);
       return mode ?? localize(this._language(), this.viewModel.vt.fan.isEnabled ? "main.fan.plugin_enabled" : "main.fan.plugin_disabled");
     }
-    return mode ? modeLabel({ config: this.config, language: this._language(), family: "fan", mode }) : localize(this._language(), "main.fan.unavailable");
+    return mode ? this._fanModeName(mode) : localize(this._language(), "main.fan.unavailable");
+  }
+
+  private _fanModeName(mode: string): string {
+    return modeLabel({ config: this.config, language: this._language(), family: "fan", mode });
   }
 
   private _swingIcon(): string {
@@ -4170,6 +4324,10 @@ export class EquinoxMainCard extends LitElement {
       return localize(this._language(), "main.status.unavailable");
     }
 
+    return this._hvacModeName(mode);
+  }
+
+  private _hvacModeName(mode: string): string {
     return modeLabel({ config: this.config, language: this._language(), family: "hvac", mode });
   }
 

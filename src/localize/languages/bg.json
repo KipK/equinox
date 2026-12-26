@@ -224,6 +224,7 @@
     "state_icons_layout": "Икони на състояние",
     "show_power_value": "Показване на стойността на индикатора",
     "border_glow_on_action": "Ръбовете светят само когато HVAC е активен",
+    "show_mode_labels": "Показване на имената на режимите",
     "tabs": {
       "general": "Общи",
       "presentation": "Презентация",

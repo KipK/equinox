@@ -224,6 +224,7 @@
     "state_icons_layout": "State icons",
     "show_power_value": "Mostra el valor de l'indicador",
     "border_glow_on_action": "Les vores brillen només quan l'HVAC està actiu",
+    "show_mode_labels": "Mostra els noms dels modes",
     "tabs": {
       "general": "General",
       "presentation": "Presentation",

@@ -285,6 +285,7 @@
     "show_menu": "Show menu",
     "show_schedule": "Show schedule in menu (Chauffage)",
     "border_glow_on_action": "Borders glow only while HVAC is active",
+    "show_mode_labels": "Show mode names",
     "tabs": {
       "general": "General",
       "presentation": "Presentation",

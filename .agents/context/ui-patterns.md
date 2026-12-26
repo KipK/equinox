@@ -55,7 +55,7 @@
 
 ## Editor
 
-- Per-element `show_*` options default to true and apply to classic, compact and thin layouts; hidden rows collapse. Feature entity selectors appear from the climate attributes (auto start/stop, auto fan), and hiding a selector keeps its YAML value.
+- Per-element `show_*` options default to true (except the opt-in `show_mode_labels`) and apply to classic, compact and thin layouts; hidden rows collapse. Feature entity selectors appear from the climate attributes (auto start/stop, auto fan), and hiding a selector keeps its YAML value.
 - Text inputs stage their value locally on `input` and emit `config-changed` on `change`, so a re-render does not drop unfinished text. Objects emitted through `config-changed` keep `Object.prototype` (Home Assistant calls `hasOwnProperty` on them): build user-keyed maps with `Object.defineProperty` on a normal object (`src/data/mode-customizations.ts`), never `Object.create(null)`.
 - `config-changed` updates the editor draft only; Lovelace persists it with its own Save button.
 
@@ -64,3 +64,4 @@
 - The gauge shows the valve opening for valve thermostats and the requested power for switch thermostats (`eq-main-card.ts::_powerValveValue`); instant power is shown only in the dialog.
 - Frost preset: visible in `heat` and `off` modes, hidden in other modes (`_hidePreset`).
 - Thin layout: the setpoint always uses the popup (`eq-temperature-dialog.ts`); sliders commit on release (`_commitSingle`, `_commitRange`); heat/cool uses a double-handle range slider.
+- Mode names (`show_mode_labels`) are opt-in: only the boolean `true` adds label markup (`eq-main-card.ts::_renderModeContent`) and the `mode-labels` attribute that scopes their styles, so the icon-only card keeps its exact geometry. The visible text is `aria-hidden`; the button `label` stays the accessible name. In thin, labeled selectors use a wrapping flex layout instead of the icon-only grid and its width breakpoints. Vertical state icons are absolutely positioned and can reach the selector rows: short rows stay centered beside them.

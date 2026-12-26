@@ -80,6 +80,7 @@ export interface EquinoxCardConfig {
   show_events?: boolean;
   show_menu?: boolean;
   show_schedule?: boolean;
+  show_mode_labels?: boolean;
   border_glow_on_action?: boolean;
 }
 
@@ -110,6 +111,7 @@ export const DEFAULT_CONFIG = {
   show_events: true,
   show_menu: true,
   show_schedule: true,
+  show_mode_labels: false,
   border_glow_on_action: true
 } satisfies Pick<
   EquinoxCardConfig,
@@ -135,6 +137,7 @@ export const DEFAULT_CONFIG = {
   | "show_events"
   | "show_menu"
   | "show_schedule"
+  | "show_mode_labels"
   | "border_glow_on_action"
 >;
 

@@ -224,6 +224,7 @@
     "state_icons_layout": "Ikony stavu",
     "show_power_value": "Zobrazit hodnotu ukazatele",
     "border_glow_on_action": "Okraje září jen když je HVAC aktivní",
+    "show_mode_labels": "Zobrazit názvy režimů",
     "tabs": {
       "general": "Obecné",
       "presentation": "Prezentace",

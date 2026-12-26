@@ -224,6 +224,7 @@
     "state_icons_layout": "Εικονίδια κατάστασης",
     "show_power_value": "Εμφάνιση τιμής ένδειξης",
     "border_glow_on_action": "Τα περιθώρια λάμπουν μόνο όταν το HVAC είναι ενεργό",
+    "show_mode_labels": "Εμφάνιση ονομάτων λειτουργιών",
     "tabs": {
       "general": "Γενικά",
       "presentation": "Παρουσίαση",

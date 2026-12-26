@@ -29,7 +29,7 @@
 | `src/data/{attribute-units.ts,attributes.json}` | Attribute to unit map handed to the history component |
 | `src/styles/{base,flat,liquid-glow}.ts` | Style modules; `flat.ts` defines the design tokens, `liquid-glow.ts` is layered on top |
 | `src/localize/` | `localize(language, key, replacements)`, `languages/*.json` (20 languages) aggregated by `src/localize/languages/index.ts`, loaded synchronously at import by `loader.ts` |
-| `tests/` | Node test files, `tests/fixtures/smartpi-diagnostics-paths.json` |
+| `tests/` | Node test files (dashboards, main card mode names), `tests/fixtures/smartpi-diagnostics-paths.json` |
 | `scripts/dedupe-translations.mjs`, `scripts/gzip-dist.mjs` | Translation key cleanup; precompressed copy of `dist/` files (not part of `npm run build`) |
 
 ## Where do I change X

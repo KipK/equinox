@@ -224,6 +224,7 @@
     "state_icons_layout": "Tilstands ikoner",
     "show_power_value": "Vis målerverdi",
     "border_glow_on_action": "Kantene lyser bare når HVAC er aktiv",
+    "show_mode_labels": "Vis navn på moduser",
     "tabs": {
       "general": "Generelt",
       "presentation": "Presentasjon",

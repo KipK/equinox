@@ -507,6 +507,7 @@ export class EquinoxCardEditor extends LitElement implements LovelaceCardEditor 
       "show_preset_mode",
       "show_fan_mode",
       "show_swing_mode",
+      "show_mode_labels",
       ...(this._vtFeatureVisibility().autoStartStop ? ["show_auto_start_stop"] : []),
       "show_power_info",
       "show_power_value",

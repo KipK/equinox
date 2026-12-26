@@ -8559,6 +8559,7 @@ var wc = {
 			state_icons_layout: "Икони на състояние",
 			show_power_value: "Показване на стойността на индикатора",
 			border_glow_on_action: "Ръбовете светят само когато HVAC е активен",
+			show_mode_labels: "Показване на имената на режимите",
 			tabs: {
 				general: "Общи",
 				presentation: "Презентация",
@@ -8831,6 +8832,7 @@ var wc = {
 			state_icons_layout: "State icons",
 			show_power_value: "Mostra el valor de l'indicador",
 			border_glow_on_action: "Les vores brillen només quan l'HVAC està actiu",
+			show_mode_labels: "Mostra els noms dels modes",
 			tabs: {
 				general: "General",
 				presentation: "Presentation",
@@ -9103,6 +9105,7 @@ var wc = {
 			state_icons_layout: "Ikony stavu",
 			show_power_value: "Zobrazit hodnotu ukazatele",
 			border_glow_on_action: "Okraje září jen když je HVAC aktivní",
+			show_mode_labels: "Zobrazit názvy režimů",
 			tabs: {
 				general: "Obecné",
 				presentation: "Prezentace",
@@ -9375,6 +9378,7 @@ var wc = {
 			state_icons_layout: "State icons",
 			show_power_value: "Vis målerens værdi",
 			border_glow_on_action: "Kanterne lyser kun når HVAC er aktiv",
+			show_mode_labels: "Vis navne på tilstande",
 			tabs: {
 				general: "General",
 				presentation: "Presentation",
@@ -9657,6 +9661,7 @@ var wc = {
 			show_events: "Ereignissymbole anzeigen",
 			show_menu: "Menü anzeigen",
 			border_glow_on_action: "Die Ränder leuchten nur bei aktiver HVAC-Aktion",
+			show_mode_labels: "Modusnamen anzeigen",
 			tabs: {
 				general: "Allgemein",
 				presentation: "Präsentation",
@@ -9930,6 +9935,7 @@ var wc = {
 			state_icons_layout: "Εικονίδια κατάστασης",
 			show_power_value: "Εμφάνιση τιμής ένδειξης",
 			border_glow_on_action: "Τα περιθώρια λάμπουν μόνο όταν το HVAC είναι ενεργό",
+			show_mode_labels: "Εμφάνιση ονομάτων λειτουργιών",
 			tabs: {
 				general: "Γενικά",
 				presentation: "Παρουσίαση",
@@ -10265,6 +10271,7 @@ var wc = {
 			show_menu: "Show menu",
 			show_schedule: "Show schedule in menu (Chauffage)",
 			border_glow_on_action: "Borders glow only while HVAC is active",
+			show_mode_labels: "Show mode names",
 			tabs: {
 				general: "General",
 				presentation: "Presentation",
@@ -10540,6 +10547,7 @@ var wc = {
 			state_icons_layout: "Iconos de estado",
 			show_power_value: "Mostrar el valor del indicador",
 			border_glow_on_action: "Los bordes brillan solo cuando el HVAC está activo",
+			show_mode_labels: "Mostrar los nombres de los modos",
 			tabs: {
 				general: "General",
 				presentation: "Presentación",
@@ -10812,6 +10820,7 @@ var wc = {
 			state_icons_layout: "Tilakuvakkeet",
 			show_power_value: "Näytä mittarin arvo",
 			border_glow_on_action: "Reunat hehkuvat vain kun HVAC on aktiivinen",
+			show_mode_labels: "Näytä tilojen nimet",
 			tabs: {
 				general: "Yleinen",
 				presentation: "Esittely",
@@ -11136,6 +11145,7 @@ var wc = {
 			state_icons_layout: "Icônes d'état",
 			show_power_value: "Afficher la valeur de la jauge",
 			border_glow_on_action: "Les bordures brillent uniquement quand le HVAC est actif",
+			show_mode_labels: "Afficher le nom des modes",
 			tabs: {
 				general: "Général",
 				presentation: "Présentation",
@@ -11413,6 +11423,7 @@ var wc = {
 			state_icons_layout: "סמלי מצב",
 			show_power_value: "הצג את ערך המד",
 			border_glow_on_action: "המסגרות זוהרות רק כאשר ה-HVAC פעיל",
+			show_mode_labels: "הצגת שמות המצבים",
 			tabs: {
 				general: "כללי",
 				presentation: "הצגה",
@@ -11683,6 +11694,7 @@ var wc = {
 			state_icons_layout: "Állapot ikonok",
 			show_power_value: "Mérőérték megjelenítése",
 			border_glow_on_action: "A keretek csak akkor ragyognak, ha a HVAC aktív",
+			show_mode_labels: "Módok nevének megjelenítése",
 			tabs: {
 				general: "Általános",
 				presentation: "Bemutató",
@@ -11955,6 +11967,7 @@ var wc = {
 			state_icons_layout: "Icone di stato",
 			show_power_value: "Mostra il valore dell'indicatore",
 			border_glow_on_action: "I bordi brillano solo quando l'HVAC è attivo",
+			show_mode_labels: "Mostra i nomi delle modalità",
 			tabs: {
 				general: "Generale",
 				presentation: "Presentazione",
@@ -12227,6 +12240,7 @@ var wc = {
 			state_icons_layout: "Statuspictogrammen",
 			show_power_value: "Meterwaarde tonen",
 			border_glow_on_action: "De randen gloeien alleen wanneer HVAC actief is",
+			show_mode_labels: "Modusnamen tonen",
 			tabs: {
 				general: "Algemeen",
 				presentation: "Presentatie",
@@ -12499,6 +12513,7 @@ var wc = {
 			state_icons_layout: "Tilstands ikoner",
 			show_power_value: "Vis målerverdi",
 			border_glow_on_action: "Kantene lyser bare når HVAC er aktiv",
+			show_mode_labels: "Vis navn på moduser",
 			tabs: {
 				general: "Generelt",
 				presentation: "Presentasjon",
@@ -12771,6 +12786,7 @@ var wc = {
 			state_icons_layout: "Ikony stanu",
 			show_power_value: "Pokaż wartość wskaźnika",
 			border_glow_on_action: "Krawędzie świecą tylko gdy HVAC jest aktywny",
+			show_mode_labels: "Pokaż nazwy trybów",
 			tabs: {
 				general: "Ogólne",
 				presentation: "Prezentacja",
@@ -13043,6 +13059,7 @@ var wc = {
 			state_icons_layout: "Ícones de estado",
 			show_power_value: "Mostrar valor do indicador",
 			border_glow_on_action: "As bordas brilham apenas quando o HVAC está ativo",
+			show_mode_labels: "Mostrar os nomes dos modos",
 			tabs: {
 				general: "Geral",
 				presentation: "Apresentação",
@@ -13315,6 +13332,7 @@ var wc = {
 			state_icons_layout: "Значки состояния",
 			show_power_value: "Показывать значение индикатора",
 			border_glow_on_action: "Края светятся только когда HVAC активен",
+			show_mode_labels: "Показывать названия режимов",
 			tabs: {
 				general: "Общие",
 				presentation: "Презентация",
@@ -13587,6 +13605,7 @@ var wc = {
 			state_icons_layout: "Ikony stavu",
 			show_power_value: "Zobraziť hodnotu ukazovateľa",
 			border_glow_on_action: "Okraje žiaria len keď je HVAC aktívny",
+			show_mode_labels: "Zobraziť názvy režimov",
 			tabs: {
 				general: "Všeobecné",
 				presentation: "Prezentácia",
@@ -13859,6 +13878,7 @@ var wc = {
 			state_icons_layout: "状态图标",
 			show_power_value: "显示仪表数值",
 			border_glow_on_action: "仅在 HVAC 处于活动状态时边框发光",
+			show_mode_labels: "显示模式名称",
 			tabs: {
 				general: "常规",
 				presentation: "外观",
@@ -14097,6 +14117,7 @@ var Wc = ["flat", "liquid_glow"], Gc = [
 	show_events: !0,
 	show_menu: !0,
 	show_schedule: !0,
+	show_mode_labels: !1,
 	border_glow_on_action: !0
 };
 // src/equinox-card-editor.ts
@@ -14504,6 +14525,7 @@ var el = class extends D {
 			"show_preset_mode",
 			"show_fan_mode",
 			"show_swing_mode",
+			"show_mode_labels",
 			...this._vtFeatureVisibility().autoStartStop ? ["show_auto_start_stop"] : [],
 			"show_power_info",
 			"show_power_value",
@@ -29351,6 +29373,98 @@ var fd = class extends D {
         }
       }
 
+      .mode-content {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding-inline: 2px;
+        box-sizing: border-box;
+      }
+
+      .mode-label {
+        max-width: 100%;
+        overflow: hidden;
+        color: var(--equinox-mode-control-text);
+        font-size: 12px;
+        font-weight: var(--ha-font-weight-medium, 500);
+        line-height: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      ha-control-button[disabled] .mode-label {
+        color: var(--equinox-mode-control-muted);
+      }
+
+      .card[mode-labels] .segments {
+        min-height: 56px;
+      }
+
+      /* border-box keeps every button the same size: the Liquid Glow active button uses it too. */
+      .card[mode-labels] .compact-selectors ha-control-button {
+        box-sizing: border-box;
+        height: 56px;
+      }
+
+      /* Labeled thin selectors wrap to their own row when the setpoint leaves too little width. */
+      .card[mode-labels] .thin-layout {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .card[mode-labels] .thin-name {
+        flex: 0 0 100%;
+      }
+
+      /* wrap-reverse keeps the status icons above the readings when they do not fit on one row. */
+      .card[mode-labels] .thin-summary {
+        display: flex;
+        flex: 0 0 100%;
+        flex-wrap: wrap-reverse;
+        gap: inherit;
+        min-height: 24px;
+      }
+
+      .card[mode-labels] .thin-status {
+        margin-inline-start: auto;
+      }
+
+      /* Keeps a lone auto start/stop button, which does not grow, at the end of its row. */
+      .card[mode-labels] .thin-extra-selectors {
+        margin-inline-start: auto;
+      }
+
+      .card[mode-labels] .thin-setpoint {
+        max-width: 100%;
+      }
+
+      .card[mode-labels] .thin-selectors {
+        flex-basis: auto;
+        flex-shrink: 1;
+        flex-wrap: nowrap;
+        width: auto;
+      }
+
+      .card[mode-labels] .thin-selectors ha-control-button:not(.auto-start-stop-selector) {
+        box-sizing: border-box;
+        flex: 1 1 auto;
+        width: 64px;
+        height: 46px;
+      }
+
+      .card[mode-labels] .thin-selectors .mode-content {
+        gap: 0;
+      }
+
+      .card[mode-labels] .thin-selectors .mode-label {
+        font-size: 11px;
+        line-height: 13px;
+      }
+
       .btn-icon {
         width: 30px;
         height: 30px;
@@ -29953,7 +30067,7 @@ var fd = class extends D {
         tone=${this._cardTone()}
         active-action=${i ?? E}
       >
-        <div class="card" ?thin=${t}>
+        <div class="card" ?thin=${t} ?mode-labels=${this._showModeLabels()}>
           ${t ? this._renderThinLayout() : w`
                 ${this._renderName()}
                 ${n ? E : this._renderStatus()}
@@ -30206,7 +30320,7 @@ var fd = class extends D {
     `;
 	}
 	_renderThinLayout() {
-		let e = this._shouldShowHumidity(), t = this._thinExtraSelectorCount(), n = this.viewModel?.climate.name, r = !this.config?.disable_name && !!n, i = this._renderThinControlRow();
+		let e = this._shouldShowHumidity(), t = this._showModeLabels() ? 0 : this._thinExtraSelectorCount(), n = this.viewModel?.climate.name, r = !this.config?.disable_name && !!n, i = this._renderThinControlRow();
 		return w`
       <div
         class="thin-layout"
@@ -30306,44 +30420,55 @@ var fd = class extends D {
 	}
 	_renderThinPrimarySelectors() {
 		let e = this._renderThinHvacButton(), t = this._renderThinPresetButton();
-		return e === E && t === E ? E : w`<div class="thin-selectors thin-primary-selectors">${e}${t}</div>`;
+		if (e === E && t === E) return E;
+		let n = (e === E ? 0 : 1) + (t === E ? 0 : 1);
+		return w`<div class="thin-selectors thin-primary-selectors" style=${this._thinSelectorsStyle(n)}>${e}${t}</div>`;
 	}
 	_renderThinExtraSelectors() {
 		let e = this._shouldShowAutoStartStopControl() ? this._renderThinAutoStartStopButton() : E, t = this._shouldShowFanControl() ? this._renderThinFanButton() : E, n = this._shouldShowSwingControl() ? this._renderThinSwingButton() : E;
-		return e === E && t === E && n === E ? E : w`<div class="thin-selectors thin-extra-selectors">${e}${t}${n}</div>`;
+		if (e === E && t === E && n === E) return E;
+		let r = (t === E ? 0 : 1) + (n === E ? 0 : 1);
+		return w`<div class="thin-selectors thin-extra-selectors" style=${this._thinSelectorsStyle(r)}>${e}${t}${n}</div>`;
+	}
+	_thinSelectorsStyle(e) {
+		return this._showModeLabels() ? `flex-grow: ${e};` : E;
 	}
 	_thinExtraSelectorCount() {
 		return +!!this._shouldShowAutoStartStopControl() + +!!this._shouldShowFanControl() + +!!this._shouldShowSwingControl();
 	}
 	_renderThinHvacButton() {
-		let e = this.viewModel?.climate.hvacMode, t = this._visibleHvacModes(), n = e;
+		let e = this.viewModel?.climate.hvacMode, t = this._visibleHvacModes(), n = e, r = n ? this._hvacLabel(n) : B(this._language(), "dialog.hvac.title");
 		return this.config?.show_hvac_mode === !1 || t.length === 0 ? E : w`
       <ha-control-button
-        .label=${n ? this._hvacLabel(n) : B(this._language(), "dialog.hvac.title")}
+        .label=${r}
         tone=${this._modeTone(n)}
         ?active=${n !== "off" && !!n}
         ?subtle=${!0}
         ?disabled=${this._isControlDisabled()}
         @click=${(e) => this._openDialog("hvac", e)}
       >
-        <span class="btn-icon" tone=${this._modeTone(n)}>
-          <ha-icon .icon=${n ? this._hvacIcon(n) : "mdi:thermostat"}></ha-icon>
-        </span>
+        ${this._renderModeContent(r, w`
+          <span class="btn-icon" tone=${this._modeTone(n)}>
+            <ha-icon .icon=${n ? this._hvacIcon(n) : "mdi:thermostat"}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
 	_renderThinPresetButton() {
-		let e = this.viewModel?.climate.presetMode, t = this._visiblePresetModes(), n = e && e !== "none" ? this._presetIcon(e) : "mdi:tune-variant", r = !!e && e !== "none";
+		let e = this.viewModel?.climate.presetMode, t = this._visiblePresetModes(), n = e && e !== "none" ? this._presetIcon(e) : "mdi:tune-variant", r = !!e && e !== "none", i = e && e !== "none" ? this._presetLabel(e) : B(this._language(), "main.preset.none");
 		return this.config?.show_preset_mode === !1 || t.length === 0 ? E : w`
       <ha-control-button
-        .label=${e && e !== "none" ? this._presetLabel(e) : B(this._language(), "main.preset.none")}
+        .label=${i}
         tone=${r ? this._presetTone(e) : ""}
         ?disabled=${this._isControlDisabled()}
         @click=${(e) => this._openDialog("preset", e)}
       >
-        <span class="btn-icon" tone=${r ? this._presetTone(e) : ""}>
-          <ha-icon .icon=${n}></ha-icon>
-        </span>
+        ${this._renderModeContent(i, w`
+          <span class="btn-icon" tone=${r ? this._presetTone(e) : ""}>
+            <ha-icon .icon=${n}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
@@ -30355,9 +30480,11 @@ var fd = class extends D {
         ?disabled=${this._isControlDisabled()}
         @click=${(e) => this._openDialog("fan", e)}
       >
-        <span class="btn-icon" tone=${this._fanRailTone()}>
-          <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._fanLabel(), w`
+          <span class="btn-icon" tone=${this._fanRailTone()}>
+            <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
@@ -30383,9 +30510,11 @@ var fd = class extends D {
         ?disabled=${this._isControlDisabled()}
         @click=${(e) => this._openDialog("swing", e)}
       >
-        <span class="btn-icon" tone=${this._swingRailTone()}>
-          <ha-icon .icon=${this._swingIcon()}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._swingLabel(), w`
+          <span class="btn-icon" tone=${this._swingRailTone()}>
+            <ha-icon .icon=${this._swingIcon()}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
@@ -30721,23 +30850,35 @@ var fd = class extends D {
       </div>
     `;
 	}
+	_showModeLabels() {
+		return this.config?.show_mode_labels === !0;
+	}
+	_selectorsFillRow() {
+		return this._showModeLabels() && this.config?.state_icons_layout !== "vertical";
+	}
+	_renderModeContent(e, t) {
+		return this._showModeLabels() ? w`<span class="mode-content">${t}<span class="mode-label" aria-hidden="true">${e}</span></span>` : t;
+	}
 	_renderHvacModes() {
 		let e = this._visibleHvacModes();
-		return this.config?.show_hvac_mode === !1 || e.length === 0 ? E : w`<div class="segments" style=${e.length < 3 ? `width: calc(100% / 3 * ${e.length}); margin-inline: auto;` : ""}>${e.map((e) => this._renderHvacButton(e))}</div>`;
+		return this.config?.show_hvac_mode === !1 || e.length === 0 ? E : w`<div class="segments" style=${e.length < 3 && !this._selectorsFillRow() ? `width: calc(100% / 3 * ${e.length}); margin-inline: auto;` : ""}>${e.map((e) => this._renderHvacButton(e))}</div>`;
 	}
 	_renderHvacButton(e) {
+		let t = this._showModeLabels() ? this._hvacModeName(e) : this._hvacLabel(e);
 		return w`
       <ha-control-button
-        .label=${this._hvacLabel(e)}
+        .label=${t}
         tone=${this._modeTone(e)}
         ?active=${this.viewModel?.climate.hvacMode === e}
         ?subtle=${!0}
         ?disabled=${this._isControlDisabled()}
         @click=${() => this._setHvacMode(e)}
       >
-        <span class="btn-icon" tone=${this._modeTone(e)}>
-          <ha-icon .icon=${this._hvacIcon(e)}></ha-icon>
-        </span>
+        ${this._renderModeContent(t, w`
+          <span class="btn-icon" tone=${this._modeTone(e)}>
+            <ha-icon .icon=${this._hvacIcon(e)}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
@@ -30755,64 +30896,74 @@ var fd = class extends D {
         ?disabled=${this._isControlDisabled()}
         @click=${() => this._setPresetMode(e)}
       >
-        <span class="btn-icon" tone=${this._presetTone(e)}>
-          <ha-icon .icon=${this._presetIcon(e)}></ha-icon>
-        </span>
+        ${this._renderModeContent(this._presetLabel(e), w`
+          <span class="btn-icon" tone=${this._presetTone(e)}>
+            <ha-icon .icon=${this._presetIcon(e)}></ha-icon>
+          </span>
+        `)}
       </ha-control-button>
     `;
 	}
 	_renderCompactSelectors() {
-		let e = this.viewModel?.climate.hvacMode, t = this.viewModel?.climate.presetMode, n = this._visibleHvacModes(), r = e, i = this.config?.show_hvac_mode !== !1 && n.length > 0, a = this._visiblePresetModes(), o = this.config?.show_preset_mode !== !1 && a.length > 0, s = t && t !== "none" ? this._presetIcon(t) : "mdi:tune-variant", c = !!t && t !== "none", l = this._shouldShowFanControl(), u = this._shouldShowSwingControl(), d = +!!i + +!!o + +!!l + +!!u;
-		return d === 0 ? E : w`
-      <div class="compact-selectors" style=${d < 4 ? `width: calc(100% / 3 * ${d}); margin-inline: auto;` : ""}>
-        ${i ? w`
+		let e = this.viewModel?.climate.hvacMode, t = this.viewModel?.climate.presetMode, n = this._visibleHvacModes(), r = e, i = r ? this._hvacLabel(r) : B(this._language(), "dialog.hvac.title"), a = this.config?.show_hvac_mode !== !1 && n.length > 0, o = this._visiblePresetModes(), s = this.config?.show_preset_mode !== !1 && o.length > 0, c = t && t !== "none" ? this._presetIcon(t) : "mdi:tune-variant", l = !!t && t !== "none", u = t && t !== "none" ? this._presetLabel(t) : B(this._language(), "main.preset.none"), d = this._shouldShowFanControl(), f = this._shouldShowSwingControl(), p = +!!a + +!!s + +!!d + +!!f;
+		return p === 0 ? E : w`
+      <div class="compact-selectors" style=${p < 4 && !this._selectorsFillRow() ? `width: calc(100% / 3 * ${p}); margin-inline: auto;` : ""}>
+        ${a ? w`
               <ha-control-button
-                .label=${r ? this._hvacLabel(r) : B(this._language(), "dialog.hvac.title")}
+                .label=${i}
                 tone=${this._modeTone(r)}
                 ?active=${r !== "off" && !!r}
                 ?subtle=${!0}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(e) => this._openDialog("hvac", e)}
               >
-                <span class="btn-icon" tone=${this._modeTone(r)}>
-                  <ha-icon .icon=${r ? this._hvacIcon(r) : "mdi:thermostat"}></ha-icon>
-                </span>
+                ${this._renderModeContent(i, w`
+                  <span class="btn-icon" tone=${this._modeTone(r)}>
+                    <ha-icon .icon=${r ? this._hvacIcon(r) : "mdi:thermostat"}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             ` : E}
-        ${o ? w`
+        ${s ? w`
               <ha-control-button
-                .label=${t && t !== "none" ? this._presetLabel(t) : B(this._language(), "main.preset.none")}
-                tone=${c ? this._presetTone(t) : ""}
+                .label=${u}
+                tone=${l ? this._presetTone(t) : ""}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(e) => this._openDialog("preset", e)}
               >
-                <span class="btn-icon" tone=${c ? this._presetTone(t) : ""}>
-                  <ha-icon .icon=${s}></ha-icon>
-                </span>
+                ${this._renderModeContent(u, w`
+                  <span class="btn-icon" tone=${l ? this._presetTone(t) : ""}>
+                    <ha-icon .icon=${c}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             ` : E}
-        ${l ? w`
+        ${d ? w`
               <ha-control-button
                 class="fan-selector"
                 .label=${this._fanLabel()}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(e) => this._openDialog("fan", e)}
               >
-                <span class="btn-icon" tone=${this._fanRailTone()}>
-                  <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
-                </span>
+                ${this._renderModeContent(this._fanLabel(), w`
+                  <span class="btn-icon" tone=${this._fanRailTone()}>
+                    <ha-icon class=${this._fanIconClass()} .icon=${this._fanIcon()}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             ` : E}
-        ${u ? w`
+        ${f ? w`
               <ha-control-button
                 class="swing-selector"
                 .label=${this._swingLabel()}
                 ?disabled=${this._isControlDisabled()}
                 @click=${(e) => this._openDialog("swing", e)}
               >
-                <span class="btn-icon" tone=${this._swingRailTone()}>
-                  <ha-icon .icon=${this._swingIcon()}></ha-icon>
-                </span>
+                ${this._renderModeContent(this._swingLabel(), w`
+                  <span class="btn-icon" tone=${this._swingRailTone()}>
+                    <ha-icon .icon=${this._swingIcon()}></ha-icon>
+                  </span>
+                `)}
               </ha-control-button>
             ` : E}
       </div>
@@ -31107,12 +31258,15 @@ var fd = class extends D {
 	}
 	_fanLabel() {
 		let e = this._activeFanDisplayMode();
-		return this.viewModel?.vt?.fan.kind === "plugin" ? e ?? B(this._language(), this.viewModel.vt.fan.isEnabled ? "main.fan.plugin_enabled" : "main.fan.plugin_disabled") : e ? Ic({
+		return this.viewModel?.vt?.fan.kind === "plugin" ? e && this._showModeLabels() ? this._fanModeName(e) : e ?? B(this._language(), this.viewModel.vt.fan.isEnabled ? "main.fan.plugin_enabled" : "main.fan.plugin_disabled") : e ? this._fanModeName(e) : B(this._language(), "main.fan.unavailable");
+	}
+	_fanModeName(e) {
+		return Ic({
 			config: this.config,
 			language: this._language(),
 			family: "fan",
 			mode: e
-		}) : B(this._language(), "main.fan.unavailable");
+		});
 	}
 	_swingIcon() {
 		let e = this.viewModel?.climate.swingMode, t = this.viewModel?.climate.swingHorizontalMode;
@@ -31138,7 +31292,10 @@ var fd = class extends D {
 		}) : B(this._language(), "main.swing.unavailable");
 	}
 	_hvacLabel(e) {
-		return !e || this.viewModel?.climate.availability !== "available" ? B(this._language(), "main.status.unavailable") : Ic({
+		return !e || this.viewModel?.climate.availability !== "available" ? B(this._language(), "main.status.unavailable") : this._hvacModeName(e);
+	}
+	_hvacModeName(e) {
+		return Ic({
 			config: this.config,
 			language: this._language(),
 			family: "hvac",

@@ -224,6 +224,7 @@
     "state_icons_layout": "状态图标",
     "show_power_value": "显示仪表数值",
     "border_glow_on_action": "仅在 HVAC 处于活动状态时边框发光",
+    "show_mode_labels": "显示模式名称",
     "tabs": {
       "general": "常规",
       "presentation": "外观",

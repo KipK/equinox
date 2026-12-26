@@ -224,6 +224,7 @@
     "state_icons_layout": "Ikony stanu",
     "show_power_value": "Pokaż wartość wskaźnika",
     "border_glow_on_action": "Krawędzie świecą tylko gdy HVAC jest aktywny",
+    "show_mode_labels": "Pokaż nazwy trybów",
     "tabs": {
       "general": "Ogólne",
       "presentation": "Prezentacja",

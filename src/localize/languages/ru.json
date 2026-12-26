@@ -224,6 +224,7 @@
     "state_icons_layout": "Значки состояния",
     "show_power_value": "Показывать значение индикатора",
     "border_glow_on_action": "Края светятся только когда HVAC активен",
+    "show_mode_labels": "Показывать названия режимов",
     "tabs": {
       "general": "Общие",
       "presentation": "Презентация",

@@ -224,6 +224,7 @@
     "state_icons_layout": "Állapot ikonok",
     "show_power_value": "Mérőérték megjelenítése",
     "border_glow_on_action": "A keretek csak akkor ragyognak, ha a HVAC aktív",
+    "show_mode_labels": "Módok nevének megjelenítése",
     "tabs": {
       "general": "Általános",
       "presentation": "Bemutató",

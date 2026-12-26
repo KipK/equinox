@@ -224,6 +224,7 @@
     "state_icons_layout": "Icone di stato",
     "show_power_value": "Mostra il valore dell'indicatore",
     "border_glow_on_action": "I bordi brillano solo quando l'HVAC è attivo",
+    "show_mode_labels": "Mostra i nomi delle modalità",
     "tabs": {
       "general": "Generale",
       "presentation": "Presentazione",

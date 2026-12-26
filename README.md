@@ -177,6 +177,7 @@ The supported families are `hvac`, `preset`, `fan`, `swing`, and `swing_horizont
 | `show_setpoint`           | no       | `true`               | Show the target temperature control.                                                                                                  |
 | `show_hvac_mode`          | no       | `true`               | Show the HVAC mode selector.                                                                                                          |
 | `show_preset_mode`        | no       | `true`               | Show the preset selector.                                                                                                             |
+| `show_mode_labels`        | no       | `false`              | Show mode names under the selector icons. See [Mode names](#mode-names).                                                              |
 | `show_auto_start_stop`    | no       | `true`               | Show the VTherm auto-start/stop control when configured.                                                                              |
 | `show_power_info`         | no       | `true`               | Show the valve/power gauge.                                                                                                           |
 | `show_hvac_action`        | no       | `true`               | Show the HVAC action icon (heating, idle, ...).                                                                                       |
@@ -195,6 +196,27 @@ switch-controlled thermostats show `power_percent`. Clicking the gauge opens the
 detailed dialog and history. A configured `power_entity` is shown in that dialog
 but does not replace the regulation percentage on the main card. Set
 `show_power_value: false` to keep only the radial gauge on the card.
+
+### Mode names
+
+Set `show_mode_labels: true` to show the name of each mode under its icon. The option is off by
+default and works in every layout:
+
+```yaml
+type: custom:equinox-card
+entity: climate.living_room
+display_mode: compact
+show_mode_labels: true
+```
+
+- `classic` names every HVAC mode and preset button.
+- `compact` and `thin` name the current HVAC mode, preset, fan mode and swing mode. In `thin`, the
+  fan and swing buttons move to their own row when the first one is too narrow.
+- Names follow the labels set in `mode_customizations`. A name longer than its button is cut with
+  an ellipsis; the tooltip shows it in full.
+
+The auto-start/stop button and the small fan and swing buttons beside the status icons keep their
+icon alone.
 
 ### VTherm auto-start/stop and auto-fan
 

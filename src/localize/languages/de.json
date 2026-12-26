@@ -234,6 +234,7 @@
     "show_events": "Ereignissymbole anzeigen",
     "show_menu": "Menü anzeigen",
     "border_glow_on_action": "Die Ränder leuchten nur bei aktiver HVAC-Aktion",
+    "show_mode_labels": "Modusnamen anzeigen",
     "tabs": {
       "general": "Allgemein",
       "presentation": "Präsentation",

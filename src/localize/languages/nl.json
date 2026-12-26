@@ -224,6 +224,7 @@
     "state_icons_layout": "Statuspictogrammen",
     "show_power_value": "Meterwaarde tonen",
     "border_glow_on_action": "De randen gloeien alleen wanneer HVAC actief is",
+    "show_mode_labels": "Modusnamen tonen",
     "tabs": {
       "general": "Algemeen",
       "presentation": "Presentatie",

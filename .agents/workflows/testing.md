@@ -20,6 +20,7 @@ Run the targeted file first, then both files. The suites are short; a build (`np
 | --- | --- |
 | `tests/smartpi-dashboard.test.mjs` | SmartPI dashboard: published-path bindings, documentation examples, translations, section behavior, `vt-state` calibration message |
 | `tests/tpi-dashboard.test.mjs` | TPI dashboard: registration and validity, actions, learning section, coefficient grids, learning graph |
+| `tests/mode-labels.test.mjs` | Mode names of the main card: opt-in, names per layout, customized labels, editor switch |
 | `tests/fixtures/smartpi-diagnostics-paths.json` | Snapshot of the SmartPI published paths (`live` dotted paths, `history` leaves, `source` provenance) |
 
 ## How the tests work

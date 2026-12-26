@@ -226,6 +226,7 @@
     "state_icons_layout": "סמלי מצב",
     "show_power_value": "הצג את ערך המד",
     "border_glow_on_action": "המסגרות זוהרות רק כאשר ה-HVAC פעיל",
+    "show_mode_labels": "הצגת שמות המצבים",
     "tabs": {
       "general": "כללי",
       "presentation": "הצגה",
