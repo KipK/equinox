@@ -2,6 +2,10 @@
 
 All notable changes to Equinox will be documented in this file.
 
+## Unreleased
+
+- Fixed sensor history dialogs opening partly off-screen on iOS when the card sits in a second or later dashboard column.
+
 ## 0.5.6
 
 - SmartPI calibration (SmartPI 1.2.0): while a calibration waits for its next pulse, the Health tab shows what it waits for (quiet night, steady setpoint, hours without a setpoint change or an expected heating cut, for example). It is hidden with a SmartPI version that does not publish it.

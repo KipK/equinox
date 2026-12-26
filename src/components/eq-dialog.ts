@@ -148,11 +148,6 @@ export class EquinoxDialog extends LitElement {
 
       .panel.centered {
         inset: 0;
-        left: 0;
-        right: auto;
-        bottom: auto;
-        top: 0;
-        inset-inline: auto;
         width: 100vw;
         min-width: 0;
         max-width: 100vw;

@@ -25,6 +25,9 @@ a standalone Home Assistant history web component also available on
 dialog with multi-series charts, no-refetch view zoom, display modes, entity and
 attribute series support, and portable JSON export/import.
 
+Tap the temperature or humidity reading to open its history. On screens up to
+600 CSS pixels wide, the dialog fills the screen from any dashboard column.
+
 ![ha-better-history viewer tools with chart zoom and display controls](assets/screens/ha-better-history-tools.png)
 
 ## Installation

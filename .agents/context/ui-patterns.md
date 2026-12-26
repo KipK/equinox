@@ -17,7 +17,8 @@
 - The shell clips content for rounded corners (`--eq-dialog-panel-overflow`, `--eq-dialog-content-overflow`, both default hidden/auto). A dialog that hosts the history pickers (sensor more-info) sets them `visible` while a picker is open (`eq-dialog.picker-open`), otherwise the date picker footer falls below the dialog.
 - Dialogs on `ha-dialog` (history, schedule): the history dialog sets `preventScrimClose` while a history picker overlay is open (`picker-overlay-changed` event) and keeps a one-shot delayed guard for the close event that follows the picker. The schedule dialog must not set `preventScrimClose`: in `ha-dialog` it also disables Escape.
 - Every dialog is opened from `eq-main-card.ts`, closes through `eq-dialog-close`, and takes `language` from the card.
-- The Regulation dialog is full screen on mobile (`max-width: 600px`): multi-section dashboards open on a section, the header back button returns to an in-dialog section menu.
+- Sensor details and Regulation use `.panel.centered` full screen at `max-width: 600px`. Keep `inset: 0` on all four edges. A later `inset-inline: auto` can make WebKit position the panel at the card's column.
+- Multi-section Regulation dashboards on mobile open on a section. The floating Sections button opens the section list in a bottom sheet.
 
 ## Browser Back integration
 

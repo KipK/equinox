@@ -547,8 +547,9 @@ Each dashboard contains one or more sections.
 
 Desktop dashboards use a side section menu inside the dialog when they contain
 multiple sections. Single-section dashboards use the full dialog width without a
-reserved navigation column. On mobile, the Regulation menu entry opens the first
-dashboard section directly. Multi-section dashboards expose their section list
+reserved navigation column. On screens up to 600 CSS pixels wide, the Regulation
+dialog fills the screen and opens directly to the first dashboard section.
+Multi-section dashboards expose their section list
 through a bottom floating Sections button; the section list opens as a bottom
 sheet. Browser Back/Forward follows Regulation dialog and section navigation;
 opening the section sheet does not add a browser-history entry.
